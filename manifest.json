@@ -1,0 +1,21 @@
+{
+  "name": "رحلة أريب",
+  "short_name": "أريب",
+  "description": "تطبيق تعليمي تفاعلي لتعلّم العربية والإنجليزية والرياضيات حتى ٢٠ باسم أريب",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "ar",
+  "dir": "rtl",
+  "background_color": "#0f172a",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
