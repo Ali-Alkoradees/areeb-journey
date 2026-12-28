@@ -1,170 +1,972 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تشخيص اتصال تلفزيون Dansat - رحلة أريب</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تشخيص اتصال تلفزيون Dansat / TV Bro</title>
 <style>
-  body{font-family:sans-serif;background:#0f172a;color:#f8fafc;margin:0;padding:18px;font-size:18px}
-  h1{font-size:24px;margin:0 0 12px}
-  .card{background:#1e293b;border-radius:10px;padding:12px 16px;margin-bottom:10px;border-right:6px solid #64748b}
-  .pass{border-right-color:#22c55e}
-  .fail{border-right-color:#ef4444}
-  .warn{border-right-color:#f59e0b}
-  .lbl{font-weight:bold;margin-bottom:4px}
-  .val{color:#cbd5e1;font-size:15px;word-break:break-all}
-  button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:12px 22px;font-size:18px;margin-bottom:14px}
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #0b1c3d;
+    background: linear-gradient(135deg, #071226 0%, #102a5c 100%);
+    color: #f1f5f9;
+    padding: 14px 18px;
+    min-height: 100vh;
+    line-height: 1.45;
+  }
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  .title-wrap h1 {
+    font-size: 20px;
+    color: #ffffff;
+    font-weight: bold;
+  }
+  .title-wrap .sub {
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-top: 2px;
+    direction: ltr;
+    text-align: right;
+  }
+  .btn-group {
+    display: flex;
+    align-items: center;
+  }
+  button {
+    background: #1d4ed8;
+    color: #ffffff;
+    border: 2px solid #93c5fd;
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 8px;
+    font-family: inherit;
+  }
+  button:hover, button:focus {
+    background: #2563eb;
+    border-color: #fde047;
+    outline: none;
+  }
+  button.secondary {
+    background: #334155;
+    border-color: #94a3b8;
+  }
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .card {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  @media (min-width: 820px) {
+    .card.half {
+      width: 49.2%;
+    }
+  }
+  .card h2 {
+    font-size: 14px;
+    color: #93c5fd;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    padding-bottom: 4px;
+    margin-bottom: 7px;
+    font-weight: bold;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 4px 6px;
+    margin-bottom: 3px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 4px;
+    font-size: 12px;
+    border-right: 3px solid #64748b;
+  }
+  .row.ok {
+    border-right-color: #22c55e;
+    background: rgba(34, 197, 94, 0.12);
+  }
+  .row.warn {
+    border-right-color: #f59e0b;
+    background: rgba(245, 158, 11, 0.12);
+  }
+  .row.err {
+    border-right-color: #ef4444;
+    background: rgba(239, 68, 68, 0.14);
+  }
+  .row.info {
+    border-right-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.08);
+  }
+  .label {
+    font-weight: bold;
+    color: #e2e8f0;
+    margin-left: 8px;
+  }
+  .val {
+    color: #f8fafc;
+    direction: ltr;
+    text-align: left;
+    word-break: break-all;
+    max-width: 100%;
+    font-family: Consolas, Menlo, monospace;
+    font-size: 11px;
+  }
+  .val.ar {
+    direction: rtl;
+    text-align: right;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 12px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: bold;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .b-ok { background: #16a34a; color: #fff; }
+  .b-wait { background: #475569; color: #e2e8f0; }
+  .b-err { background: #dc2626; color: #fff; }
+  .b-warn { background: #d97706; color: #fff; }
+  #summaryBox {
+    background: rgba(15, 23, 42, 0.9);
+    border: 2px solid #38bdf8;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 2px;
+    font-size: 13px;
+  }
+  #summaryBox h2 {
+    font-size: 14px;
+    color: #fde047;
+    margin-bottom: 5px;
+  }
+  .log-box {
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-family: Consolas, Menlo, monospace;
+    font-size: 11px;
+    direction: ltr;
+    text-align: left;
+    max-height: 92px;
+    overflow-y: auto;
+    color: #cbd5e1;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .ua-box {
+    font-size: 11px;
+    color: #cbd5e1;
+    direction: ltr;
+    text-align: left;
+    word-break: break-all;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 4px 6px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+  }
 </style>
 </head>
 <body>
-<h1>تشخيص اتصال تلفزيون Dansat / TV Bro</h1>
-<button onclick="runAll()">إعادة الفحص</button>
-<div id="out"></div>
+
+<div class="header">
+  <div class="title-wrap">
+    <h1>تشخيص اتصال تلفزيون Dansat / TV Bro — رحلة أريب</h1>
+    <div class="sub" id="topicLine">Topic: جاري التهيئة...</div>
+  </div>
+  <div class="btn-group">
+    <button type="button" id="btnRerun" tabindex="0">إعادة الفحص</button>
+    <button type="button" id="btnCopy" class="secondary" tabindex="0">نسخ التقرير</button>
+  </div>
+</div>
+
+<div class="grid">
+  <!-- 1. المتصفح والشبكة -->
+  <div class="card half">
+    <h2>1) المتصفح والتاريخ والقدرات</h2>
+    <div class="ua-box" id="uaBox">-</div>
+    <div id="envRows"></div>
+  </div>
+
+  <!-- 2. WebRTC / ICE -->
+  <div class="card half">
+    <h2>2) دعم WebRTC / ICE (Google + Cloudflare STUN)</h2>
+    <div id="iceRows"></div>
+  </div>
+
+  <!-- 3. قنوات الاستقبال المباشر -->
+  <div class="card half">
+    <h2>3) قنوات الاستقبال (ntfy.sh) + فحص نفس النطاق</h2>
+    <div id="rxRows"></div>
+  </div>
+
+  <!-- 4. سجل الرسائل المستقبلة -->
+  <div class="card half">
+    <h2>4) الرسائل التي وصلت فعلياً من الجسر (Loopback)</h2>
+    <div class="log-box" id="echoLog">في انتظار فتح SSE / WebSocket...</div>
+  </div>
+
+  <!-- 5. فحص طرق الإرسال -->
+  <div class="card">
+    <h2>5) فحص طرق الإرسال والاستعلام عبر HTTPS إلى ntfy.sh (والوصول الفعلي عبر SSE/WS)</h2>
+    <div id="txRows"></div>
+  </div>
+</div>
+
+<div id="summaryBox">
+  <h2>الخلاصة التلقائية</h2>
+  <div id="summaryText">جاري تشغيل الفحوصات... انتظر حوالي 10 ثوانٍ حتى تكتمل كل الطرق.</div>
+</div>
+
 <script>
-function card(id, title, cls, detail) {
-  var el = document.getElementById(id);
-  if (!el) {
-    el = document.createElement('div');
-    el.id = id;
-    document.getElementById('out').appendChild(el);
-  }
-  el.className = 'card ' + cls;
-  el.innerHTML = '<div class="lbl">' + title + '</div><div class="val">' + detail + '</div>';
-}
+(function () {
+  var NTFY_BASE = 'https://ntfy.sh';
+  var NTFY_WS_BASE = 'wss://ntfy.sh';
+  var runId = 0;
+  var timers = [];
+  var activeXhrs = [];
+  var activeES = null;
+  var activeWS = null;
+  var activePC = null;
+  var state = {};
 
-function testIce() {
-  var PC = window.RTCPeerConnection || window.webkitRTCPeerConnection || window.mozRTCPeerConnection;
-  if (!PC) {
-    card('c_ice', '2) دعم WebRTC / ICE', 'fail', 'غير مدعوم في هذا المتصفح — استخدم الجسر البديل في areeb-link.js');
-    return;
+  function el(id) {
+    return document.getElementById(id);
   }
-  card('c_ice', '2) دعم WebRTC / ICE', 'warn', 'جاري جمع عناوين STUN...');
-  var done = false;
-  var gotSrflx = false;
-  var pc;
-  try {
-    pc = new PC({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
-    pc.createDataChannel('t');
-    pc.onicecandidate = function (ev) {
-      if (ev && ev.candidate && ev.candidate.candidate) {
-        if (ev.candidate.candidate.indexOf('srflx') !== -1) gotSrflx = true;
-      } else if (!done) {
-        done = true;
-        try { pc.close(); } catch (e) {}
-        card('c_ice', '2) دعم WebRTC / ICE', gotSrflx ? 'pass' : 'fail',
-          gotSrflx ? 'نجح جمع عنوان خارجي عبر STUN (srflx)' : 'فشل جمع srflx — غالباً UDP/STUN محجوب أو WebRTC محدود في TV Bro');
-      }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function getQueryTopic() {
+    var m = (window.location.search || '').match(/[?&]topic=([a-zA-Z0-9_-]{3,48})/);
+    if (m && m[1]) return m[1];
+    return 'areeb-jrn-v3-diag-' + new Date().getTime().toString(36) + '-' + Math.floor(Math.random() * 9000 + 1000);
+  }
+
+  function addTimer(fn, ms) {
+    var t = setTimeout(fn, ms);
+    timers.push(t);
+    return t;
+  }
+
+  function cleanup() {
+    var i;
+    for (i = 0; i < timers.length; i++) {
+      clearTimeout(timers[i]);
+    }
+    timers = [];
+    for (i = 0; i < activeXhrs.length; i++) {
+      try { activeXhrs[i].abort(); } catch (e) {}
+    }
+    activeXhrs = [];
+    if (activeES) {
+      try { activeES.close(); } catch (e) {}
+      activeES = null;
+    }
+    if (activeWS) {
+      try { activeWS.close(); } catch (e) {}
+      activeWS = null;
+    }
+    if (activePC) {
+      try { activePC.close(); } catch (e) {}
+      activePC = null;
+    }
+  }
+
+  function setRow(containerId, rowId, label, text, status, isArabicVal, badgeText, badgeCls) {
+    var container = el(containerId);
+    if (!container) return;
+    var row = el(rowId);
+    if (!row) {
+      row = document.createElement('div');
+      row.id = rowId;
+      container.appendChild(row);
+    }
+    row.className = 'row ' + (status || 'info');
+    var badge = '';
+    if (badgeText) {
+      badge = '<span class="badge ' + (badgeCls || 'b-wait') + '">' + escapeHtml(badgeText) + '</span>';
+    }
+    var valClass = isArabicVal ? 'val ar' : 'val';
+    row.innerHTML =
+      '<div class="label">' + escapeHtml(label) + ' ' + badge + '</div>' +
+      '<div class="' + valClass + '">' + escapeHtml(text) + '</div>';
+  }
+
+  function appendLog(line) {
+    var box = el('echoLog');
+    if (!box) return;
+    var ts = new Date();
+    var hh = ('0' + ts.getHours()).slice(-2);
+    var mm = ('0' + ts.getMinutes()).slice(-2);
+    var ss = ('0' + ts.getSeconds()).slice(-2);
+    var entry = '[' + hh + ':' + mm + ':' + ss + '] ' + line;
+    if (box.innerHTML.indexOf('في انتظار') === 0) {
+      box.textContent = entry;
+    } else {
+      box.textContent = box.textContent + '\n' + entry;
+    }
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function getTagRowMeta(tag) {
+    var map = {
+      'PING_XHR_GET_PUB': { rowId: 'tx_xhr_get_pub', label: 'B) XHR GET Publish (/publish?message=...)' },
+      'PING_XHR_POST_TEXT': { rowId: 'tx_xhr_post_text', label: 'C) XHR POST (text/plain — بلا Preflight)' },
+      'PING_XHR_POST_JSON': { rowId: 'tx_xhr_post_json', label: 'D) XHR POST (application/json — مع Preflight)' },
+      'PING_FETCH_CORS': { rowId: 'tx_fetch_cors', label: 'E) fetch POST (text/plain, mode: cors)' },
+      'PING_FETCH_NOCORS': { rowId: 'tx_fetch_nocors', label: 'F) fetch POST (text/plain, mode: no-cors)' },
+      'PING_BEACON': { rowId: 'tx_beacon', label: 'G) navigator.sendBeacon (text/plain)' },
+      'PING_IMG_GET': { rowId: 'tx_img', label: 'H) Image GET (/publish عبر <img>)' }
     };
-    pc.createOffer(function (offer) {
-      pc.setLocalDescription(offer, function () {}, function (e) {
-        if (!done) { done = true; card('c_ice', '2) دعم WebRTC / ICE', 'fail', 'setLocalDescription: ' + e); }
-      });
-    }, function (e) {
-      if (!done) { done = true; card('c_ice', '2) دعم WebRTC / ICE', 'fail', 'createOffer: ' + e); }
-    });
-    setTimeout(function () {
-      if (!done) {
-        done = true;
-        try { pc.close(); } catch (e) {}
-        card('c_ice', '2) دعم WebRTC / ICE', gotSrflx ? 'pass' : 'fail',
-          gotSrflx ? 'نجح جزئياً (srflx)' : 'انتهت المهلة دون استجابة STUN');
-      }
-    }, 6000);
-  } catch (e) {
-    card('c_ice', '2) دعم WebRTC / ICE', 'fail', 'خطأ: ' + (e.message || e));
+    return map[tag] || null;
   }
-}
 
-function testRelay() {
-  var topic = 'areeb-diag-' + String(Math.floor(Math.random() * 999999));
-  var url = 'https://ntfy.sh/' + topic;
-  card('c_xhr', '3) جسر HTTPS (XMLHttpRequest)', 'warn', 'جاري الإرسال...');
-  var xhr = new XMLHttpRequest();
-  xhr.open('POST', url, true);
-  xhr.setRequestHeader('Content-Type', 'text/plain');
-  xhr.timeout = 7000;
-  xhr.onreadystatechange = function () {
-    if (xhr.readyState === 4) {
-      if (xhr.status >= 200 && xhr.status < 300) {
-        card('c_xhr', '3) جسر HTTPS (XMLHttpRequest)', 'pass', 'نجح POST بحالة ' + xhr.status);
-      } else {
-        card('c_xhr', '3) جسر HTTPS (XMLHttpRequest)', 'fail', 'فشل: HTTP ' + xhr.status);
+  function markEcho(source, msgText) {
+    if (!msgText) return;
+    var keys = [
+      'PING_XHR_GET_PUB',
+      'PING_XHR_POST_TEXT',
+      'PING_XHR_POST_JSON',
+      'PING_FETCH_CORS',
+      'PING_FETCH_NOCORS',
+      'PING_BEACON',
+      'PING_IMG_GET'
+    ];
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (msgText.indexOf(k) !== -1) {
+        if (!state.echoes[k]) state.echoes[k] = [];
+        if (state.echoes[k].indexOf(source) === -1) {
+          state.echoes[k].push(source);
+          state.txResults[k] = state.txResults[k] || {};
+          state.txResults[k].echoed = true;
+          updateTxRowFromState(k);
+          updateSummary();
+        }
       }
     }
-  };
-  xhr.onerror = function () { card('c_xhr', '3) جسر HTTPS (XMLHttpRequest)', 'fail', 'NETWORK_ERROR'); };
-  xhr.ontimeout = function () { card('c_xhr', '3) جسر HTTPS (XMLHttpRequest)', 'fail', 'TIMEOUT'); };
-  xhr.send('ping');
-}
-
-function testSse() {
-  if (typeof window.EventSource !== 'function') {
-    card('c_sse', '4) استقبال SSE (EventSource)', 'fail', 'غير مدعوم — سيعمل areeb-link.js عبر Polling تلقائياً');
-    return;
   }
-  card('c_sse', '4) استقبال SSE (EventSource)', 'warn', 'جاري فتح قناة SSE...');
-  var topic = 'areeb-sse-' + String(Math.floor(Math.random() * 999999));
-  var es;
-  var closed = false;
-  try {
-    es = new EventSource('https://ntfy.sh/' + topic + '/sse');
-  } catch (e) {
-    card('c_sse', '4) استقبال SSE (EventSource)', 'fail', 'خطأ: ' + (e.message || e));
-    return;
+
+  function updateTxRowFromState(tag) {
+    var meta = getTagRowMeta(tag);
+    if (!meta) return;
+    var r = state.txResults[tag] || {};
+    var echoes = state.echoes[tag] || [];
+    var status = 'info';
+    var badgeText = 'قيد الفحص';
+    var badgeCls = 'b-wait';
+
+    if (echoes.length > 0) {
+      status = 'ok';
+      badgeText = 'وصل عبر ' + echoes.join('+');
+      badgeCls = 'b-ok';
+    } else if (r.done) {
+      if (r.httpOk) {
+        status = 'warn';
+        badgeText = 'HTTP ' + r.status + ' (بانتظار صدى)';
+        badgeCls = 'b-warn';
+      } else if (r.opaque) {
+        status = 'warn';
+        badgeText = 'أُرسل (لا يظهر الصدى)';
+        badgeCls = 'b-warn';
+      } else {
+        status = 'err';
+        badgeText = 'فشل الإرسال';
+        badgeCls = 'b-err';
+      }
+    }
+
+    var detail = r.detail || 'جاري الإرسال...';
+    if (echoes.length > 0) {
+      detail = detail + ' | ECHO OK (' + echoes.join(',') + ')';
+    }
+    setRow('txRows', meta.rowId, meta.label, detail, status, false, badgeText, badgeCls);
   }
-  var timer = setTimeout(function () {
-    if (!closed) { closed = true; try { es.close(); } catch (e) {} card('c_sse', '4) استقبال SSE (EventSource)', 'fail', 'انتهت مهلة فتح القناة'); }
-  }, 6000);
-  es.onopen = function () {
-    if (!closed) { closed = true; clearTimeout(timer); try { es.close(); } catch (e) {} card('c_sse', '4) استقبال SSE (EventSource)', 'pass', 'نجح فتح SSE بنجاح'); }
+
+  function updateSummary() {
+    var box = el('summaryText');
+    if (!box) return;
+    var workingTx = [];
+    var txNames = {
+      'PING_XHR_GET_PUB': 'XHR GET (/publish)',
+      'PING_XHR_POST_TEXT': 'XHR POST (text/plain)',
+      'PING_XHR_POST_JSON': 'XHR POST (JSON/Preflight)',
+      'PING_FETCH_CORS': 'fetch POST (cors)',
+      'PING_FETCH_NOCORS': 'fetch POST (no-cors)',
+      'PING_BEACON': 'sendBeacon',
+      'PING_IMG_GET': 'Image GET'
+    };
+    var keys = Object.keys(txNames);
+    for (var i = 0; i < keys.length; i++) {
+      if (state.echoes[keys[i]] && state.echoes[keys[i]].length > 0) {
+        workingTx.push(txNames[keys[i]]);
+      }
+    }
+
+    var rxParts = [];
+    if (state.sseOk) rxParts.push('SSE (EventSource)');
+    if (state.wsOk) rxParts.push('WebSocket (wss)');
+
+    var html = '';
+    html += '<strong>الاستقبال:</strong> ' + (rxParts.length ? '<span style="color:#4ade80">' + rxParts.join(' + ') + ' يعمل</span>' : '<span style="color:#f87171">لم ينجح بعد</span>') + ' &nbsp;|&nbsp; ';
+    html += '<strong>فحص نفس النطاق (XHR):</strong> ' + (state.sameOrigin === null ? 'قيد الفحص' : (state.sameOrigin ? '<span style="color:#4ade80">نجح</span>' : '<span style="color:#f87171">فشل</span>')) + ' &nbsp;|&nbsp; ';
+    html += '<strong>WebRTC srflx:</strong> ' + (state.iceSrflx ? '<span style="color:#4ade80">نعم</span>' : 'لا') + '<br>';
+
+    if (workingTx.length > 0) {
+      html += '<strong>الطرق التي وصلت فعلياً عبر الجسر (التشخيص الحاسم):</strong> <span style="color:#4ade80; font-weight:bold;">' + escapeHtml(workingTx.join(' ، ')) + '</span>';
+      if ((!state.echoes['PING_XHR_POST_JSON'] || !state.echoes['PING_XHR_POST_JSON'].length) &&
+          ((state.echoes['PING_XHR_POST_TEXT'] && state.echoes['PING_XHR_POST_TEXT'].length) ||
+           (state.echoes['PING_FETCH_NOCORS'] && state.echoes['PING_FETCH_NOCORS'].length))) {
+        html += '<br><strong>السبب المرجح للخطأ السابق:</strong> رفض طلب <code>Preflight OPTIONS</code> عند الإرسال بـ <code>application/json</code> أو ترويسات مخصصة في Chrome 83.';
+      }
+    } else if (state.allTxFinished) {
+      if (state.sameOrigin === false) {
+        html += '<span style="color:#f87171"><strong>التشخيص:</strong> حتى طلب XHR لنفس النطاق فشل؛ تحقق من إعدادات أو مانع الإعلانات داخل TV Bro.</span>';
+      } else {
+        html += '<span style="color:#fbbf24"><strong>التشخيص:</strong> لم تصل أي رسالة صدى إلى SSE/WS. عطّل مانع الإعلانات في TV Bro وأعد الفحص، وصوّر هذه الشاشة بالكامل.</span>';
+      }
+    } else {
+      html += 'جاري إكمال فحص طرق الإرسال...';
+    }
+    box.innerHTML = html;
+  }
+
+  function runXhr(opts, myRun) {
+    var t0 = new Date().getTime();
+    var xhr;
+    try {
+      xhr = new XMLHttpRequest();
+    } catch (e) {
+      opts.done(false, 0, 0, 'XHR_CREATE_ERR: ' + e.message, 0);
+      return;
+    }
+    activeXhrs.push(xhr);
+    var finished = false;
+    function finish(ok, evName) {
+      if (finished || myRun !== runId) return;
+      finished = true;
+      var ms = new Date().getTime() - t0;
+      var bodyLen = 0;
+      try { bodyLen = (xhr.responseText || '').length; } catch (e) {}
+      opts.done(ok, xhr.status || 0, xhr.readyState || 0, evName + ' | status=' + (xhr.status || 0) + ' ready=' + (xhr.readyState || 0) + ' len=' + bodyLen + ' (' + ms + 'ms)', ms);
+    }
+
+    try {
+      xhr.open(opts.method, opts.url, true);
+      xhr.withCredentials = false;
+      xhr.timeout = 7000;
+      if (opts.contentType) {
+        xhr.setRequestHeader('Content-Type', opts.contentType);
+      }
+      xhr.onload = function () {
+        var ok = xhr.status >= 200 && xhr.status < 300;
+        finish(ok, ok ? 'LOAD' : 'HTTP_ERR');
+      };
+      xhr.onerror = function () {
+        finish(false, 'NETWORK_ERROR');
+      };
+      xhr.ontimeout = function () {
+        finish(false, 'TIMEOUT');
+      };
+      xhr.onabort = function () {
+        finish(false, 'ABORT');
+      };
+      xhr.send(opts.body !== undefined ? opts.body : null);
+    } catch (e) {
+      if (!finished && myRun === runId) {
+        finished = true;
+        opts.done(false, 0, 0, 'EXCEPTION: ' + (e && e.message ? e.message : e), new Date().getTime() - t0);
+      }
+    }
+  }
+
+  function runEnv(myRun) {
+    el('uaBox').textContent = navigator.userAgent || 'غير متاح';
+    var dateStr = new Date().toString();
+    setRow('envRows', 'env_date', 'التاريخ والوقت', dateStr, 'info', false);
+    setRow('envRows', 'env_proto', 'بروتوكول الصفحة / الاتصال', window.location.protocol + '//' + (window.location.host || 'local') + ' | online=' + (navigator.onLine ? 'yes' : 'no'), window.location.protocol === 'https:' ? 'ok' : 'warn', false);
+    var caps =
+      'WS:' + (typeof window.WebSocket === 'function' ? 'Y' : 'N') +
+      ' | ES:' + (typeof window.EventSource === 'function' ? 'Y' : 'N') +
+      ' | fetch:' + (typeof window.fetch === 'function' ? 'Y' : 'N') +
+      ' | Beacon:' + (navigator && typeof navigator.sendBeacon === 'function' ? 'Y' : 'N') +
+      ' | RTC:' + ((window.RTCPeerConnection || window.webkitRTCPeerConnection) ? 'Y' : 'N');
+    setRow('envRows', 'env_caps', 'واجهات المتصفح', caps, 'ok', false);
+    if (myRun !== runId) return;
+  }
+
+  function runSameOriginCheck(myRun) {
+    if (window.location.protocol === 'file:') {
+      state.sameOrigin = null;
+      setRow('rxRows', 'rx_same', 'A0) XHR نفس النطاق', 'تم التخطي (ملف محلي file:)', 'warn', true);
+      return;
+    }
+    var url = window.location.href.split('#')[0].split('?')[0] + '?diag_t=' + new Date().getTime();
+    setRow('rxRows', 'rx_same', 'A0) XHR نفس النطاق', 'جاري الفحص...', 'info', true);
+    runXhr({
+      method: 'GET',
+      url: url,
+      done: function (ok, status, ready, detail) {
+        if (myRun !== runId) return;
+        state.sameOrigin = ok;
+        setRow('rxRows', 'rx_same', 'A0) XHR نفس النطاق', detail, ok ? 'ok' : 'err', false, ok ? 'نجح' : 'فشل', ok ? 'b-ok' : 'b-err');
+        updateSummary();
+      }
+    }, myRun);
+  }
+
+  function runICE(myRun) {
+    var PC = window.RTCPeerConnection || window.webkitRTCPeerConnection;
+    if (!PC) {
+      setRow('iceRows', 'ice_res', 'WebRTC', 'غير مدعوم في هذا المتصفح', 'err', true);
+      return;
+    }
+    setRow('iceRows', 'ice_res', 'حالة جمع ICE', 'جاري الاتصال بـ STUN...', 'info', true);
+    var types = {};
+    var srflxAddr = '';
+    var done = false;
+
+    function renderIce(finalFlag) {
+      if (myRun !== runId) return;
+      var list = Object.keys(types);
+      state.iceSrflx = !!types['srflx'];
+      var txt = list.length ? ('أنواع المرشحين: ' + list.join(', ') + (srflxAddr ? ' | srflx=' + srflxAddr : '')) : (finalFlag ? 'لم يتم جمع أي عنوان' : 'جاري الجمع...');
+      var st = types['srflx'] ? 'ok' : (finalFlag ? 'warn' : 'info');
+      setRow('iceRows', 'ice_res', 'النتيجة (STUN)', txt, st, false, types['srflx'] ? 'نجح srflx' : (finalFlag ? 'بدون srflx' : 'يعمل'), types['srflx'] ? 'b-ok' : 'b-warn');
+      updateSummary();
+    }
+
+    try {
+      var pc = new PC({
+        iceServers: [
+          { urls: 'stun:stun.l.google.com:19302' },
+          { urls: 'stun:stun.cloudflare.com:3478' }
+        ]
+      });
+      activePC = pc;
+      pc.createDataChannel('diag');
+      pc.onicecandidate = function (ev) {
+        if (myRun !== runId || done) return;
+        if (!ev || !ev.candidate) {
+          done = true;
+          renderIce(true);
+          return;
+        }
+        var c = ev.candidate.candidate || '';
+        var tm = c.match(/ typ ([a-zA-Z]+)/);
+        if (tm && tm[1]) {
+          types[tm[1]] = true;
+          if (tm[1] === 'srflx' && !srflxAddr) {
+            var parts = c.split(' ');
+            if (parts.length > 4) srflxAddr = parts[4];
+          }
+          renderIce(false);
+        }
+      };
+      pc.createOffer().then(function (offer) {
+        return pc.setLocalDescription(offer);
+      }).catch(function (err) {
+        if (myRun !== runId) return;
+        setRow('iceRows', 'ice_res', 'خطأ WebRTC', String(err && err.message ? err.message : err), 'err', false);
+      });
+      addTimer(function () {
+        if (!done && myRun === runId) {
+          done = true;
+          renderIce(true);
+          try { pc.close(); } catch (e) {}
+        }
+      }, 5000);
+    } catch (e) {
+      setRow('iceRows', 'ice_res', 'استثناء WebRTC', String(e && e.message ? e.message : e), 'err', false);
+    }
+  }
+
+  function handleIncomingPayload(source, raw) {
+    var msgText = raw;
+    try {
+      var obj = JSON.parse(raw);
+      if (obj && obj.event) {
+        if (obj.event === 'open' || obj.event === 'keepalive') {
+          appendLog(source + ' event: ' + obj.event);
+          return;
+        }
+        if (obj.event === 'message') {
+          msgText = obj.message || '';
+        }
+      }
+    } catch (e) {}
+    appendLog(source + ' RX: ' + msgText);
+    markEcho(source, msgText);
+  }
+
+  function runSSE(topic, myRun, onReady) {
+    var called = false;
+    function triggerReady() {
+      if (called || myRun !== runId) return;
+      called = true;
+      if (onReady) onReady();
+    }
+    if (typeof window.EventSource !== 'function') {
+      setRow('rxRows', 'rx_sse', 'SSE (EventSource)', 'غير مدعوم', 'err', true);
+      triggerReady();
+      return;
+    }
+    var sseUrl = NTFY_BASE + '/' + encodeURIComponent(topic) + '/sse';
+    setRow('rxRows', 'rx_sse', 'SSE (EventSource)', 'جاري فتح الاتصال: ' + sseUrl, 'info', false);
+    try {
+      var es = new EventSource(sseUrl);
+      activeES = es;
+      es.onopen = function () {
+        if (myRun !== runId) return;
+        state.sseOk = true;
+        setRow('rxRows', 'rx_sse', 'SSE (EventSource)', 'متصل ويستقبل من ' + sseUrl, 'ok', false, 'نجح', 'b-ok');
+        appendLog('SSE OPENED');
+        updateSummary();
+        triggerReady();
+      };
+      es.onmessage = function (ev) {
+        if (myRun !== runId) return;
+        handleIncomingPayload('SSE', ev.data || '');
+      };
+      es.onerror = function () {
+        if (myRun !== runId) return;
+        var st = state.sseOk ? 'warn' : 'err';
+        setRow('rxRows', 'rx_sse', 'SSE (EventSource)', 'حدث خطأ أو إعادة اتصال (readyState=' + es.readyState + ')', st, false, state.sseOk ? 'إعادة اتصال' : 'فشل', state.sseOk ? 'b-warn' : 'b-err');
+        if (!state.sseOk) triggerReady();
+      };
+      addTimer(triggerReady, 2500);
+    } catch (e) {
+      setRow('rxRows', 'rx_sse', 'SSE (EventSource)', 'استثناء: ' + e.message, 'err', false);
+      triggerReady();
+    }
+  }
+
+  function runWS(topic, myRun) {
+    if (typeof window.WebSocket !== 'function') {
+      setRow('rxRows', 'rx_ws', 'استقبال WebSocket (wss)', 'غير مدعوم', 'err', true);
+      return;
+    }
+    var wsUrl = NTFY_WS_BASE + '/' + encodeURIComponent(topic) + '/ws';
+    setRow('rxRows', 'rx_ws', 'استقبال WebSocket (wss)', 'جاري فتح الاتصال...', 'info', true);
+    try {
+      var ws = new WebSocket(wsUrl);
+      activeWS = ws;
+      ws.onopen = function () {
+        if (myRun !== runId) return;
+        state.wsOk = true;
+        setRow('rxRows', 'rx_ws', 'استقبال WebSocket (wss)', 'متصل: ' + wsUrl, 'ok', false, 'نجح', 'b-ok');
+        appendLog('WS OPENED');
+        updateSummary();
+      };
+      ws.onmessage = function (ev) {
+        if (myRun !== runId) return;
+        handleIncomingPayload('WS', ev.data || '');
+      };
+      ws.onerror = function () {
+        if (myRun !== runId) return;
+        if (!state.wsOk) {
+          setRow('rxRows', 'rx_ws', 'استقبال WebSocket (wss)', 'تعذر فتح WebSocket', 'err', true, 'فشل', 'b-err');
+        }
+      };
+      ws.onclose = function (ev) {
+        if (myRun !== runId) return;
+        var code = ev && ev.code ? ev.code : 0;
+        var reason = ev && ev.reason ? (' ' + ev.reason) : '';
+        if (!state.wsOk) {
+          setRow('rxRows', 'rx_ws', 'استقبال WebSocket (wss)', 'أُغلق code=' + code + reason, 'err', false, 'مغلق', 'b-err');
+        }
+      };
+    } catch (e) {
+      setRow('rxRows', 'rx_ws', 'استقبال WebSocket (wss)', 'استثناء: ' + e.message, 'err', false);
+    }
+  }
+
+  function runTxSequence(topic, myRun) {
+    var topicUrl = NTFY_BASE + '/' + encodeURIComponent(topic);
+    var step = 0;
+
+    function next(fn) {
+      var delay = step * 800;
+      step++;
+      addTimer(function () {
+        if (myRun !== runId) return;
+        fn();
+      }, delay);
+    }
+
+    // A) XHR GET Poll
+    next(function () {
+      var pollUrl = topicUrl + '/json?poll=1&since=10m&_=' + new Date().getTime();
+      setRow('txRows', 'tx_xhr_poll', 'A) XHR GET Poll (/json?poll=1)', 'جاري الطلب...', 'info', true);
+      runXhr({
+        method: 'GET',
+        url: pollUrl,
+        done: function (ok, status, ready, detail) {
+          if (myRun !== runId) return;
+          setRow('txRows', 'tx_xhr_poll', 'A) XHR GET Poll (/json?poll=1)', detail, ok ? 'ok' : 'err', false, ok ? 'نجح GET' : 'فشل GET', ok ? 'b-ok' : 'b-err');
+        }
+      }, myRun);
+    });
+
+    // B) XHR GET Publish
+    next(function () {
+      var tag = 'PING_XHR_GET_PUB';
+      state.txResults[tag] = { detail: 'جاري الإرسال...' };
+      updateTxRowFromState(tag);
+      var url = topicUrl + '/publish?message=' + encodeURIComponent(tag) + '&_=' + new Date().getTime();
+      runXhr({
+        method: 'GET',
+        url: url,
+        done: function (ok, status, ready, detail) {
+          if (myRun !== runId) return;
+          state.txResults[tag] = { done: true, httpOk: ok, status: status, detail: detail };
+          updateTxRowFromState(tag);
+          updateSummary();
+        }
+      }, myRun);
+    });
+
+    // C) XHR POST text/plain (Simple request - NO Preflight)
+    next(function () {
+      var tag = 'PING_XHR_POST_TEXT';
+      state.txResults[tag] = { detail: 'جاري الإرسال...' };
+      updateTxRowFromState(tag);
+      runXhr({
+        method: 'POST',
+        url: topicUrl,
+        contentType: 'text/plain;charset=UTF-8',
+        body: tag,
+        done: function (ok, status, ready, detail) {
+          if (myRun !== runId) return;
+          state.txResults[tag] = { done: true, httpOk: ok, status: status, detail: detail };
+          updateTxRowFromState(tag);
+          updateSummary();
+        }
+      }, myRun);
+    });
+
+    // D) XHR POST application/json (Triggers CORS Preflight OPTIONS)
+    next(function () {
+      var tag = 'PING_XHR_POST_JSON';
+      state.txResults[tag] = { detail: 'جاري الإرسال...' };
+      updateTxRowFromState(tag);
+      runXhr({
+        method: 'POST',
+        url: NTFY_BASE + '/',
+        contentType: 'application/json',
+        body: JSON.stringify({ topic: topic, message: tag }),
+        done: function (ok, status, ready, detail) {
+          if (myRun !== runId) return;
+          state.txResults[tag] = { done: true, httpOk: ok, status: status, detail: detail };
+          updateTxRowFromState(tag);
+          updateSummary();
+        }
+      }, myRun);
+    });
+
+    // E) fetch POST text/plain mode: cors
+    next(function () {
+      var tag = 'PING_FETCH_CORS';
+      if (typeof window.fetch !== 'function') {
+        state.txResults[tag] = { done: true, detail: 'fetch غير مدعوم' };
+        updateTxRowFromState(tag);
+        return;
+      }
+      var t0 = new Date().getTime();
+      state.txResults[tag] = { detail: 'جاري الإرسال...' };
+      updateTxRowFromState(tag);
+      fetch(topicUrl, {
+        method: 'POST',
+        mode: 'cors',
+        credentials: 'omit',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: tag
+      }).then(function (resp) {
+        if (myRun !== runId) return;
+        var ms = new Date().getTime() - t0;
+        var ok = resp && resp.ok;
+        state.txResults[tag] = { done: true, httpOk: ok, status: resp ? resp.status : 0, detail: 'RESP | status=' + (resp ? resp.status : 0) + ' type=' + (resp ? resp.type : '') + ' (' + ms + 'ms)' };
+        updateTxRowFromState(tag);
+        updateSummary();
+      }).catch(function (err) {
+        if (myRun !== runId) return;
+        var ms = new Date().getTime() - t0;
+        state.txResults[tag] = { done: true, httpOk: false, status: 0, detail: 'FETCH_ERR: ' + (err && err.message ? err.message : err) + ' (' + ms + 'ms)' };
+        updateTxRowFromState(tag);
+        updateSummary();
+      });
+    });
+
+    // F) fetch POST text/plain mode: no-cors
+    next(function () {
+      var tag = 'PING_FETCH_NOCORS';
+      if (typeof window.fetch !== 'function') {
+        state.txResults[tag] = { done: true, detail: 'fetch غير مدعوم' };
+        updateTxRowFromState(tag);
+        return;
+      }
+      var t0 = new Date().getTime();
+      state.txResults[tag] = { detail: 'جاري الإرسال...' };
+      updateTxRowFromState(tag);
+      fetch(topicUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        credentials: 'omit',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: tag
+      }).then(function () {
+        if (myRun !== runId) return;
+        var ms = new Date().getTime() - t0;
+        state.txResults[tag] = { done: true, opaque: true, detail: 'OPAQUE_SENT (' + ms + 'ms) — تحقق من وصول الصدى' };
+        updateTxRowFromState(tag);
+        updateSummary();
+      }).catch(function (err) {
+        if (myRun !== runId) return;
+        var ms = new Date().getTime() - t0;
+        state.txResults[tag] = { done: true, httpOk: false, detail: 'NOCORS_ERR: ' + (err && err.message ? err.message : err) + ' (' + ms + 'ms)' };
+        updateTxRowFromState(tag);
+        updateSummary();
+      });
+    });
+
+    // G) navigator.sendBeacon
+    next(function () {
+      var tag = 'PING_BEACON';
+      if (!navigator || typeof navigator.sendBeacon !== 'function') {
+        state.txResults[tag] = { done: true, detail: 'sendBeacon غير مدعوم' };
+        updateTxRowFromState(tag);
+        return;
+      }
+      try {
+        var queued = navigator.sendBeacon(topicUrl, tag);
+        state.txResults[tag] = { done: true, opaque: queued, httpOk: false, detail: 'queued=' + (queued ? 'true' : 'false') + ' — تحقق من وصول الصدى' };
+      } catch (e) {
+        state.txResults[tag] = { done: true, httpOk: false, detail: 'BEACON_ERR: ' + e.message };
+      }
+      updateTxRowFromState(tag);
+      updateSummary();
+    });
+
+    // H) Image GET fallback
+    next(function () {
+      var tag = 'PING_IMG_GET';
+      var img = new Image();
+      state.txResults[tag] = { done: true, opaque: true, detail: 'أُرسل طلب <img> — تحقق من وصول الصدى' };
+      updateTxRowFromState(tag);
+      img.onload = function () {
+        if (myRun !== runId) return;
+        state.txResults[tag].detail = 'IMG_ONLOAD — تحقق من وصول الصدى';
+        updateTxRowFromState(tag);
+      };
+      img.onerror = function () {
+        if (myRun !== runId) return;
+        state.txResults[tag].detail = 'IMG_ONERROR (طبيعي لأن الرد نصي) — العبرة بالصدى';
+        updateTxRowFromState(tag);
+      };
+      img.src = topicUrl + '/publish?message=' + encodeURIComponent(tag) + '&_=' + new Date().getTime();
+    });
+
+    // Final mark after grace period
+    addTimer(function () {
+      if (myRun !== runId) return;
+      state.allTxFinished = true;
+      updateSummary();
+    }, step * 800 + 2500);
+  }
+
+  function runAll() {
+    cleanup();
+    runId++;
+    var myRun = runId;
+    var topic = getQueryTopic();
+
+    state = {
+      topic: topic,
+      sameOrigin: null,
+      iceSrflx: false,
+      sseOk: false,
+      wsOk: false,
+      echoes: {},
+      txResults: {},
+      allTxFinished: false
+    };
+
+    el('topicLine').textContent = 'Topic: ' + NTFY_BASE + '/' + topic;
+    el('envRows').innerHTML = '';
+    el('iceRows').innerHTML = '';
+    el('rxRows').innerHTML = '';
+    el('txRows').innerHTML = '';
+    el('echoLog').textContent = 'في انتظار فتح SSE / WebSocket...';
+    el('summaryText').innerHTML = 'جاري تشغيل الفحوصات... انتظر حوالي 10 ثوانٍ حتى تكتمل كل الطرق.';
+
+    runEnv(myRun);
+    runSameOriginCheck(myRun);
+    runICE(myRun);
+    runWS(topic, myRun);
+    runSSE(topic, myRun, function () {
+      runTxSequence(topic, myRun);
+    });
+  }
+
+  el('btnRerun').onclick = runAll;
+  el('btnCopy').onclick = function () {
+    var txt =
+      'Topic: ' + state.topic + '\n' +
+      'UA: ' + (navigator.userAgent || '') + '\n' +
+      'ENV: ' + (el('envRows').innerText || '') + '\n' +
+      'ICE: ' + (el('iceRows').innerText || '') + '\n' +
+      'RX: ' + (el('rxRows').innerText || '') + '\n' +
+      'TX: ' + (el('txRows').innerText || '') + '\n' +
+      'SUMMARY: ' + (el('summaryText').innerText || '');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () {
+        el('btnCopy').textContent = 'تم النسخ';
+        setTimeout(function () { el('btnCopy').textContent = 'نسخ التقرير'; }, 2000);
+      }).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); el('btnCopy').textContent = 'تم النسخ'; } catch (e) {}
+      document.body.removeChild(ta);
+      setTimeout(function () { el('btnCopy').textContent = 'نسخ التقرير'; }, 2000);
+    }
   };
-  es.onerror = function () {
-    if (!closed) { closed = true; clearTimeout(timer); try { es.close(); } catch (e) {} card('c_sse', '4) استقبال SSE (EventSource)', 'fail', 'تعذر فتح SSE — سيتحول إلى Polling'); }
-  };
-}
-  function testSendMethods(bridgeUrl) {
-  // 1) GET بسيط بدون أي headers
-  var x1 = new XMLHttpRequest();
-  x1.open('GET', bridgeUrl, true);
-  x1.withCredentials = false;
-  x1.onload = function () { console.log('XHR GET OK:', x1.status); };
-  x1.onerror = function () { console.log('XHR GET FAIL:', x1.status, x1.readyState); };
-  x1.send();
 
-  // 2) POST بسيط (Simple Request: text/plain بلا ترويسات مخصصة)
-  var x2 = new XMLHttpRequest();
-  x2.open('POST', bridgeUrl, true);
-  x2.withCredentials = false;
-  x2.setRequestHeader('Content-Type', 'text/plain;charset=UTF-8');
-  x2.onload = function () { console.log('XHR POST OK:', x2.status); };
-  x2.onerror = function () { console.log('XHR POST FAIL:', x2.status, x2.readyState); };
-  x2.send('ping');
-
-  // 3) بديل الإرسال من التلفزيون عند حجب CORS في XHR
-  fetch(bridgeUrl, {
-    method: 'POST',
-    mode: 'no-cors',
-    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-    body: 'ping'
-  }).then(function () {
-    console.log('FETCH no-cors sent');
-  }).catch(function (e) {
-    console.log('FETCH FAIL:', e && e.message);
-  });
-}
-
-
-function runAll() {
-  document.getElementById('out').innerHTML = '';
-  card('c_env', '1) المتصفح والتاريخ على التلفزيون', 'pass',
-    'التاريخ: ' + (new Date()).toString() + ' | WebSocket: ' + (typeof window.WebSocket === 'function' ? 'نعم' : 'لا') +
-    ' | UA: ' + navigator.userAgent);
-  testIce();
-  testRelay();
-  testSse();
-  testSendMethods(bridgeUrl)
-}
-runAll();
+  runAll();
+})();
 </script>
 </body>
 </html>
