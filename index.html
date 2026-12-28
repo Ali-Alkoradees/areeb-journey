@@ -1,0 +1,4146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<title>رحلة أريب - تعلّم العربية والإنجليزية والرياضيات</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --bg2: #1e293b;
+    --card: #1e293b;
+    --card-light: #26354d;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --accent: #38bdf8;
+    --accent2: #fbbf24;
+    --ok: #22c55e;
+    --warn: #f59e0b;
+    --soft-err: #fb923c;
+    --border: #334155;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background-color: #0f172a;
+    color: #f8fafc;
+    font-family: 'Tajawal', 'Cairo', 'Noto Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+    direction: rtl;
+    text-align: right;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+  /* Theme worlds */
+  body.world-cars { --accent: #f97316; --accent2: #facc15; --bg: #0f172a; --bg2: #1e293b; }
+  body.world-space { --accent: #818cf8; --accent2: #38bdf8; --bg: #0b1026; --bg2: #172042; }
+  body.world-dino { --accent: #22c55e; --accent2: #fde047; --bg: #0b1f17; --bg2: #153528; }
+  body.world-sea { --accent: #06b6d4; --accent2: #67e8f9; --bg: #082032; --bg2: #11344d; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  /* Safe overscan container for Dansat TV */
+  .app-shell {
+    padding: 24px 28px 32px 28px;
+    max-width: 1400px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+  @media (max-width: 640px) {
+    .app-shell {
+      padding: 12px 12px 24px 12px;
+    }
+  }
+
+  /* Focus ring critical for TV Remote D-Pad */
+  button:focus, input:focus, select:focus, [tabindex="0"]:focus {
+    outline: 4px solid #fbbf24 !important;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 7px rgba(251, 191, 36, 0.35) !important;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    color: #f8fafc;
+    background-color: #334155;
+    border-radius: 16px;
+    padding: 12px 18px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: transform 0.1s ease, background-color 0.15s ease;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  button:active {
+    transform: scale(0.97);
+  }
+
+  /* Header Bar */
+  .topbar {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    background-color: var(--bg2);
+    border: 2px solid var(--border);
+    border-radius: 22px;
+    padding: 12px 18px;
+    margin-bottom: 18px;
+  }
+  .brand {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    margin: 4px 0;
+  }
+  .brand-icon {
+    font-size: 36px;
+    margin-left: 12px;
+    line-height: 1;
+  }
+  .brand-title {
+    font-size: 26px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+  .brand-sub {
+    font-size: 14px;
+    color: #cbd5e1;
+    margin-top: 2px;
+  }
+  .top-actions {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-align-items: center;
+    align-items: center;
+  }
+  .top-actions > button {
+    margin: 4px 6px;
+  }
+  .btn-settings-big {
+    min-width: 158px;
+    min-height: 58px;
+    font-size: 20px;
+    font-weight: 900;
+    background-color: #1d4ed8;
+    border: 3px solid #fbbf24;
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 12px 22px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  }
+  .btn-settings-big:hover {
+    background-color: #2563eb;
+  }
+  .btn-audio-test {
+    min-height: 54px;
+    font-size: 17px;
+    background-color: #0f766e;
+    border: 2px solid #5eead4;
+    color: #ffffff;
+  }
+  .btn-mode-switch {
+    min-height: 54px;
+    font-size: 16px;
+    background-color: #334155;
+    border: 2px solid #64748b;
+  }
+  .btn-primary {
+    background-color: var(--accent);
+    color: #0f172a;
+    border: 2px solid #ffffff;
+  }
+  .btn-green {
+    background-color: #16a34a;
+    color: #ffffff;
+    border: 2px solid #86efac;
+  }
+  .btn-amber {
+    background-color: #d97706;
+    color: #ffffff;
+    border: 2px solid #fde68a;
+  }
+  .btn-danger {
+    background-color: #b91c1c;
+    color: #ffffff;
+    border: 2px solid #fca5a5;
+  }
+  .btn-ghost {
+    background-color: #1e293b;
+    color: #e2e8f0;
+    border: 2px solid #475569;
+  }
+  .btn-big {
+    min-height: 60px;
+    font-size: 21px;
+    padding: 14px 24px;
+    border-radius: 18px;
+  }
+
+  /* Banners */
+  .audio-unlock-bar {
+    background-color: #7c2d12;
+    border: 3px solid #fbbf24;
+    color: #fef3c7;
+    border-radius: 18px;
+    padding: 12px 18px;
+    margin-bottom: 16px;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+  }
+  .status-strip {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .pill {
+    display: inline-block;
+    background-color: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    color: #e2e8f0;
+    margin: 3px 0 3px 8px;
+  }
+  .pill-ok { border-color: #22c55e; color: #bbf7d0; background-color: #14532d; }
+  .pill-warn { border-color: #f59e0b; color: #fde68a; background-color: #451a03; }
+  .pill-info { border-color: #38bdf8; color: #bae6fd; background-color: #0c4a6e; }
+
+  /* Cards */
+  .card {
+    background-color: var(--bg2);
+    border: 2px solid var(--border);
+    border-radius: 24px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .card-title {
+    font-size: 22px;
+    font-weight: 900;
+    margin: 0 0 12px 0;
+    color: #ffffff;
+  }
+  .muted { color: #cbd5e1; font-size: 15px; line-height: 1.6; }
+
+  /* Flex grids with safe margins (no gap dependency) */
+  .flex-row {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin: -8px;
+  }
+  .flex-col-3 {
+    -webkit-flex: 1 1 260px;
+    flex: 1 1 260px;
+    margin: 8px;
+  }
+  .flex-col-2 {
+    -webkit-flex: 1 1 300px;
+    flex: 1 1 300px;
+    margin: 8px;
+  }
+  .flex-col-4 {
+    -webkit-flex: 1 1 180px;
+    flex: 1 1 180px;
+    margin: 8px;
+  }
+
+  /* Mode Cards */
+  .mode-card {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background-color: var(--card-light);
+    border: 3px solid var(--border);
+    border-radius: 24px;
+    padding: 24px 16px;
+    min-height: 195px;
+  }
+  .mode-card:hover {
+    border-color: var(--accent2);
+    background-color: #2c3e58;
+  }
+  .mode-card-emoji { font-size: 52px; display: block; margin-bottom: 10px; }
+  .mode-card-title { font-size: 23px; font-weight: 900; color: #ffffff; display: block; margin-bottom: 8px; }
+  .mode-card-desc { font-size: 15px; color: #cbd5e1; display: block; line-height: 1.5; font-weight: normal; }
+
+  /* Quick Join Panel */
+  .join-box {
+    background-color: #0b2545;
+    border: 3px solid #38bdf8;
+    border-radius: 22px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+  .join-title {
+    font-size: 21px;
+    font-weight: 900;
+    color: #e0f2fe;
+    margin: 0 0 12px 0;
+  }
+  .join-controls {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-justify-content: center;
+    justify-content: center;
+    -webkit-align-items: center;
+    align-items: center;
+  }
+  .room-input {
+    width: 240px;
+    height: 64px;
+    font-size: 32px;
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: 8px;
+    direction: ltr;
+    border-radius: 16px;
+    border: 3px solid #fbbf24;
+    background-color: #ffffff;
+    color: #0f172a;
+    padding: 6px 12px;
+    margin: 6px;
+  }
+  .room-input::-webkit-input-placeholder {
+    font-size: 17px;
+    letter-spacing: 0;
+    color: #64748b;
+  }
+  .room-input::placeholder {
+    font-size: 17px;
+    letter-spacing: 0;
+    color: #64748b;
+  }
+
+  /* QR Panel */
+  .qr-panel {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    background-color: #16243a;
+    border: 3px solid var(--accent);
+    border-radius: 22px;
+    padding: 18px;
+  }
+  .qr-box canvas, .qr-box svg { max-width: 100%; height: auto; display: block; }
+  .qr-box {
+    background-color: #ffffff;
+    padding: 10px;
+    border-radius: 16px;
+    margin: 8px 14px;
+    display: inline-block;
+    line-height: 0;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+  .qr-info {
+    -webkit-flex: 1 1 260px;
+    flex: 1 1 260px;
+    margin: 8px 14px;
+  }
+  .room-code-big {
+    font-size: 52px;
+    font-weight: 900;
+    color: #fde047;
+    letter-spacing: 10px;
+    direction: ltr;
+    display: inline-block;
+    background-color: #0f172a;
+    border: 3px solid #fbbf24;
+    border-radius: 18px;
+    padding: 8px 20px;
+    margin: 8px 0;
+  }
+  .url-chip {
+    direction: ltr;
+    text-align: left;
+    font-family: monospace;
+    font-size: 14px;
+    color: #bae6fd;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 8px 12px;
+    word-break: break-all;
+    margin-top: 8px;
+  }
+
+  /* Activity area */
+  .stage-box {
+    background-color: #162338;
+    border: 3px solid var(--accent);
+    border-radius: 26px;
+    padding: 22px;
+    text-align: center;
+    min-height: 360px;
+  }
+  .stage-box.is-ltr {
+    direction: ltr;
+    text-align: center;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 16px;
+    background-color: #0f172a;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid #475569;
+    margin-bottom: 14px;
+  }
+  .progress-fill {
+    height: 100%;
+    background-color: #22c55e;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .prompt-text {
+    font-size: 28px;
+    font-weight: 900;
+    color: #ffffff;
+    margin: 10px 0 16px 0;
+    line-height: 1.45;
+  }
+  .prompt-hero {
+    font-size: 72px;
+    font-weight: 900;
+    color: #fde047;
+    margin: 10px 0;
+    line-height: 1.2;
+  }
+  .choice-grid {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin: 12px -8px 0 -8px;
+  }
+  .choice-btn {
+    -webkit-flex: 1 1 180px;
+    flex: 1 1 180px;
+    max-width: 280px;
+    min-height: 118px;
+    margin: 8px;
+    background-color: #26354d;
+    border: 3px solid #475569;
+    border-radius: 22px;
+    padding: 16px 12px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 900;
+  }
+  .choice-btn:hover { border-color: #38bdf8; background-color: #2e4363; }
+  .choice-btn.hint-correct { border-color: #22c55e; background-color: #14532d; transform: scale(1.03); }
+  .choice-btn.hint-soft { opacity: 0.45; border-color: #fb923c; }
+  .choice-emoji { font-size: 46px; display: block; margin-bottom: 6px; line-height: 1.1; }
+  .choice-label { font-size: 24px; display: block; }
+
+  /* Tracing canvas */
+  .trace-wrap {
+    display: inline-block;
+    position: relative;
+    background-color: #ffffff;
+    border: 4px solid #38bdf8;
+    border-radius: 22px;
+    overflow: hidden;
+    margin: 8px auto;
+    touch-action: none;
+  }
+  .trace-canvas {
+    display: block;
+    touch-action: none;
+    cursor: crosshair;
+  }
+  .dir-badge {
+    display: inline-block;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background-color: #0c4a6e;
+    border: 2px solid #38bdf8;
+    color: #e0f2fe;
+    margin-bottom: 8px;
+  }
+
+  /* Ten Frame & Double Ten Frame (1-20) */
+  .ten-frames-wrap {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin: 12px 0;
+    direction: ltr;
+  }
+  .ten-frame {
+    display: inline-block;
+    background-color: #0f172a;
+    border: 3px solid #64748b;
+    border-radius: 16px;
+    padding: 8px;
+    margin: 8px;
+  }
+  .tf-row {
+    display: -webkit-flex;
+    display: flex;
+  }
+  .tf-cell {
+    width: 52px;
+    height: 52px;
+    margin: 4px;
+    border-radius: 12px;
+    background-color: #1e293b;
+    border: 2px solid #475569;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    font-size: 30px;
+  }
+  .tf-cell.filled {
+    background-color: #1e3a5f;
+    border-color: #38bdf8;
+  }
+  .tf-cell.filled-ten {
+    background-color: #14532d;
+    border-color: #4ade80;
+  }
+  @media (max-width: 540px) {
+    .tf-cell { width: 42px; height: 42px; margin: 3px; font-size: 24px; }
+  }
+
+  /* Number line */
+  .num-line {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin: 14px 0;
+  }
+  .nl-cell {
+    min-width: 66px;
+    min-height: 66px;
+    margin: 6px;
+    border-radius: 16px;
+    background-color: #26354d;
+    border: 3px solid #475569;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 900;
+    color: #ffffff;
+  }
+  .nl-cell.missing {
+    background-color: #78350f;
+    border-color: #fbbf24;
+    color: #fde047;
+  }
+
+  /* Feedback box (no harsh red!) */
+  .feedback-box {
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 18px;
+    font-size: 22px;
+    font-weight: 900;
+    min-height: 58px;
+    background-color: #0f172a;
+    border: 2px solid #334155;
+    color: #e2e8f0;
+  }
+  .feedback-box.ok {
+    background-color: #14532d;
+    border-color: #4ade80;
+    color: #dcfce7;
+  }
+  .feedback-box.nudge {
+    background-color: #431407;
+    border-color: #fb923c;
+    color: #ffedd5;
+  }
+
+  /* Dual preview layout */
+  .dual-wrap {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin: -8px;
+  }
+  .dual-pane {
+    -webkit-flex: 1 1 380px;
+    flex: 1 1 380px;
+    margin: 8px;
+    border: 3px solid #475569;
+    border-radius: 24px;
+    padding: 14px;
+    background-color: #0b1322;
+  }
+  .dual-pane-label {
+    font-size: 16px;
+    font-weight: 900;
+    color: #fde047;
+    margin-bottom: 10px;
+    text-align: center;
+    padding: 6px;
+    background-color: #1e293b;
+    border-radius: 12px;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(2, 6, 23, 0.88);
+    z-index: 9000;
+    overflow-y: auto;
+    padding: 24px 16px;
+    display: none;
+  }
+  .modal-backdrop.open {
+    display: block;
+  }
+  .modal-panel {
+    max-width: 960px;
+    margin: 0 auto;
+    background-color: #1e293b;
+    border: 3px solid #fbbf24;
+    border-radius: 26px;
+    padding: 22px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+  }
+  .modal-head {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    border-bottom: 2px solid #334155;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+
+  /* Keypad for Math Gate (TV Remote friendly!) */
+  .keypad-display {
+    font-size: 40px;
+    font-weight: 900;
+    text-align: center;
+    direction: ltr;
+    background-color: #0f172a;
+    border: 3px solid #38bdf8;
+    border-radius: 16px;
+    padding: 10px;
+    margin: 12px auto;
+    max-width: 260px;
+    min-height: 66px;
+    color: #fde047;
+  }
+  .keypad-grid {
+    max-width: 340px;
+    margin: 0 auto;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-justify-content: center;
+    justify-content: center;
+  }
+  .kp-btn {
+    width: 94px;
+    height: 64px;
+    margin: 6px;
+    font-size: 26px;
+    font-weight: 900;
+    background-color: #334155;
+    border: 2px solid #64748b;
+    border-radius: 16px;
+  }
+  @media (max-width: 420px) {
+    .kp-btn { width: 78px; height: 56px; font-size: 22px; }
+  }
+
+  /* Tabs inside settings */
+  .tab-bar {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin: -4px -4px 16px -4px;
+  }
+  .tab-btn {
+    margin: 4px;
+    padding: 12px 16px;
+    font-size: 16px;
+    background-color: #0f172a;
+    border: 2px solid #475569;
+    border-radius: 14px;
+  }
+  .tab-btn.active {
+    background-color: #1d4ed8;
+    border-color: #fbbf24;
+    color: #ffffff;
+  }
+
+  /* Toggle chips (letters & numbers mastery) */
+  .chip-grid {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin: 8px -4px;
+  }
+  .chip-toggle {
+    min-width: 54px;
+    min-height: 48px;
+    margin: 4px;
+    padding: 6px 10px;
+    font-size: 20px;
+    border-radius: 12px;
+    background-color: #0f172a;
+    border: 2px solid #475569;
+    color: #cbd5e1;
+  }
+  .chip-toggle.on {
+    background-color: #14532d;
+    border-color: #4ade80;
+    color: #ffffff;
+  }
+
+  .setting-row {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .setting-label {
+    font-size: 17px;
+    font-weight: 900;
+    color: #fde047;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .option-row {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin: -4px;
+  }
+  .opt-btn {
+    margin: 4px;
+    padding: 10px 14px;
+    font-size: 16px;
+    background-color: #1e293b;
+    border: 2px solid #475569;
+  }
+  .opt-btn.selected {
+    background-color: #1d4ed8;
+    border-color: #fbbf24;
+    color: #ffffff;
+  }
+
+  .diag-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin-top: 8px;
+  }
+  .diag-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #334155;
+    vertical-align: top;
+  }
+  .diag-key { color: #cbd5e1; width: 42%; font-weight: bold; }
+  .diag-val { color: #f8fafc; direction: ltr; text-align: left; font-family: monospace; word-break: break-all; }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+    background-color: #0f172a;
+    color: #fef08a;
+    border: 3px solid #fbbf24;
+    border-radius: 16px;
+    padding: 12px 22px;
+    font-size: 18px;
+    font-weight: 900;
+    z-index: 9999;
+    display: none;
+    max-width: 90%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  }
+  .toast.show { display: block; }
+
+  .sticker-grid {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin: -6px;
+  }
+  .sticker-item {
+    width: 110px;
+    padding: 10px;
+    margin: 6px;
+    text-align: center;
+    border-radius: 16px;
+    background-color: #0f172a;
+    border: 2px solid #334155;
+    opacity: 0.4;
+  }
+  .sticker-item.unlocked {
+    opacity: 1;
+    border-color: #fbbf24;
+    background-color: #1e293b;
+  }
+  .sticker-item .em { font-size: 38px; display: block; }
+  .sticker-item .lb { font-size: 13px; color: #e2e8f0; margin-top: 4px; display: block; }
+
+  .word-slot {
+    display: inline-block;
+    min-width: 78px;
+    min-height: 78px;
+    line-height: 70px;
+    margin: 6px;
+    font-size: 42px;
+    font-weight: 900;
+    border-radius: 18px;
+    background-color: #0f172a;
+    border: 3px dashed #38bdf8;
+    color: #fde047;
+    vertical-align: middle;
+  }
+  .word-slot.filled {
+    border-style: solid;
+    border-color: #4ade80;
+    background-color: #14532d;
+    color: #ffffff;
+  }
+  .hidden { display: none !important; }
+  .err-mini {
+    background-color: #450a0a;
+    border: 2px solid #f87171;
+    color: #fecaca;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    margin-bottom: 12px;
+    direction: ltr;
+    text-align: left;
+    display: none;
+  }
+</style>
+</head>
+<body class="world-cars">
+<div class="app-shell">
+  <div id="errBanner" class="err-mini"></div>
+
+  <!-- Top Header (Overscan-safe) -->
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-icon" id="brandIcon">🚗</span>
+      <div>
+        <div class="brand-title">رحلة أريب</div>
+        <div class="brand-sub" id="brandSub">تعلّم العربية والإنجليزية والرياضيات حتى ٢٠</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="btnHome" class="btn-mode-switch hidden" tabindex="0">🏠 الأوضاع</button>
+      <button type="button" id="btnTestAudioTop" class="btn-audio-test" tabindex="0">🔊 اختبار الصوت</button>
+      <button type="button" id="btnSettingsTop" class="btn-settings-big" tabindex="0">⚙️ الإعدادات</button>
+    </div>
+  </div>
+
+  <!-- Audio unlock banner (visible until first sound unlock on TV/Browser) -->
+  <div id="audioUnlockBar" class="audio-unlock-bar">
+    <div style="font-size:18px;font-weight:900;margin:4px 0;">
+      🔇 لتشغيل الصوت والمؤثرات على التلفزيون اضغط زر التفعيل أولاً
+    </div>
+    <button type="button" id="btnUnlockAudio" class="btn-green btn-big" tabindex="0" style="min-height:48px;font-size:18px;padding:8px 20px;margin:4px 0;">
+      🔊 اضغط هنا لتفعيل الصوت
+    </button>
+  </div>
+
+  <!-- Live Status Strip -->
+  <div id="statusStrip" class="status-strip"></div>
+
+  <!-- Main Dynamic Content -->
+  <div id="appRoot"></div>
+</div>
+
+<!-- Math Gate Modal (TV Remote Friendly Numeric Keypad) -->
+<div id="mathGateModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-panel" style="max-width:480px;text-align:center;">
+    <div class="modal-head">
+      <div class="card-title" style="margin:0;">🔒 بوابة الوالدين</div>
+      <button type="button" id="btnCloseGate" class="btn-ghost" tabindex="0" style="padding:8px 16px;">إغلاق</button>
+    </div>
+    <div class="muted" style="font-size:18px;margin-bottom:8px;">أجب عن السؤال البسيط لفتح الإعدادات:</div>
+    <div id="gateQuestion" style="font-size:38px;font-weight:900;color:#fde047;direction:ltr;margin:8px 0;"></div>
+    <div id="gateDisplay" class="keypad-display">؟</div>
+    <div id="gateFeedback" style="color:#fb923c;font-weight:bold;min-height:24px;margin-bottom:8px;"></div>
+    <div id="gateKeypad" class="keypad-grid"></div>
+  </div>
+</div>
+
+<!-- Parent Settings Modal (5 Tabs) -->
+<div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div class="card-title" style="margin:0;">⚙️ إعدادات رحلة أريب (لوحة الوالدين)</div>
+      <button type="button" id="btnCloseSettings" class="btn-green" tabindex="0" style="min-height:48px;padding:10px 22px;">✓ حفظ وإغلاق</button>
+    </div>
+    <div id="settingsTabs" class="tab-bar"></div>
+    <div id="settingsBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+/* =====================================================================
+   رحلة أريب - نسخة متوافقة مع TV Bro و Android WebView القديم (Pure ES5)
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  /* ---------- 1. Error Safety Net & Helpers ---------- */
+  var RECENT_ERRORS = [];
+  window.onerror = function (msg, src, line, col) {
+    try {
+      var entry = String(msg) + ' (' + (line || 0) + ':' + (col || 0) + ')';
+      RECENT_ERRORS.push(entry);
+      if (RECENT_ERRORS.length > 5) { RECENT_ERRORS.shift(); }
+      var eb = document.getElementById('errBanner');
+      if (eb) {
+        eb.style.display = 'block';
+        eb.textContent = 'JS Notice: ' + entry;
+      }
+    } catch (e) {}
+    return false;
+  };
+
+  function byId(id) { return document.getElementById(id); }
+  function escapeHtml(s) {
+    return String(s === undefined || s === null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+  function hasOwn(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); }
+  function startsWithStr(str, prefix) { return String(str).indexOf(prefix) === 0; }
+  function inArray(arr, val) {
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i] === val) { return true; }
+    }
+    return false;
+  }
+  function padLeftZero(s, len) {
+    var out = String(s);
+    while (out.length < len) { out = '0' + out; }
+    return out;
+  }
+  function shuffle(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+  function cloneObj(o) {
+    try { return JSON.parse(JSON.stringify(o)); } catch (e) { return {}; }
+  }
+  function getToastTimer() { return window._areebToastTimer || null; }
+  function showToast(msg, ms) {
+    var t = byId('toast');
+    if (!t) { return; }
+    t.textContent = msg;
+    t.className = 'toast show';
+    if (getToastTimer()) { clearTimeout(getToastTimer()); }
+    window._areebToastTimer = setTimeout(function () {
+      t.className = 'toast';
+    }, ms || 2800);
+  }
+  function getBaseUrl() {
+    try {
+      var p = window.location.protocol || '';
+      if (p === 'http:' || p === 'https:') {
+        var path = window.location.pathname || '/';
+        if (path.slice(-10) === 'index.html') {
+          path = path.slice(0, path.length - 10);
+        }
+        if (path.charAt(path.length - 1) !== '/') { path += '/'; }
+        return window.location.origin + path;
+      }
+    } catch (e) {}
+    return 'https://ali-alkoradees.github.io/areeb-journey/';
+  }
+  function parseQueryParams() {
+    var res = {};
+    try {
+      var qs = window.location.search || '';
+      if (qs.charAt(0) === '?') { qs = qs.slice(1); }
+      if (!qs) { return res; }
+      var parts = qs.split('&');
+      for (var i = 0; i < parts.length; i++) {
+        var kv = parts[i].split('=');
+        if (kv[0]) {
+          res[decodeURIComponent(kv[0])] = decodeURIComponent((kv[1] || '').replace(/\+/g, ' '));
+        }
+      }
+    } catch (e) {}
+    return res;
+  }
+  function toEastern(num) {
+    var digits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+    var s = String(num);
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (ch >= '0' && ch <= '9') {
+        out += digits[parseInt(ch, 10)];
+      } else {
+        out += ch;
+      }
+    }
+    return out;
+  }
+  function fmtNum(n) {
+    return (STATE.settings.numerals === 'eastern') ? toEastern(n) : String(n);
+  }
+  function randRoomCode() {
+    return padLeftZero(Math.floor(Math.random() * 9000) + 1000, 4);
+  }
+  function sanitizeRoom(val) {
+    var digits = String(val || '').replace(/[^0-9]/g, '');
+    return digits.slice(0, 4);
+  }
+
+  /* ---------- 2. Pure Zero-Dependency QR Encoder (ISO/IEC 18004 Level M, V1-V8) ---------- */
+  var QR_EXP = new Array(512);
+  var QR_LOG = new Array(256);
+  (function initGF() {
+    var x = 1;
+    var i;
+    for (i = 0; i < 256; i++) { QR_LOG[i] = 0; }
+    for (i = 0; i < 255; i++) {
+      QR_EXP[i] = x;
+      QR_LOG[x] = i;
+      x = x << 1;
+      if (x & 256) { x = x ^ 285; }
+    }
+    for (i = 255; i < 512; i++) {
+      QR_EXP[i] = QR_EXP[i - 255];
+    }
+  })();
+
+  function qrGfMul(a, b) {
+    if (a === 0 || b === 0) { return 0; }
+    return QR_EXP[QR_LOG[a] + QR_LOG[b]];
+  }
+  function qrGenPoly(degree) {
+    var g = [1];
+    var i, j, ng;
+    for (i = 0; i < degree; i++) {
+      ng = new Array(g.length + 1);
+      for (j = 0; j < ng.length; j++) { ng[j] = 0; }
+      for (j = 0; j < g.length; j++) {
+        ng[j] ^= g[j];
+        ng[j + 1] ^= qrGfMul(g[j], QR_EXP[i]);
+      }
+      g = ng;
+    }
+    return g;
+  }
+  function qrRsEncode(data, ecLen) {
+    var gen = qrGenPoly(ecLen);
+    var res = data.slice();
+    var i, j, coef;
+    for (i = 0; i < ecLen; i++) { res.push(0); }
+    for (i = 0; i < data.length; i++) {
+      coef = res[i];
+      if (coef !== 0) {
+        for (j = 0; j < gen.length; j++) {
+          res[i + j] ^= qrGfMul(gen[j], coef);
+        }
+      }
+    }
+    return res.slice(data.length);
+  }
+  function utf8Bytes(str) {
+    var out = [];
+    var i, c;
+    for (i = 0; i < str.length; i++) {
+      c = str.charCodeAt(i);
+      if (c < 128) {
+        out.push(c);
+      } else if (c < 2048) {
+        out.push(192 | (c >> 6));
+        out.push(128 | (c & 63));
+      } else if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
+        var c2 = str.charCodeAt(++i);
+        var cp = 0x10000 + (((c & 0x3ff) << 10) | (c2 & 0x3ff));
+        out.push(240 | (cp >> 18));
+        out.push(128 | ((cp >> 12) & 63));
+        out.push(128 | ((cp >> 6) & 63));
+        out.push(128 | (cp & 63));
+      } else {
+        out.push(224 | (c >> 12));
+        out.push(128 | ((c >> 6) & 63));
+        out.push(128 | (c & 63));
+      }
+    }
+    return out;
+  }
+  var QR_M_SPECS = [
+    { ver: 1, size: 21, ec: 10, blocks: [[1, 16]], align: [] },
+    { ver: 2, size: 25, ec: 16, blocks: [[1, 28]], align: [6, 18] },
+    { ver: 3, size: 29, ec: 26, blocks: [[1, 44]], align: [6, 22] },
+    { ver: 4, size: 33, ec: 18, blocks: [[2, 32]], align: [6, 26] },
+    { ver: 5, size: 37, ec: 24, blocks: [[2, 43]], align: [6, 30] },
+    { ver: 6, size: 41, ec: 16, blocks: [[4, 27]], align: [6, 34] },
+    { ver: 7, size: 45, ec: 18, blocks: [[4, 31]], align: [6, 22, 38] },
+    { ver: 8, size: 49, ec: 22, blocks: [[2, 38], [2, 39]], align: [6, 24, 42] }
+  ];
+  function qrBchFormat(data5) {
+    var d = data5 << 10;
+    var g = 0x537;
+    var r = d;
+    for (var i = 4; i >= 0; i--) {
+      if (r & (1 << (i + 10))) { r ^= (g << i); }
+    }
+    return ((data5 << 10) | r) ^ 0x5412;
+  }
+  function qrBchVersion(ver) {
+    var d = ver << 12;
+    var g = 0x1f25;
+    var r = d;
+    for (var i = 5; i >= 0; i--) {
+      if (r & (1 << (i + 12))) { r ^= (g << i); }
+    }
+    return (ver << 12) | r;
+  }
+  function makeQrMatrix(text) {
+    var raw = utf8Bytes(text);
+    var spec = null;
+    var i, j, k, dataCap, neededBytes;
+    for (i = 0; i < QR_M_SPECS.length; i++) {
+      dataCap = 0;
+      for (j = 0; j < QR_M_SPECS[i].blocks.length; j++) {
+        dataCap += QR_M_SPECS[i].blocks[j][0] * QR_M_SPECS[i].blocks[j][1];
+      }
+      neededBytes = Math.floor((4 + 8 + 8 * raw.length + 7) / 8);
+      if (neededBytes <= dataCap) { spec = QR_M_SPECS[i]; break; }
+    }
+    if (!spec) { throw new Error('QR URL too long'); }
+    var ver = spec.ver;
+    var size = spec.size;
+    var ecLen = spec.ec;
+    dataCap = 0;
+    for (i = 0; i < spec.blocks.length; i++) {
+      dataCap += spec.blocks[i][0] * spec.blocks[i][1];
+    }
+
+    var bits = [];
+    function pushBits(val, n) {
+      for (var bi = n - 1; bi >= 0; bi--) { bits.push((val >> bi) & 1); }
+    }
+    pushBits(4, 4); /* Byte mode 0100 */
+    pushBits(raw.length, 8);
+    for (i = 0; i < raw.length; i++) { pushBits(raw[i], 8); }
+    var term = Math.min(4, dataCap * 8 - bits.length);
+    pushBits(0, term);
+    while (bits.length % 8 !== 0) { bits.push(0); }
+
+    var dataCw = [];
+    for (i = 0; i < bits.length; i += 8) {
+      var val = 0;
+      for (j = 0; j < 8; j++) { val = (val << 1) | bits[i + j]; }
+      dataCw.push(val);
+    }
+    var pads = [0xEC, 0x11];
+    var pi = 0;
+    while (dataCw.length < dataCap) {
+      dataCw.push(pads[pi & 1]);
+      pi++;
+    }
+
+    var dataBlocks = [];
+    var ecBlocks = [];
+    var pos = 0;
+    for (i = 0; i < spec.blocks.length; i++) {
+      var cnt = spec.blocks[i][0];
+      var dlen = spec.blocks[i][1];
+      for (j = 0; j < cnt; j++) {
+        var blk = dataCw.slice(pos, pos + dlen);
+        pos += dlen;
+        dataBlocks.push(blk);
+        ecBlocks.push(qrRsEncode(blk, ecLen));
+      }
+    }
+
+    var cw = [];
+    var maxD = 0;
+    for (i = 0; i < dataBlocks.length; i++) {
+      if (dataBlocks[i].length > maxD) { maxD = dataBlocks[i].length; }
+    }
+    for (i = 0; i < maxD; i++) {
+      for (j = 0; j < dataBlocks.length; j++) {
+        if (i < dataBlocks[j].length) { cw.push(dataBlocks[j][i]); }
+      }
+    }
+    for (i = 0; i < ecLen; i++) {
+      for (j = 0; j < ecBlocks.length; j++) { cw.push(ecBlocks[j][i]); }
+    }
+
+    var mat = [];
+    var func = [];
+    for (i = 0; i < size; i++) {
+      var row = [];
+      var frow = [];
+      for (j = 0; j < size; j++) { row.push(-1); frow.push(false); }
+      mat.push(row);
+      func.push(frow);
+    }
+    function setFunc(r, c, v) {
+      if (r >= 0 && r < size && c >= 0 && c < size) {
+        mat[r][c] = v ? 1 : 0;
+        func[r][c] = true;
+      }
+    }
+    function drawFinder(tr, tc) {
+      var dr, dc, r, c, inOuter;
+      for (dr = -1; dr <= 7; dr++) {
+        for (dc = -1; dc <= 7; dc++) {
+          r = tr + dr;
+          c = tc + dc;
+          if (r >= 0 && r < size && c >= 0 && c < size) {
+            inOuter = (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6);
+            if (!inOuter) { setFunc(r, c, 0); }
+            else if (dr === 0 || dr === 6 || dc === 0 || dc === 6) { setFunc(r, c, 1); }
+            else if (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4) { setFunc(r, c, 1); }
+            else { setFunc(r, c, 0); }
+          }
+        }
+      }
+    }
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+
+    for (i = 0; i < spec.align.length; i++) {
+      for (j = 0; j < spec.align.length; j++) {
+        var ar = spec.align[i];
+        var ac = spec.align[j];
+        if (func[ar][ac]) { continue; }
+        for (var adr = -2; adr <= 2; adr++) {
+          for (var adc = -2; adc <= 2; adc++) {
+            var d = Math.max(Math.abs(adr), Math.abs(adc));
+            setFunc(ar + adr, ac + adc, (d === 2 || d === 0) ? 1 : 0);
+          }
+        }
+      }
+    }
+    for (i = 8; i < size - 8; i++) {
+      var tv = (i % 2 === 0) ? 1 : 0;
+      if (!func[6][i]) { setFunc(6, i, tv); }
+      if (!func[i][6]) { setFunc(i, 6, tv); }
+    }
+    setFunc(4 * ver + 9, 8, 1);
+    for (i = 0; i < 9; i++) {
+      if (!func[8][i]) { setFunc(8, i, 0); }
+      if (!func[i][8]) { setFunc(i, 8, 0); }
+    }
+    for (i = 0; i < 8; i++) {
+      setFunc(8, size - 1 - i, 0);
+      setFunc(size - 1 - i, 8, 0);
+    }
+    if (ver >= 7) {
+      var vb = qrBchVersion(ver);
+      for (i = 0; i < 18; i++) {
+        var vbit = (vb >> i) & 1;
+        var vr = Math.floor(i / 3);
+        var vc = size - 11 + (i % 3);
+        setFunc(vr, vc, vbit);
+        setFunc(vc, vr, vbit);
+      }
+    }
+
+    var dataBits = [];
+    for (i = 0; i < cw.length; i++) {
+      for (j = 7; j >= 0; j--) { dataBits.push((cw[i] >> j) & 1); }
+    }
+    var bIdx = 0;
+    var up = true;
+    var col = size - 1;
+    while (col > 0) {
+      if (col === 6) { col--; }
+      for (var step = 0; step < size; step++) {
+        var rr = up ? (size - 1 - step) : step;
+        for (var dcol = 0; dcol >= -1; dcol--) {
+          var cc = col + dcol;
+          if (!func[rr][cc]) {
+            mat[rr][cc] = (bIdx < dataBits.length) ? dataBits[bIdx] : 0;
+            bIdx++;
+          }
+        }
+      }
+      up = !up;
+      col -= 2;
+    }
+
+    function maskCond(m, r, c) {
+      if (m === 0) { return ((r + c) % 2) === 0; }
+      if (m === 1) { return (r % 2) === 0; }
+      if (m === 2) { return (c % 3) === 0; }
+      if (m === 3) { return ((r + c) % 3) === 0; }
+      if (m === 4) { return ((Math.floor(r / 2) + Math.floor(c / 3)) % 2) === 0; }
+      if (m === 5) { return (((r * c) % 2) + ((r * c) % 3)) === 0; }
+      if (m === 6) { return ((((r * c) % 2) + ((r * c) % 3)) % 2) === 0; }
+      return ((((r + c) % 2) + ((r * c) % 3)) % 2) === 0;
+    }
+    function placeFormat(grid, m) {
+      var fb = qrBchFormat((0 << 3) | m); /* EC Level M = 00 */
+      var fi;
+      for (fi = 0; fi < 6; fi++) { grid[8][fi] = (fb >> (14 - fi)) & 1; }
+      grid[8][7] = (fb >> 8) & 1;
+      grid[8][8] = (fb >> 7) & 1;
+      grid[7][8] = (fb >> 6) & 1;
+      for (fi = 0; fi < 6; fi++) { grid[5 - fi][8] = (fb >> (5 - fi)) & 1; }
+      for (fi = 0; fi < 7; fi++) { grid[size - 1 - fi][8] = (fb >> (14 - fi)) & 1; }
+      for (fi = 0; fi < 8; fi++) { grid[8][size - 8 + fi] = (fb >> (7 - fi)) & 1; }
+      grid[4 * ver + 9][8] = 1;
+    }
+    function penalty(grid) {
+      var score = 0;
+      var r, c, run, dark = 0;
+      for (r = 0; r < size; r++) {
+        run = 1;
+        for (c = 1; c < size; c++) {
+          if (grid[r][c] === grid[r][c - 1]) {
+            run++;
+            if (run === 5) { score += 3; } else if (run > 5) { score += 1; }
+          } else { run = 1; }
+        }
+      }
+      for (c = 0; c < size; c++) {
+        run = 1;
+        for (r = 1; r < size; r++) {
+          if (grid[r][c] === grid[r - 1][c]) {
+            run++;
+            if (run === 5) { score += 3; } else if (run > 5) { score += 1; }
+          } else { run = 1; }
+        }
+      }
+      for (r = 0; r < size - 1; r++) {
+        for (c = 0; c < size - 1; c++) {
+          var v = grid[r][c];
+          if (v === grid[r][c + 1] && v === grid[r + 1][c] && v === grid[r + 1][c + 1]) { score += 3; }
+        }
+      }
+      for (r = 0; r < size; r++) {
+        for (c = 0; c < size; c++) { dark += grid[r][c]; }
+      }
+      var pct = (dark * 100) / (size * size);
+      score += Math.floor(Math.abs(pct - 50) / 5) * 10;
+      return score;
+    }
+
+    var bestGrid = null;
+    var bestScore = 1000000000;
+    for (k = 0; k < 8; k++) {
+      var g = [];
+      for (i = 0; i < size; i++) {
+        var gr = mat[i].slice();
+        for (j = 0; j < size; j++) {
+          if (!func[i][j] && maskCond(k, i, j)) { gr[j] ^= 1; }
+        }
+        g.push(gr);
+      }
+      placeFormat(g, k);
+      var sc = penalty(g);
+      if (sc < bestScore) { bestScore = sc; bestGrid = g; }
+    }
+    return { grid: bestGrid, size: size, version: ver };
+  }
+
+  function renderLocalQR(containerEl, url, pxSize) {
+    if (!containerEl) { return false; }
+    try {
+      var qr = makeQrMatrix(url);
+      var quiet = 4;
+      var total = qr.size + quiet * 2;
+      var target = pxSize || 220;
+      var scale = Math.max(3, Math.floor(target / total));
+      var dim = total * scale;
+
+      /* Try Canvas first (sharp on TV Bro), fallback to inline SVG */
+      var canvas = document.createElement('canvas');
+      if (canvas && canvas.getContext) {
+        canvas.width = dim;
+        canvas.height = dim;
+        canvas.style.width = dim + 'px';
+        canvas.style.height = dim + 'px';
+        var ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, dim, dim);
+        ctx.fillStyle = '#0f172a';
+        for (var r = 0; r < qr.size; r++) {
+          for (var c = 0; c < qr.size; c++) {
+            if (qr.grid[r][c] === 1) {
+              ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+            }
+          }
+        }
+        containerEl.innerHTML = '';
+        containerEl.appendChild(canvas);
+        DIAG.qrOk = true;
+        return true;
+      }
+      /* SVG fallback */
+      var rects = '';
+      for (var sr = 0; sr < qr.size; sr++) {
+        for (var sc2 = 0; sc2 < qr.size; sc2++) {
+          if (qr.grid[sr][sc2] === 1) {
+            rects += '<rect x="' + (sc2 + quiet) + '" y="' + (sr + quiet) + '" width="1" height="1" fill="#0f172a"/>';
+          }
+        }
+      }
+      containerEl.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="' + dim + '" height="' + dim + '" viewBox="0 0 ' + total + ' ' + total + '"><rect width="' + total + '" height="' + total + '" fill="#fff"/>' + rects + '</svg>';
+      DIAG.qrOk = true;
+      return true;
+    } catch (e) {
+      DIAG.qrOk = false;
+      containerEl.innerHTML = '<div style="padding:20px;color:#0f172a;font-size:14px;width:180px;">تعذّر رسم QR، استخدم الرمز الرقمي</div>';
+      return false;
+    }
+  }
+
+  /* ---------- 3. Curriculum & World Data ---------- */
+  var WORLDS = {
+    cars: {
+      id: 'cars', name: 'عالم السيارات', icon: '🚗', badge: 'بطل السباق',
+      itemEmoji: '🚗', altEmoji: '🏎️',
+      stickers: [
+        { id: 'c1', e: '🏎️', t: 'سيارة سباق' }, { id: 'c2', e: '🚒', t: 'سيارة إطفاء' },
+        { id: 'c3', e: '🚓', t: 'دورية ذكية' }, { id: 'c4', e: '🚜', t: 'جرّار قوي' },
+        { id: 'c5', e: '🏆', t: 'كأس أريب' }, { id: 'c6', e: '🚦', t: 'إشارة ذكية' }
+      ],
+      missions: [
+        'يا أريب، عدّ ٤ عجلات أو أحضر سيارتك المفضلة الآن!',
+        'يا أريب، ابحث في الغرفة عن ٣ أشياء لونها أحمر مثل سيارة الإطفاء!',
+        'يا أريب، امشِ خطوتين للأمام وتوقّف عند الإشارة الحمراء ثم انطلق!'
+      ]
+    },
+    space: {
+      id: 'space', name: 'عالم الفضاء', icon: '🚀', badge: 'رائد النجوم',
+      itemEmoji: '⭐', altEmoji: '🪐',
+      stickers: [
+        { id: 's1', e: '🚀', t: 'صاروخ أريب' }, { id: 's2', e: '🌙', t: 'القمر المنير' },
+        { id: 's3', e: '🪐', t: 'كوكب زحل' }, { id: 's4', e: '👨‍🚀', t: 'رائد فضاء' },
+        { id: 's5', e: '☄️', t: 'مذنب سريع' }, { id: 's6', e: '🌟', t: 'نجمة لامعة' }
+      ],
+      missions: [
+        'يا أريب، اقفز ٥ قفزات كأنك على سطح القمر!',
+        'يا أريب، أحضر لنا شيئين لونهما أصفر مثل النجوم!',
+        'يا أريب، عدّ تنازلياً من ٥ إلى ١ ثم أطلق صاروخك!'
+      ]
+    },
+    dino: {
+      id: 'dino', name: 'عالم الديناصورات', icon: '🦖', badge: 'صديق العمالقة',
+      itemEmoji: '🦖', altEmoji: '🥚',
+      stickers: [
+        { id: 'd1', e: '🦖', t: 'تي ريكس' }, { id: 'd2', e: '🦕', t: 'طويل العنق' },
+        { id: 'd3', e: '🥚', t: 'بيضة كنز' }, { id: 'd4', e: '🌴', t: 'نخلة خضراء' },
+        { id: 'd5', e: '🌋', t: 'بركان صغير' }, { id: 'd6', e: '🦴', t: 'أثر قديم' }
+      ],
+      missions: [
+        'يا أريب، امشِ ٤ خطوات ثقيلة مثل الديناصور الكبير!',
+        'يا أريب، ابحث عن ٣ أشياء لونها أخضر مثل أوراق الشجر!',
+        'يا أريب، أحضر لنا شيئاً دائرياً يشبه بيضة الديناصور!'
+      ]
+    },
+    sea: {
+      id: 'sea', name: 'عالم البحر', icon: '🐳', badge: 'غوّاص الكنوز',
+      itemEmoji: '🐟', altEmoji: '🐚',
+      stickers: [
+        { id: 'b1', e: '🐳', t: 'حوت لطيف' }, { id: 'b2', e: '🐬', t: 'دلفين مرح' },
+        { id: 'b3', e: '🐙', t: 'أخطبوط ذكي' }, { id: 'b4', e: '🦀', t: 'سلطعون' },
+        { id: 'b5', e: '🐚', t: 'صدفة لؤلؤ' }, { id: 'b6', e: '⚓', t: 'مرساة كنز' }
+      ],
+      missions: [
+        'يا أريب، حرّك ذراعيك كأنك تسبح مع الدلفين ٣ ثوانٍ!',
+        'يا أريب، أحضر لنا شيئين لونهما أزرق مثل البحر!',
+        'يا أريب، عدّ أصابع يديك الخمسة مثل أذرع نجم البحر!'
+      ]
+    }
+  };
+
+  /* 28 Arabic letters ordered by Phonics / early word-building productivity */
+  var AR_LETTERS = [
+    { id: 'd', ch: 'د', snd: 'دَ', speak: 'دَ', word: 'دَرَّاجَة', e: '🚲' },
+    { id: 'r', ch: 'ر', snd: 'رَ', speak: 'رَ', word: 'رَمْل', e: '🏖️' },
+    { id: 'b', ch: 'ب', snd: 'بَ', speak: 'بَ', word: 'بَيْت', e: '🏠' },
+    { id: 'a', ch: 'أ', snd: 'أَ', speak: 'أَ', word: 'أَسَد', e: '🦁' },
+    { id: 'm', ch: 'م', snd: 'مَ', speak: 'مَ', word: 'مَوْز', e: '🍌' },
+    { id: 'l', ch: 'ل', snd: 'لَ', speak: 'لَ', word: 'لَيْمُون', e: '🍋' },
+    { id: 's', ch: 'س', snd: 'سَ', speak: 'سَ', word: 'سَمَكَة', e: '🐟' },
+    { id: 'n', ch: 'ن', snd: 'نَ', speak: 'نَ', word: 'نَجْمَة', e: '⭐' },
+    { id: 't', ch: 'ت', snd: 'تَ', speak: 'تَ', word: 'تَمْر', e: '🌴' },
+    { id: 'k', ch: 'ك', snd: 'كَ', speak: 'كَ', word: 'كَلْب', e: '🐶' },
+    { id: 'ain', ch: 'ع', snd: 'عَ', speak: 'عَ', word: 'عَسَل', e: '🍯' },
+    { id: 'f', ch: 'ف', snd: 'فَ', speak: 'فَ', word: 'فَرَاشَة', e: '🦋' },
+    { id: 'w', ch: 'و', snd: 'وَ', speak: 'وَ', word: 'وَرْدَة', e: '🌹' },
+    { id: 'y', ch: 'ي', snd: 'يَ', speak: 'يَ', word: 'يَد', e: '✋' },
+    { id: 'h', ch: 'ه', snd: 'هَ', speak: 'هَ', word: 'هَرَم', e: '🔺' },
+    { id: 'j', ch: 'ج', snd: 'جَ', speak: 'جَ', word: 'جَمَل', e: '🐪' },
+    { id: 'ha', ch: 'ح', snd: 'حَ', speak: 'حَ', word: 'حَلِيب', e: '🥛' },
+    { id: 'kh', ch: 'خ', snd: 'خَ', speak: 'خَ', word: 'خَرُوف', e: '🐑' },
+    { id: 'dh', ch: 'ذ', snd: 'ذَ', speak: 'ذَ', word: 'ذَهَب', e: '🪙' },
+    { id: 'z', ch: 'ز', snd: 'زَ', speak: 'زَ', word: 'زَرَافَة', e: '🦒' },
+    { id: 'sh', ch: 'ش', snd: 'شَ', speak: 'شَ', word: 'شَمْس', e: '☀️' },
+    { id: 'sad', ch: 'ص', snd: 'صَ', speak: 'صَ', word: 'صَارُوخ', e: '🚀' },
+    { id: 'dad', ch: 'ض', snd: 'ضَ', speak: 'ضَ', word: 'ضَوْء', e: '💡' },
+    { id: 'ta', ch: 'ط', snd: 'طَ', speak: 'طَ', word: 'طَائِرَة', e: '✈️' },
+    { id: 'zha', ch: 'ظ', snd: 'ظَ', speak: 'ظَ', word: 'ظَرْف', e: '✉️' },
+    { id: 'gh', ch: 'غ', snd: 'غَ', speak: 'غَ', word: 'غَزَال', e: '🦌' },
+    { id: 'q', ch: 'ق', snd: 'قَ', speak: 'قَ', word: 'قَمَر', e: '🌙' },
+    { id: 'th', ch: 'ث', snd: 'ثَ', speak: 'ثَ', word: 'ثَعْلَب', e: '🦊' }
+  ];
+
+  var AR_WORDS = [
+    { w: 'دَرَسَ', letters: ['دَ', 'رَ', 'سَ'], e: '📖', hint: 'أريبٌ دَرَسَ اليومَ بتركيز' },
+    { w: 'رَسَمَ', letters: ['رَ', 'سَ', 'مَ'], e: '🎨', hint: 'أريبٌ رَسَمَ نجمةً جميلة' },
+    { w: 'بَدَأَ', letters: ['بَ', 'دَ', 'أَ'], e: '🏁', hint: 'أريبٌ بَدَأَ السباقَ بنشاط' },
+    { w: 'لَمَسَ', letters: ['لَ', 'مَ', 'سَ'], e: '👆', hint: 'أريبٌ لَمَسَ الحرفَ بدقة' },
+    { w: 'كَتَبَ', letters: ['كَ', 'تَ', 'بَ'], e: '✏️', hint: 'أريبٌ كَتَبَ اسمَه الجميل' },
+    { w: 'سَمِعَ', letters: ['سَ', 'مَ', 'عَ'], e: '👂', hint: 'أريبٌ سَمِعَ الصوتَ جيداً' },
+    { w: 'فَتَحَ', letters: ['فَ', 'تَ', 'حَ'], e: '🎁', hint: 'أريبٌ فَتَحَ صندوقَ الكنز' },
+    { w: 'جَلَسَ', letters: ['جَ', 'لَ', 'سَ'], e: '🪑', hint: 'أريبٌ جَلَسَ يقرأ القصة' }
+  ];
+
+  /* 26 English letters in Jolly-Phonics-inspired order */
+  var EN_LETTERS = [
+    { id: 's', u: 'S', l: 's', ph: 'sss', word: 'Sun', e: '☀️' },
+    { id: 'a', u: 'A', l: 'a', ph: 'a', word: 'Apple', e: '🍎' },
+    { id: 't', u: 'T', l: 't', ph: 't', word: 'Tiger', e: '🐯' },
+    { id: 'i', u: 'I', l: 'i', ph: 'ih', word: 'Igloo', e: '🏔️' },
+    { id: 'p', u: 'P', l: 'p', ph: 'p', word: 'Pizza', e: '🍕' },
+    { id: 'n', u: 'N', l: 'n', ph: 'nnn', word: 'Nose', e: '👃' },
+    { id: 'c', u: 'C', l: 'c', ph: 'kuh', word: 'Car', e: '🚗' },
+    { id: 'k', u: 'K', l: 'k', ph: 'kuh', word: 'Kite', e: '🪁' },
+    { id: 'e', u: 'E', l: 'e', ph: 'eh', word: 'Egg', e: '🥚' },
+    { id: 'h', u: 'H', l: 'h', ph: 'hhh', word: 'House', e: '🏠' },
+    { id: 'r', u: 'R', l: 'r', ph: 'rrr', word: 'Rocket', e: '🚀' },
+    { id: 'm', u: 'M', l: 'm', ph: 'mmm', word: 'Moon', e: '🌙' },
+    { id: 'd', u: 'D', l: 'd', ph: 'duh', word: 'Duck', e: '🦆' },
+    { id: 'g', u: 'G', l: 'g', ph: 'guh', word: 'Gift', e: '🎁' },
+    { id: 'o', u: 'O', l: 'o', ph: 'ah', word: 'Orange', e: '🍊' },
+    { id: 'u', u: 'U', l: 'u', ph: 'uh', word: 'Umbrella', e: '☂️' },
+    { id: 'l', u: 'L', l: 'l', ph: 'lll', word: 'Lion', e: '🦁' },
+    { id: 'f', u: 'F', l: 'f', ph: 'fff', word: 'Fish', e: '🐟' },
+    { id: 'b', u: 'B', l: 'b', ph: 'buh', word: 'Bus', e: '🚌' },
+    { id: 'j', u: 'J', l: 'j', ph: 'juh', word: 'Juice', e: '🧃' },
+    { id: 'z', u: 'Z', l: 'z', ph: 'zzz', word: 'Zebra', e: '🦓' },
+    { id: 'w', u: 'W', l: 'w', ph: 'wuh', word: 'Whale', e: '🐳' },
+    { id: 'v', u: 'V', l: 'v', ph: 'vvv', word: 'Van', e: '🚐' },
+    { id: 'y', u: 'Y', l: 'y', ph: 'yuh', word: 'Yo-yo', e: '🪀' },
+    { id: 'x', u: 'X', l: 'x', ph: 'ks', word: 'Box', e: '📦' },
+    { id: 'q', u: 'Q', l: 'q', ph: 'kw', word: 'Queen', e: '👑' }
+  ];
+
+  var EN_CVC = [
+    { w: 'CAT', letters: ['C', 'A', 'T'], e: '🐱' },
+    { w: 'SUN', letters: ['S', 'U', 'N'], e: '☀️' },
+    { w: 'CAR', letters: ['C', 'A', 'R'], e: '🚗' },
+    { w: 'DOG', letters: ['D', 'O', 'G'], e: '🐶' },
+    { w: 'BUS', letters: ['B', 'U', 'S'], e: '🚌' },
+    { w: 'HAT', letters: ['H', 'A', 'T'], e: '🎩' },
+    { w: 'CUP', letters: ['C', 'U', 'P'], e: '☕' },
+    { w: 'MAP', letters: ['M', 'A', 'P'], e: '🗺️' }
+  ];
+
+  var AR_PRAISE = [
+    'أحسنتَ يا أريب! تركيزُكَ رائعٌ جداً!',
+    'محاولةٌ ممتازةٌ يا أريب! أنتَ تتعلّمُ بسرعة!',
+    'يا بطلُ يا أريب! إصرارُكَ أوصلَكَ للكنز!',
+    'رائعٌ يا أريب! قراءتُكَ اليومَ دقيقةٌ وجميلة!'
+  ];
+  var AR_NUDGE = [
+    'قريبٌ جداً يا أريب! لنُجرّبْ مرةً أخرى معاً.',
+    'لا بأسَ يا بطل! انظرْ إلى التلميحِ المضيءِ يا أريب.',
+    'محاولةٌ ذكيةٌ يا أريب! لنعدّْ ونُركّزْ بهدوء.'
+  ];
+  var EN_PRAISE = [
+    'Great focus, Areeb! You did it!',
+    'Awesome effort, Areeb! Keep going!',
+    'Wonderful work, Areeb! Star earned!'
+  ];
+  var EN_NUDGE = [
+    'Almost there, Areeb! Let us try again together.',
+    'Good try, Areeb! Look at the glowing hint.'
+  ];
+
+  var AR_NUM_WORDS = [
+    '', 'وَاحِد', 'اِثْنَان', 'ثَلَاثَة', 'أَرْبَعَة', 'خَمْسَة',
+    'سِتَّة', 'سَبْعَة', 'ثَمَانِيَة', 'تِسْعَة', 'عَشَرَة',
+    'أَحَدَ عَشَر', 'اِثْنَا عَشَر', 'ثَلَاثَةَ عَشَر', 'أَرْبَعَةَ عَشَر', 'خَمْسَةَ عَشَر',
+    'سِتَّةَ عَشَر', 'سَبْعَةَ عَشَر', 'ثَمَانِيَةَ عَشَر', 'تِسْعَةَ عَشَر', 'عِشْرُون'
+  ];
+
+  /* ---------- 4. Persistent TV Local Storage (IndexedDB + localStorage fallback) ---------- */
+  var DEFAULT_STATE = {
+    settings: {
+      world: 'cars',
+      track: 'ar_math',       /* ar_math | en_math | all */
+      numerals: 'eastern',    /* eastern | western */
+      timerMin: 10,
+      audioRoute: 'both',     /* tv | pad | both */
+      sfxEnabled: true,
+      ttsEnabled: true,
+      localMp3Enabled: false, /* User turns on after uploading audio/ folder in Batch 3 */
+      masteredAr: {},
+      masteredEn: {},
+      masteredMath: {}
+    },
+    progress: {
+      sessions: 0,
+      stars: 0,
+      stickers: {},
+      stats: {} /* itemKey -> { ok: 0, miss: 0, last: ts } */
+    }
+  };
+
+  var STATE = cloneObj(DEFAULT_STATE);
+  var DB = null;
+  var STORAGE_MODE = 'localStorage';
+  var CUSTOM_AUDIO_CACHE = {}; /* key -> dataUrl/blobUrl */
+  var IMPORTED_MP3_CACHE = {}; /* key -> blobUrl */
+
+  function openStorage(cb) {
+    try {
+      if (window.indexedDB) {
+        var req = window.indexedDB.open('AreebJourneyDB', 1);
+        req.onupgradeneeded = function (e) {
+          var db = e.target.result;
+          if (!db.objectStoreNames.contains('kv')) {
+            db.createObjectStore('kv', { keyPath: 'k' });
+          }
+          if (!db.objectStoreNames.contains('audio')) {
+            db.createObjectStore('audio', { keyPath: 'k' });
+          }
+        };
+        req.onsuccess = function (e) {
+          DB = e.target.result;
+          STORAGE_MODE = 'IndexedDB (AreebJourneyDB)';
+          loadStateFromStorage(cb);
+        };
+        req.onerror = function () {
+          STORAGE_MODE = 'localStorage';
+          loadStateFromStorage(cb);
+        };
+        return;
+      }
+    } catch (e) {}
+    STORAGE_MODE = 'localStorage';
+    loadStateFromStorage(cb);
+  }
+
+  function mergeLoadedState(raw) {
+    if (!raw || typeof raw !== 'object') { return; }
+    if (raw.settings) {
+      for (var sk in raw.settings) {
+        if (hasOwn(raw.settings, sk)) { STATE.settings[sk] = raw.settings[sk]; }
+      }
+    }
+    if (raw.progress) {
+      for (var pk in raw.progress) {
+        if (hasOwn(raw.progress, pk)) { STATE.progress[pk] = raw.progress[pk]; }
+      }
+    }
+  }
+
+  function loadStateFromStorage(cb) {
+    var done = false;
+    function finish() {
+      if (!done) { done = true; if (cb) { cb(); } }
+    }
+    /* Always read localStorage first as instant backup */
+    try {
+      var ls = window.localStorage.getItem('areeb_state_v2');
+      if (ls) { mergeLoadedState(JSON.parse(ls)); }
+    } catch (e) {}
+
+    if (DB) {
+      try {
+        var tx = DB.transaction(['kv', 'audio'], 'readonly');
+        var kvStore = tx.objectStore('kv');
+        var g = kvStore.get('state');
+        g.onsuccess = function () {
+          if (g.result && g.result.v) { mergeLoadedState(g.result.v); }
+        };
+        var aStore = tx.objectStore('audio');
+        var ac = aStore.openCursor();
+        ac.onsuccess = function (ev) {
+          var cursor = ev.target.result;
+          if (cursor) {
+            var item = cursor.value;
+            if (item && item.k && item.dataUrl) {
+              if (startsWithStr(item.k, 'parent:')) {
+                CUSTOM_AUDIO_CACHE[item.k.slice(7)] = item.dataUrl;
+              } else if (startsWithStr(item.k, 'mp3:')) {
+                IMPORTED_MP3_CACHE[item.k.slice(4)] = item.dataUrl;
+              }
+            }
+            cursor.continue();
+          }
+        };
+        tx.oncomplete = finish;
+        tx.onerror = finish;
+        return;
+      } catch (e) {}
+    }
+    finish();
+  }
+
+  function saveState() {
+    if (MODE === 'pad') { return; } /* TV is the single source of truth */
+    try {
+      window.localStorage.setItem('areeb_state_v2', JSON.stringify(STATE));
+    } catch (e) {}
+    if (DB) {
+      try {
+        var tx = DB.transaction(['kv'], 'readwrite');
+        tx.objectStore('kv').put({ k: 'state', v: cloneObj(STATE) });
+      } catch (e) {}
+    }
+  }
+
+  function saveAudioBlob(storeKey, dataUrl, cb) {
+    if (startsWithStr(storeKey, 'parent:')) {
+      CUSTOM_AUDIO_CACHE[storeKey.slice(7)] = dataUrl;
+    } else if (startsWithStr(storeKey, 'mp3:')) {
+      IMPORTED_MP3_CACHE[storeKey.slice(4)] = dataUrl;
+    }
+    if (DB) {
+      try {
+        var tx = DB.transaction(['audio'], 'readwrite');
+        tx.objectStore('audio').put({ k: storeKey, dataUrl: dataUrl });
+        tx.oncomplete = function () { if (cb) { cb(true); } };
+        tx.onerror = function () { if (cb) { cb(false); } };
+        return;
+      } catch (e) {}
+    }
+    if (cb) { cb(false); }
+  }
+
+  function deleteAudioBlob(storeKey, cb) {
+    if (startsWithStr(storeKey, 'parent:')) {
+      delete CUSTOM_AUDIO_CACHE[storeKey.slice(7)];
+    } else if (startsWithStr(storeKey, 'mp3:')) {
+      delete IMPORTED_MP3_CACHE[storeKey.slice(4)];
+    }
+    if (DB) {
+      try {
+        var tx = DB.transaction(['audio'], 'readwrite');
+        tx.objectStore('audio').delete(storeKey);
+        tx.oncomplete = function () { if (cb) { cb(); } };
+        return;
+      } catch (e) {}
+    }
+    if (cb) { cb(); }
+  }
+
+  /* ---------- 5. Diagnostics Object ---------- */
+  var DIAG = {
+    appReady: true,
+    qrOk: false,
+    peerStatus: 'غير مفعّل بعد',
+    audioCtxOk: false,
+    audioUnlocked: false,
+    arVoices: 0,
+    enVoices: 0,
+    lastSpeechNote: 'لم يُختبر بعد'
+  };
+
+  /* ---------- 6. Three-Layer Audio Engine (TV Bro Safe!) ---------- */
+  var AUDIO_CTX = null;
+  var CURRENT_AUDIO_EL = null;
+  var VOICES_CACHE = [];
+
+  function refreshVoices() {
+    try {
+      if (window.speechSynthesis && typeof window.speechSynthesis.getVoices === 'function') {
+        var vs = window.speechSynthesis.getVoices() || [];
+        VOICES_CACHE = vs;
+        var ar = 0, en = 0;
+        for (var i = 0; i < vs.length; i++) {
+          var lang = (vs[i].lang || '').toLowerCase();
+          if (lang.indexOf('ar') === 0) { ar++; }
+          if (lang.indexOf('en') === 0) { en++; }
+        }
+        DIAG.arVoices = ar;
+        DIAG.enVoices = en;
+      }
+    } catch (e) {}
+  }
+
+  function unlockAudio() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        if (!AUDIO_CTX) { AUDIO_CTX = new AC(); }
+        if (AUDIO_CTX.state === 'suspended' && AUDIO_CTX.resume) {
+          AUDIO_CTX.resume();
+        }
+        DIAG.audioCtxOk = true;
+        /* Play tiny silent pulse to unlock older Android WebView */
+        var osc = AUDIO_CTX.createOscillator();
+        var gain = AUDIO_CTX.createGain();
+        gain.gain.value = 0.0001;
+        osc.connect(gain);
+        gain.connect(AUDIO_CTX.destination);
+        osc.start(0);
+        osc.stop(AUDIO_CTX.currentTime + 0.03);
+      }
+    } catch (e) {}
+    try {
+      if (window.speechSynthesis && window.speechSynthesis.resume) {
+        window.speechSynthesis.resume();
+      }
+    } catch (e) {}
+    refreshVoices();
+    DIAG.audioUnlocked = true;
+    var bar = byId('audioUnlockBar');
+    if (bar) { bar.className = 'audio-unlock-bar hidden'; }
+  }
+
+  function playTone(freq, dur, vol, delay, type) {
+    if (!STATE.settings.sfxEnabled) { return; }
+    try {
+      if (!AUDIO_CTX) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) { return; }
+        AUDIO_CTX = new AC();
+      }
+      if (AUDIO_CTX.state === 'suspended' && AUDIO_CTX.resume) { AUDIO_CTX.resume(); }
+      var now = AUDIO_CTX.currentTime + (delay || 0);
+      var osc = AUDIO_CTX.createOscillator();
+      var g = AUDIO_CTX.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.exponentialRampToValueAtTime(vol || 0.16, now + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(g);
+      g.connect(AUDIO_CTX.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+      DIAG.audioCtxOk = true;
+    } catch (e) {}
+  }
+
+  function playSfx(kind) {
+    if (!STATE.settings.sfxEnabled) { return; }
+    if (kind === 'tap') { playTone(520, 0.08, 0.10, 0, 'sine'); }
+    else if (kind === 'ok') {
+      playTone(523.25, 0.14, 0.15, 0, 'triangle');
+      playTone(659.25, 0.14, 0.15, 0.11, 'triangle');
+      playTone(783.99, 0.24, 0.16, 0.22, 'triangle');
+    } else if (kind === 'nudge') {
+      playTone(300, 0.14, 0.11, 0, 'sine');
+      playTone(250, 0.18, 0.09, 0.13, 'sine');
+    } else if (kind === 'fanfare') {
+      playTone(523.25, 0.15, 0.16, 0, 'triangle');
+      playTone(659.25, 0.15, 0.16, 0.12, 'triangle');
+      playTone(783.99, 0.15, 0.16, 0.24, 'triangle');
+      playTone(1046.5, 0.40, 0.18, 0.36, 'triangle');
+    }
+  }
+
+  function pickVoice(langCode) {
+    refreshVoices();
+    var target = (langCode || 'ar-SA').toLowerCase();
+    var prefix = target.slice(0, 2);
+    var best = null;
+    for (var i = 0; i < VOICES_CACHE.length; i++) {
+      var v = VOICES_CACHE[i];
+      var vl = (v.lang || '').toLowerCase();
+      if (vl === target) { return v; }
+      if (vl.indexOf(prefix) === 0 && !best) { best = v; }
+    }
+    return best;
+  }
+
+  function shouldSpeakOnThisDevice() {
+    if (MODE === 'dual' || MODE === 'landing') { return true; }
+    var route = STATE.settings.audioRoute || 'both';
+    if (route === 'both') { return true; }
+    if (route === 'tv' && MODE === 'tv') { return true; }
+    if (route === 'pad' && MODE === 'pad') { return true; }
+    /* Fallback: if disconnected in TV/Pad solo play, speak locally anyway */
+    if (!PEER_CONNECTED) { return true; }
+    return false;
+  }
+
+  function playUrlAudio(url, onFail) {
+    try {
+      if (CURRENT_AUDIO_EL) {
+        try { CURRENT_AUDIO_EL.pause(); } catch (e) {}
+      }
+      var el = new Audio(url);
+      CURRENT_AUDIO_EL = el;
+      var failed = false;
+      el.onerror = function () {
+        if (!failed) { failed = true; if (onFail) { onFail(); } }
+      };
+      var p = el.play();
+      if (p && typeof p['catch'] === 'function') {
+        p['catch'](function () {
+          if (!failed) { failed = true; if (onFail) { onFail(); } }
+        });
+      }
+    } catch (e) {
+      if (onFail) { onFail(); }
+    }
+  }
+
+  function speakLocal(opts) {
+    /* opts: { text, lang, mp3Key, parentKey } */
+    if (!opts) { return; }
+    var lang = opts.lang || 'ar-SA';
+    var text = opts.text || '';
+
+    /* Layer 1A: Imported MP3 in IndexedDB */
+    if (opts.mp3Key && IMPORTED_MP3_CACHE[opts.mp3Key]) {
+      DIAG.lastSpeechNote = 'MP3 مستورد: ' + opts.mp3Key;
+      playUrlAudio(IMPORTED_MP3_CACHE[opts.mp3Key], function () {
+        speakFallbackLayer(text, lang);
+      });
+      return;
+    }
+    /* Layer 1B: Local ./audio/ folder (only if parent enabled toggle) */
+    if (opts.mp3Key && STATE.settings.localMp3Enabled) {
+      var folder = (lang.indexOf('en') === 0) ? 'en' : 'ar';
+      var path = './audio/' + folder + '/' + opts.mp3Key + '.mp3';
+      DIAG.lastSpeechNote = 'MP3 محلي: ' + path;
+      playUrlAudio(path, function () {
+        speakFallbackLayer(text, lang);
+      });
+      return;
+    }
+    /* Layer 2: Parent custom recorded/uploaded clip */
+    if (opts.parentKey && CUSTOM_AUDIO_CACHE[opts.parentKey]) {
+      DIAG.lastSpeechNote = 'صوت الوالدين: ' + opts.parentKey;
+      playUrlAudio(CUSTOM_AUDIO_CACHE[opts.parentKey], function () {
+        speakFallbackLayer(text, lang);
+      });
+      return;
+    }
+    speakFallbackLayer(text, lang);
+  }
+
+  function speakFallbackLayer(text, lang) {
+    if (!STATE.settings.ttsEnabled || !text) { return; }
+    try {
+      if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') {
+        DIAG.lastSpeechNote = 'SpeechSynthesis غير مدعوم في هذا المتصفح';
+        return;
+      }
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = lang || 'ar-SA';
+      var v = pickVoice(u.lang);
+      if (v) { u.voice = v; }
+      u.rate = (u.lang.indexOf('ar') === 0) ? 0.85 : 0.88;
+      u.pitch = 1.06;
+      u.volume = 1;
+      u.onstart = function () { DIAG.lastSpeechNote = 'بدأ النطق (' + u.lang + ')'; };
+      u.onerror = function (ev) { DIAG.lastSpeechNote = 'خطأ نطق: ' + ((ev && ev.error) || 'غير معروف'); };
+      window.speechSynthesis.speak(u);
+      if (DIAG.arVoices === 0 && u.lang.indexOf('ar') === 0) {
+        DIAG.lastSpeechNote = 'تحذير: لا توجد حزمة صوت عربي في التلفزيون';
+      }
+    } catch (e) {
+      DIAG.lastSpeechNote = 'تعذّر النطق: ' + e.message;
+    }
+  }
+
+  function triggerSpeak(opts, sfxKind) {
+    if (sfxKind) {
+      playSfx(sfxKind);
+      if (PEER_CONNECTED && (MODE === 'tv' || MODE === 'pad')) {
+        sendPeer({ type: 'SFX', kind: sfxKind });
+      }
+    }
+    if (shouldSpeakOnThisDevice()) {
+      speakLocal(opts);
+    }
+    if (PEER_CONNECTED && MODE === 'tv' && (STATE.settings.audioRoute === 'pad' || STATE.settings.audioRoute === 'both')) {
+      sendPeer({ type: 'SPEAK', opts: opts });
+    }
+  }
+
+  function testAudioNow() {
+    unlockAudio();
+    playSfx('ok');
+    speakLocal({ text: 'أَهْلاً يَا أَرِيبْ! الصَّوْتُ يَعْمَلُ بِشَكْلٍ رَائِعْ.', lang: 'ar-SA', parentKey: 'welcome' });
+    setTimeout(function () {
+      var note = 'تم تشغيل النغمة الموسيقية | أصوات عربية بالجهاز: ' + fmtNum(DIAG.arVoices);
+      if (DIAG.arVoices === 0) {
+        note += ' (لا يوجد نطق عربي بالتلفزيون — وجّه الصوت للآيباد أو أضف MP3)';
+      }
+      showToast(note, 4200);
+      renderStatusStrip();
+    }, 300);
+  }
+
+  /* Bind automatic first-interaction audio unlock */
+  function onFirstInteract() {
+    if (!DIAG.audioUnlocked) { unlockAudio(); }
+  }
+  document.addEventListener('click', onFirstInteract, false);
+  document.addEventListener('touchstart', onFirstInteract, false);
+  document.addEventListener('keydown', onFirstInteract, false);
+
+  try {
+    if (window.speechSynthesis && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+      window.speechSynthesis.onvoiceschanged = function () { refreshVoices(); };
+    }
+  } catch (e) {}
+
+  /* ---------- 7. Dynamic Safe PeerJS Loader & Dual-Screen Sync ---------- */
+  var MODE = 'landing'; /* landing | tv | pad | dual */
+  var ROOM_CODE = randRoomCode();
+  var PEER = null;
+  var PEER_CONN = null;
+  var PEER_CONNECTED = false;
+  var PEER_LOADING = false;
+  var PEER_LOADED = false;
+  var PING_TIMER = null;
+  var LAST_PING_TS = 0;
+
+  function loadPeerJs(cb) {
+    if (typeof window.Peer === 'function') {
+      PEER_LOADED = true;
+      if (cb) { cb(true); }
+      return;
+    }
+    if (PEER_LOADING) {
+      setTimeout(function () { loadPeerJs(cb); }, 400);
+      return;
+    }
+    PEER_LOADING = true;
+    DIAG.peerStatus = 'جاري تحميل مكتبة الربط...';
+    var urls = [
+      'https://unpkg.com/peerjs@1.4.7/dist/peerjs.min.js',
+      'https://cdn.jsdelivr.net/npm/peerjs@1.4.7/dist/peerjs.min.js'
+    ];
+    var idx = 0;
+    function tryNext() {
+      if (idx >= urls.length) {
+        PEER_LOADING = false;
+        DIAG.peerStatus = 'تعذّر تحميل PeerJS (الوضع الفردي يعمل طبيعياً)';
+        renderStatusStrip();
+        if (cb) { cb(false); }
+        return;
+      }
+      var s = document.createElement('script');
+      s.src = urls[idx++];
+      s.async = true;
+      var finished = false;
+      var timer = setTimeout(function () {
+        if (!finished) { finished = true; tryNext(); }
+      }, 6000);
+      s.onload = function () {
+        if (finished) { return; }
+        finished = true;
+        clearTimeout(timer);
+        PEER_LOADING = false;
+        if (typeof window.Peer === 'function') {
+          PEER_LOADED = true;
+          DIAG.peerStatus = 'مكتبة الربط جاهزة';
+          if (cb) { cb(true); }
+        } else {
+          tryNext();
+        }
+      };
+      s.onerror = function () {
+        if (finished) { return; }
+        finished = true;
+        clearTimeout(timer);
+        tryNext();
+      };
+      document.head.appendChild(s);
+    }
+    tryNext();
+  }
+
+  function destroyPeer() {
+    if (PING_TIMER) { clearInterval(PING_TIMER); PING_TIMER = null; }
+    try { if (PEER_CONN) { PEER_CONN.close(); } } catch (e) {}
+    try { if (PEER) { PEER.destroy(); } } catch (e) {}
+    PEER_CONN = null;
+    PEER = null;
+    PEER_CONNECTED = false;
+  }
+
+  function sendPeer(msg) {
+    if (PEER_CONN && PEER_CONNECTED) {
+      try { PEER_CONN.send(msg); } catch (e) {}
+    }
+  }
+
+  function startHeartbeat() {
+    if (PING_TIMER) { clearInterval(PING_TIMER); }
+    LAST_PING_TS = new Date().getTime();
+    PING_TIMER = setInterval(function () {
+      if (PEER_CONNECTED && PEER_CONN) {
+        sendPeer({ type: 'PING', ts: new Date().getTime() });
+      }
+    }, 5000);
+  }
+
+  function setupTvPeer() {
+    destroyPeer();
+    DIAG.peerStatus = 'جاري تجهيز الغرفة ' + ROOM_CODE + '...';
+    renderStatusStrip();
+    loadPeerJs(function (ok) {
+      if (!ok || MODE !== 'tv') { return; }
+      try {
+        PEER = new window.Peer('areeb-tv-' + ROOM_CODE, { debug: 0 });
+        PEER.on('open', function () {
+          DIAG.peerStatus = 'جاهز للربط (الغرفة ' + ROOM_CODE + ')';
+          renderStatusStrip();
+        });
+        PEER.on('connection', function (conn) {
+          PEER_CONN = conn;
+          conn.on('open', function () {
+            PEER_CONNECTED = true;
+            DIAG.peerStatus = 'متصل بالآيباد/الجوال ✓';
+            showToast('تم ربط الآيباد/الجوال بشاشة التلفزيون بنجاح! ✓');
+            playSfx('ok');
+            startHeartbeat();
+            renderStatusStrip();
+            sendPeer({
+              type: 'SYNC_ALL',
+              state: STATE,
+              activity: CURRENT_ACT,
+              session: SESSION,
+              feedback: FEEDBACK,
+              hiddenWrong: HIDDEN_WRONG,
+              wordBuilt: WORD_BUILT
+            });
+          });
+          conn.on('data', handlePeerMessage);
+          conn.on('close', function () {
+            PEER_CONNECTED = false;
+            DIAG.peerStatus = 'انقطع الاتصال (في انتظار إعادة الربط)';
+            renderStatusStrip();
+          });
+        });
+        PEER.on('error', function (err) {
+          var kind = (err && err.type) ? err.type : 'error';
+          if (kind === 'unavailable-id') {
+            ROOM_CODE = randRoomCode();
+            showToast('تم تحديث رمز الغرفة إلى ' + ROOM_CODE);
+            renderApp();
+            setTimeout(setupTvPeer, 500);
+            return;
+          }
+          DIAG.peerStatus = 'تنبيه اتصال: ' + kind + ' (يعمل فردياً)';
+          renderStatusStrip();
+        });
+      } catch (e) {
+        DIAG.peerStatus = 'الوضع الفردي نشط';
+        renderStatusStrip();
+      }
+    });
+  }
+
+  function connectPadToRoom(code) {
+    var clean = sanitizeRoom(code);
+    if (clean.length !== 4) {
+      showToast('أدخل الرمز المكوّن من ٤ أرقام كاملة أولاً');
+      return;
+    }
+    ROOM_CODE = clean;
+    MODE = 'pad';
+    destroyPeer();
+    DIAG.peerStatus = 'جاري الاتصال بالتلفزيون ' + ROOM_CODE + '...';
+    renderApp();
+    loadPeerJs(function (ok) {
+      if (!ok || MODE !== 'pad') { return; }
+      try {
+        PEER = new window.Peer(undefined, { debug: 0 });
+        PEER.on('open', function () {
+          var conn = PEER.connect('areeb-tv-' + ROOM_CODE, { reliable: true });
+          PEER_CONN = conn;
+          conn.on('open', function () {
+            PEER_CONNECTED = true;
+            DIAG.peerStatus = 'متصل بالتلفزيون ' + ROOM_CODE + ' ✓';
+            showToast('تم الاتصال بشاشة التلفزيون! ✓');
+            playSfx('ok');
+            startHeartbeat();
+            renderApp();
+          });
+          conn.on('data', handlePeerMessage);
+          conn.on('close', function () {
+            PEER_CONNECTED = false;
+            DIAG.peerStatus = 'انقطع الاتصال — اضغط إعادة الاتصال';
+            renderApp();
+          });
+          conn.on('error', function () {
+            PEER_CONNECTED = false;
+            DIAG.peerStatus = 'تعذّر الوصول للتلفزيون — تأكد من الرمز والشبكة';
+            renderStatusStrip();
+          });
+        });
+        PEER.on('error', function (err) {
+          var kind = (err && err.type) ? err.type : 'error';
+          PEER_CONNECTED = false;
+          DIAG.peerStatus = 'لم يتم الاتصال (' + kind + ') — تأكد من فتح التلفزيون ونفس الرمز';
+          renderStatusStrip();
+        });
+      } catch (e) {
+        DIAG.peerStatus = 'تعذّر الاتصال بالوسيط';
+        renderStatusStrip();
+      }
+    });
+  }
+
+  function handlePeerMessage(msg) {
+    if (!msg || !msg.type) { return; }
+    if (msg.type === 'PING') {
+      LAST_PING_TS = new Date().getTime();
+      sendPeer({ type: 'PONG', ts: msg.ts });
+      return;
+    }
+    if (msg.type === 'PONG') {
+      LAST_PING_TS = new Date().getTime();
+      return;
+    }
+    if (MODE === 'pad') {
+      if (msg.type === 'SYNC_ALL') {
+        if (msg.state) {
+          STATE.settings = msg.state.settings || STATE.settings;
+          STATE.progress = msg.state.progress || STATE.progress;
+          applyWorldTheme();
+        }
+        CURRENT_ACT = msg.activity || null;
+        SESSION = msg.session || SESSION;
+        if (msg.feedback) { FEEDBACK = msg.feedback; }
+        if (msg.hiddenWrong) { HIDDEN_WRONG = msg.hiddenWrong; }
+        if (msg.wordBuilt) { WORD_BUILT = msg.wordBuilt; }
+        renderApp();
+      } else if (msg.type === 'SYNC_ACTIVITY') {
+        CURRENT_ACT = msg.activity || null;
+        SESSION = msg.session || SESSION;
+        FEEDBACK = msg.feedback || { text: '', kind: '' };
+        HIDDEN_WRONG = msg.hiddenWrong || {};
+        WORD_BUILT = msg.wordBuilt || [];
+        renderApp();
+      } else if (msg.type === 'SPEAK') {
+        if (shouldSpeakOnThisDevice()) { speakLocal(msg.opts); }
+      } else if (msg.type === 'SFX') {
+        playSfx(msg.kind);
+      }
+    } else if (MODE === 'tv') {
+      if (msg.type === 'ANSWER') {
+        handleChoice(msg.val, true);
+      } else if (msg.type === 'WORD_SLOT') {
+        handleWordLetter(msg.letter, true);
+      } else if (msg.type === 'TRACE_DONE') {
+        finishTraceActivity(true);
+      } else if (msg.type === 'NEXT_ACT') {
+        nextActivity();
+      } else if (msg.type === 'START_SESSION') {
+        startSession();
+      } else if (msg.type === 'STROKE') {
+        drawRemoteStroke(msg);
+      } else if (msg.type === 'STROKE_CLEAR') {
+        clearTraceCanvas('tv');
+      } else if (msg.type === 'SAVE_PARENT_CLIP') {
+        saveAudioBlob('parent:' + msg.key, msg.dataUrl, function () {
+          showToast('تم حفظ تسجيل صوت الوالدين على التلفزيون! ✓');
+        });
+      }
+    }
+  }
+
+  /* ---------- 8. Activity Generator (Arabic, English, Math 1-20) ---------- */
+  var SESSION = { active: false, index: 0, total: 6, startedAt: 0, finished: false, earnedSticker: null, mission: '' };
+  var CURRENT_ACT = null;
+  var FEEDBACK = { text: '', kind: '' }; /* ok | nudge | '' */
+  var HIDDEN_WRONG = {};
+  var WORD_BUILT = [];
+
+  function recordAttempt(itemKey, isOk) {
+    if (!itemKey) { return; }
+    if (!STATE.progress.stats[itemKey]) {
+      STATE.progress.stats[itemKey] = { ok: 0, miss: 0, last: 0 };
+    }
+    var st = STATE.progress.stats[itemKey];
+    if (isOk) { st.ok++; } else { st.miss++; }
+    st.last = new Date().getTime();
+    if (isOk && st.ok >= 3 && st.ok > st.miss) {
+      if (startsWithStr(itemKey, 'ar:')) { STATE.settings.masteredAr[itemKey.slice(3)] = true; }
+      else if (startsWithStr(itemKey, 'en:')) { STATE.settings.masteredEn[itemKey.slice(3)] = true; }
+      else if (startsWithStr(itemKey, 'math:')) { STATE.settings.masteredMath[itemKey.slice(5)] = true; }
+    }
+    saveState();
+  }
+
+  function pickUnmastered(items, mapObj, idField, prefix) {
+    var pool = [];
+    for (var i = 0; i < items.length; i++) {
+      var id = items[i][idField];
+      if (!mapObj[id]) { pool.push(items[i]); }
+    }
+    if (pool.length === 0) { pool = items.slice(); }
+    /* Spaced repetition bias: items with misses come earlier */
+    pool.sort(function (a, b) {
+      var sa = STATE.progress.stats[prefix + a[idField]] || { ok: 0, miss: 0, last: 0 };
+      var sb = STATE.progress.stats[prefix + b[idField]] || { ok: 0, miss: 0, last: 0 };
+      var scoreA = sa.ok - sa.miss * 2;
+      var scoreB = sb.ok - sb.miss * 2;
+      return scoreA - scoreB;
+    });
+    var topSlice = pool.slice(0, Math.min(5, pool.length));
+    return topSlice[Math.floor(Math.random() * topSlice.length)];
+  }
+
+  function buildArSoundAct() {
+    var target = pickUnmastered(AR_LETTERS, STATE.settings.masteredAr, 'id', 'ar:');
+    var others = shuffle(AR_LETTERS.filter(function (x) { return x.id !== target.id; })).slice(0, 2);
+    var opts = shuffle([target, others[0], others[1]]).map(function (x) {
+      return { val: x.id, emoji: x.e, label: x.word };
+    });
+    return {
+      kind: 'ar_sound',
+      lang: 'ar',
+      itemKey: 'ar:' + target.id,
+      title: 'صوت الحرف العربي',
+      hero: target.snd,
+      prompt: 'يا أريب، أيُّ صورةٍ تبدأ بالصوت «' + target.snd + '»؟',
+      speakOpts: { text: 'يَا أَرِيبْ، أَيُّ صُورَةٍ تَبْدَأُ بِالصَّوْتِ ' + target.speak + '؟', lang: 'ar-SA', mp3Key: 'ar_' + target.id },
+      answer: target.id,
+      options: opts
+    };
+  }
+
+  function buildArTraceAct() {
+    var target = pickUnmastered(AR_LETTERS, STATE.settings.masteredAr, 'id', 'ar:');
+    return {
+      kind: 'trace',
+      lang: 'ar',
+      itemKey: 'ar:' + target.id,
+      glyph: target.ch,
+      display: target.snd,
+      dir: 'rtl',
+      title: 'تتبّع الحرف باللمس (من اليمين لليسار)',
+      prompt: 'مرّر إصبعكَ يا أريب على حرف «' + target.snd + '»!',
+      speakOpts: { text: 'مَرِّرْ إِصْبَعَكَ يَا أَرِيبْ عَلَى حَرْفِ ' + target.speak, lang: 'ar-SA', mp3Key: 'ar_' + target.id }
+    };
+  }
+
+  function buildArWordAct() {
+    var w = AR_WORDS[Math.floor(Math.random() * AR_WORDS.length)];
+    var extras = shuffle(AR_LETTERS.slice(0, 10)).slice(0, 2).map(function (x) { return x.snd; });
+    var tiles = shuffle(w.letters.concat(extras)).slice(0, 5);
+    /* Ensure all required letters exist */
+    tiles = shuffle(w.letters.slice());
+    return {
+      kind: 'word_build',
+      lang: 'ar',
+      itemKey: 'ar_word:' + w.w,
+      title: 'ركّب كلمة يا أريب!',
+      hero: w.e,
+      word: w.w,
+      letters: w.letters,
+      tiles: shuffle(w.letters.slice()),
+      prompt: w.hint + ' — اختر الحروف بالترتيب:',
+      speakOpts: { text: w.hint, lang: 'ar-SA' }
+    };
+  }
+
+  function buildEnSoundAct() {
+    var target = pickUnmastered(EN_LETTERS, STATE.settings.masteredEn, 'id', 'en:');
+    var others = shuffle(EN_LETTERS.filter(function (x) { return x.id !== target.id; })).slice(0, 2);
+    var opts = shuffle([target, others[0], others[1]]).map(function (x) {
+      return { val: x.id, emoji: x.e, label: x.word };
+    });
+    return {
+      kind: 'en_sound',
+      lang: 'en',
+      itemKey: 'en:' + target.id,
+      title: 'English Phonics Sound',
+      hero: target.u + ' ' + target.l,
+      prompt: 'Areeb, which picture starts with the sound /' + target.ph + '/?',
+      speakOpts: { text: 'Areeb, find the picture for ' + target.word, lang: 'en-US', mp3Key: 'en_' + target.id },
+      answer: target.id,
+      options: opts
+    };
+  }
+
+  function buildEnMatchAct() {
+    var target = pickUnmastered(EN_LETTERS, STATE.settings.masteredEn, 'id', 'en:');
+    var others = shuffle(EN_LETTERS.filter(function (x) { return x.id !== target.id; })).slice(0, 2);
+    var opts = shuffle([target, others[0], others[1]]).map(function (x) {
+      return { val: x.id, emoji: '', label: x.l };
+    });
+    return {
+      kind: 'en_match',
+      lang: 'en',
+      itemKey: 'en:' + target.id,
+      title: 'Match Big & Small Letter',
+      hero: target.u,
+      prompt: 'Areeb, find the small letter for ' + target.u,
+      speakOpts: { text: 'Areeb, find the small letter for ' + target.u, lang: 'en-US', mp3Key: 'en_' + target.id },
+      answer: target.id,
+      options: opts
+    };
+  }
+
+  function buildEnTraceAct() {
+    var target = pickUnmastered(EN_LETTERS, STATE.settings.masteredEn, 'id', 'en:');
+    return {
+      kind: 'trace',
+      lang: 'en',
+      itemKey: 'en:' + target.id,
+      glyph: target.u,
+      display: target.u + ' / ' + target.l,
+      dir: 'ltr',
+      title: 'Trace the Letter (Left to Right)',
+      prompt: 'Trace letter ' + target.u + ' with your finger, Areeb!',
+      speakOpts: { text: 'Trace letter ' + target.u + ', Areeb!', lang: 'en-US', mp3Key: 'en_' + target.id }
+    };
+  }
+
+  function buildEnCvcAct() {
+    var w = EN_CVC[Math.floor(Math.random() * EN_CVC.length)];
+    return {
+      kind: 'word_build',
+      lang: 'en',
+      itemKey: 'en_word:' + w.w,
+      title: 'Build the Word!',
+      hero: w.e,
+      word: w.w,
+      letters: w.letters,
+      tiles: shuffle(w.letters.slice()),
+      prompt: 'Tap the letters in order to spell ' + w.w + ', Areeb!',
+      speakOpts: { text: 'Spell ' + w.w + ', Areeb!', lang: 'en-US' }
+    };
+  }
+
+  function pickTargetNumber(minN, maxN) {
+    var arr = [];
+    for (var n = minN; n <= maxN; n++) { arr.push({ id: String(n), n: n }); }
+    var chosen = pickUnmastered(arr, STATE.settings.masteredMath, 'id', 'math:');
+    return chosen.n;
+  }
+
+  function makeNumOptions(ans, maxN) {
+    var set = [ans];
+    while (set.length < 3) {
+      var cand = ans + (Math.floor(Math.random() * 5) - 2);
+      if (cand < 1) { cand = 1; }
+      if (cand > maxN) { cand = maxN; }
+      if (!inArray(set, cand)) { set.push(cand); }
+    }
+    return shuffle(set).map(function (v) {
+      return { val: String(v), emoji: '', label: fmtNum(v) };
+    });
+  }
+
+  function buildMathFrameAct() {
+    /* Randomly cover 1-10 Ten Frame OR 11-20 Double Ten Frame! */
+    var useTwenty = (Math.random() > 0.4);
+    var n = useTwenty ? pickTargetNumber(11, 20) : pickTargetNumber(1, 10);
+    var world = WORLDS[STATE.settings.world] || WORLDS.cars;
+    return {
+      kind: 'math_frame',
+      lang: 'ar',
+      itemKey: 'math:' + n,
+      count: n,
+      itemEmoji: world.itemEmoji,
+      title: (n > 10) ? 'إطار العشرين (عشرة كاملة + الباقي)' : 'إطار العشرة',
+      prompt: (n > 10)
+        ? 'يا أريب، لدينا ١٠ كاملة في الإطار الأول، كم المجموع الكلي؟'
+        : 'يا أريب، كم ' + world.itemEmoji + ' في الإطار؟',
+      speakOpts: { text: 'يَا أَرِيبْ، كَمْ عَدَدُ الأَشْيَاءِ؟', lang: 'ar-SA', mp3Key: 'num_' + n },
+      answer: String(n),
+      options: makeNumOptions(n, 20)
+    };
+  }
+
+  function buildMathLineAct() {
+    var start = Math.floor(Math.random() * 16) + 1; /* 1..16 -> shows 5 nums up to 20 */
+    var nums = [start, start + 1, start + 2, start + 3, start + 4];
+    var missIdx = Math.floor(Math.random() * 5);
+    var ans = nums[missIdx];
+    return {
+      kind: 'math_line',
+      lang: 'ar',
+      itemKey: 'math:' + ans,
+      nums: nums,
+      missIdx: missIdx,
+      title: 'خط الأعداد حتى ٢٠',
+      prompt: 'يا أريب، ما الرقمُ المفقودُ في خط الأعداد؟',
+      speakOpts: { text: 'مَا الرَّقْمُ المَفْقُودُ يَا أَرِيبْ؟', lang: 'ar-SA', mp3Key: 'num_' + ans },
+      answer: String(ans),
+      options: makeNumOptions(ans, 20)
+    };
+  }
+
+  function buildMathStoryAct() {
+    var a = Math.floor(Math.random() * 10) + 3; /* 3..12 */
+    var b = Math.floor(Math.random() * 6) + 1;  /* 1..6 */
+    if (a + b > 20) { b = 20 - a; }
+    var isAdd = (Math.random() > 0.35);
+    var world = WORLDS[STATE.settings.world] || WORLDS.cars;
+    if (isAdd) {
+      var sum = a + b;
+      return {
+        kind: 'math_story',
+        lang: 'ar',
+        itemKey: 'math:' + sum,
+        a: a, b: b, op: '+', emoji: world.itemEmoji,
+        title: 'قصة حسابية باسم أريب',
+        prompt: 'مع أريب ' + fmtNum(a) + ' ' + world.itemEmoji + ' وأضاف ' + fmtNum(b) + ' ' + world.itemEmoji + '. كم صار المجموع؟',
+        speakOpts: { text: 'مَعَ أَرِيبْ ' + AR_NUM_WORDS[a] + ' وَأَضَافَ ' + AR_NUM_WORDS[b] + '. كَمْ صَارَ المَجْمُوعُ؟', lang: 'ar-SA' },
+        answer: String(sum),
+        options: makeNumOptions(sum, 20)
+      };
+    } else {
+      var sub = a - b;
+      if (sub < 1) { sub = 1; b = a - 1; }
+      return {
+        kind: 'math_story',
+        lang: 'ar',
+        itemKey: 'math:' + sub,
+        a: a, b: b, op: '-', emoji: world.itemEmoji,
+        title: 'قصة حسابية باسم أريب',
+        prompt: 'مع أريب ' + fmtNum(a) + ' ' + world.itemEmoji + ' وأعطى صديقه ' + fmtNum(b) + '. كم بقي مع أريب؟',
+        speakOpts: { text: 'مَعَ أَرِيبْ ' + AR_NUM_WORDS[a] + ' وَأَعْطَى صَدِيقَهُ ' + AR_NUM_WORDS[b] + '. كَمْ بَقِيَ مَعَ أَرِيبْ؟', lang: 'ar-SA' },
+        answer: String(sub),
+        options: makeNumOptions(sub, 20)
+      };
+    }
+  }
+
+  function buildMathCompareAct() {
+    var left = Math.floor(Math.random() * 14) + 2;
+    var right = Math.floor(Math.random() * 14) + 2;
+    if (left === right) { right = left + 2; }
+    var world = WORLDS[STATE.settings.world] || WORLDS.cars;
+    return {
+      kind: 'math_compare',
+      lang: 'ar',
+      itemKey: 'math:' + Math.max(left, right),
+      left: left, right: right, emoji: world.itemEmoji,
+      title: 'أيهما أكثر؟',
+      prompt: 'يا أريب، أيُّ مجموعةٍ فيها أكثر؟',
+      speakOpts: { text: 'أَيُّ مَجْمُوعَةٍ فِيهَا أَكْثَرُ يَا أَرِيبْ؟', lang: 'ar-SA' },
+      answer: (left > right) ? 'left' : 'right',
+      options: [
+        { val: 'right', emoji: world.itemEmoji, label: 'المجموعة أ (' + fmtNum(right) + ')' },
+        { val: 'left', emoji: world.altEmoji, label: 'المجموعة ب (' + fmtNum(left) + ')' }
+      ]
+    };
+  }
+
+  function buildMathPatternAct() {
+    var world = WORLDS[STATE.settings.world] || WORLDS.cars;
+    var a = world.itemEmoji;
+    var b = world.altEmoji;
+    return {
+      kind: 'math_pattern',
+      lang: 'ar',
+      itemKey: 'math:pattern',
+      seq: [a, b, a, b, '؟'],
+      title: 'إكمال النمط الذكي',
+      prompt: 'يا أريب، ما الشكلُ التالي لإكمال النمط؟',
+      speakOpts: { text: 'مَا الشَّكْلُ التَّالِي يَا أَرِيبْ؟', lang: 'ar-SA' },
+      answer: 'a',
+      options: shuffle([
+        { val: 'a', emoji: a, label: 'الأول' },
+        { val: 'b', emoji: b, label: 'الثاني' },
+        { val: 'c', emoji: '⭐', label: 'نجمة' }
+      ])
+    };
+  }
+
+  function generateActivityByStep(stepIdx) {
+    var tr = STATE.settings.track || 'ar_math';
+    var pool = [];
+    if (tr === 'ar_math') {
+      pool = ['ar_sound', 'math_frame', 'ar_trace', 'math_line', 'ar_word', 'math_story'];
+    } else if (tr === 'en_math') {
+      pool = ['en_sound', 'math_frame', 'en_match', 'en_trace', 'math_compare', 'en_cvc'];
+    } else {
+      pool = ['ar_sound', 'en_sound', 'math_frame', 'ar_trace', 'en_trace', 'math_story', 'ar_word', 'math_pattern'];
+    }
+    var pick = pool[stepIdx % pool.length];
+    return buildActivityType(pick);
+  }
+
+  function buildActivityType(t) {
+    if (t === 'ar_sound') { return buildArSoundAct(); }
+    if (t === 'ar_trace') { return buildArTraceAct(); }
+    if (t === 'ar_word') { return buildArWordAct(); }
+    if (t === 'en_sound') { return buildEnSoundAct(); }
+    if (t === 'en_match') { return buildEnMatchAct(); }
+    if (t === 'en_trace') { return buildEnTraceAct(); }
+    if (t === 'en_cvc') { return buildEnCvcAct(); }
+    if (t === 'math_frame') { return buildMathFrameAct(); }
+    if (t === 'math_line') { return buildMathLineAct(); }
+    if (t === 'math_story') { return buildMathStoryAct(); }
+    if (t === 'math_compare') { return buildMathCompareAct(); }
+    return buildMathPatternAct();
+  }
+
+  function startSession(singleType) {
+    unlockAudio();
+    FEEDBACK = { text: '', kind: '' };
+    HIDDEN_WRONG = {};
+    WORD_BUILT = [];
+    SESSION = {
+      active: true,
+      index: 0,
+      total: singleType ? 1 : 6,
+      startedAt: new Date().getTime(),
+      finished: false,
+      earnedSticker: null,
+      mission: '',
+      singleType: singleType || null
+    };
+    CURRENT_ACT = singleType ? buildActivityType(singleType) : generateActivityByStep(0);
+    if (MODE === 'tv' && PEER_CONNECTED) {
+      sendPeer({ type: 'SYNC_ACTIVITY', activity: CURRENT_ACT, session: SESSION });
+    }
+    renderApp();
+    if (CURRENT_ACT && CURRENT_ACT.speakOpts) {
+      triggerSpeak(CURRENT_ACT.speakOpts, 'tap');
+    }
+  }
+
+  function handleChoice(val, fromRemote) {
+    if (!CURRENT_ACT || SESSION.finished) { return; }
+    if (MODE === 'pad' && PEER_CONNECTED && !fromRemote) {
+      sendPeer({ type: 'ANSWER', val: val });
+      playSfx('tap');
+      return;
+    }
+    var isOk = (String(val) === String(CURRENT_ACT.answer));
+    if (isOk) {
+      recordAttempt(CURRENT_ACT.itemKey, true);
+      STATE.progress.stars++;
+      saveState();
+      var praise = (CURRENT_ACT.lang === 'en')
+        ? EN_PRAISE[Math.floor(Math.random() * EN_PRAISE.length)]
+        : AR_PRAISE[Math.floor(Math.random() * AR_PRAISE.length)];
+      FEEDBACK = { text: '🌟 ' + praise, kind: 'ok' };
+      triggerSpeak({
+        text: praise,
+        lang: (CURRENT_ACT.lang === 'en') ? 'en-US' : 'ar-SA',
+        parentKey: (CURRENT_ACT.lang === 'en') ? '' : 'praise'
+      }, 'ok');
+      if (MODE === 'tv' && PEER_CONNECTED) {
+        sendPeer({ type: 'SYNC_ACTIVITY', activity: CURRENT_ACT, session: SESSION, feedback: FEEDBACK, hiddenWrong: HIDDEN_WRONG, wordBuilt: WORD_BUILT });
+      }
+      renderApp();
+      setTimeout(function () { nextActivity(); }, 1800);
+    } else {
+      recordAttempt(CURRENT_ACT.itemKey, false);
+      HIDDEN_WRONG[String(val)] = true;
+      var nudge = (CURRENT_ACT.lang === 'en')
+        ? EN_NUDGE[Math.floor(Math.random() * EN_NUDGE.length)]
+        : AR_NUDGE[Math.floor(Math.random() * AR_NUDGE.length)];
+      FEEDBACK = { text: '💡 ' + nudge, kind: 'nudge' };
+      triggerSpeak({
+        text: nudge,
+        lang: (CURRENT_ACT.lang === 'en') ? 'en-US' : 'ar-SA',
+        parentKey: (CURRENT_ACT.lang === 'en') ? '' : 'nudge'
+      }, 'nudge');
+      if (MODE === 'tv' && PEER_CONNECTED) {
+        sendPeer({ type: 'SYNC_ACTIVITY', activity: CURRENT_ACT, session: SESSION, feedback: FEEDBACK, hiddenWrong: HIDDEN_WRONG, wordBuilt: WORD_BUILT });
+      }
+      renderApp();
+    }
+  }
+
+  function handleWordLetter(letter, fromRemote) {
+    if (!CURRENT_ACT || CURRENT_ACT.kind !== 'word_build') { return; }
+    if (MODE === 'pad' && PEER_CONNECTED && !fromRemote) {
+      sendPeer({ type: 'WORD_SLOT', letter: letter });
+      playSfx('tap');
+      return;
+    }
+    var nextIdx = WORD_BUILT.length;
+    var expected = CURRENT_ACT.letters[nextIdx];
+    if (letter === expected) {
+      WORD_BUILT.push(letter);
+      playSfx('tap');
+      if (WORD_BUILT.length === CURRENT_ACT.letters.length) {
+        recordAttempt(CURRENT_ACT.itemKey, true);
+        STATE.progress.stars++;
+        saveState();
+        var msg = (CURRENT_ACT.lang === 'en')
+          ? 'Awesome, Areeb! You spelled ' + CURRENT_ACT.word + '!'
+          : 'رائعٌ يا أريب! ركّبتَ كلمةَ ' + CURRENT_ACT.word + ' بنجاح!';
+        FEEDBACK = { text: '🌟 ' + msg, kind: 'ok' };
+        triggerSpeak({ text: msg, lang: (CURRENT_ACT.lang === 'en') ? 'en-US' : 'ar-SA', parentKey: 'praise' }, 'ok');
+        renderApp();
+        setTimeout(function () { nextActivity(); }, 2000);
+        return;
+      }
+      if (MODE === 'tv' && PEER_CONNECTED) {
+        sendPeer({ type: 'SYNC_ACTIVITY', activity: CURRENT_ACT, session: SESSION, feedback: FEEDBACK, hiddenWrong: HIDDEN_WRONG, wordBuilt: WORD_BUILT });
+      }
+      renderApp();
+    } else {
+      FEEDBACK = {
+        text: (CURRENT_ACT.lang === 'en')
+          ? 'Try letter ' + expected + ' next, Areeb!'
+          : 'قريبٌ يا أريب! ابحثْ الآن عن الحرف «' + expected + '».',
+        kind: 'nudge'
+      };
+      playSfx('nudge');
+      renderApp();
+    }
+  }
+
+  function finishTraceActivity(fromRemote) {
+    if (!CURRENT_ACT || CURRENT_ACT.kind !== 'trace') { return; }
+    if (MODE === 'pad' && PEER_CONNECTED && !fromRemote) {
+      sendPeer({ type: 'TRACE_DONE' });
+      playSfx('ok');
+      return;
+    }
+    recordAttempt(CURRENT_ACT.itemKey, true);
+    STATE.progress.stars++;
+    saveState();
+    var msg = (CURRENT_ACT.lang === 'en')
+      ? 'Great tracing, Areeb!'
+      : 'تتبّعٌ دقيقٌ وجميلٌ يا أريب!';
+    FEEDBACK = { text: '🌟 ' + msg, kind: 'ok' };
+    triggerSpeak({ text: msg, lang: (CURRENT_ACT.lang === 'en') ? 'en-US' : 'ar-SA', parentKey: 'praise' }, 'ok');
+    renderApp();
+    setTimeout(function () { nextActivity(); }, 1600);
+  }
+
+  function nextActivity() {
+    FEEDBACK = { text: '', kind: '' };
+    HIDDEN_WRONG = {};
+    WORD_BUILT = [];
+    if (SESSION.singleType || SESSION.index + 1 >= SESSION.total) {
+      /* Finish session -> treasure chest & sticker */
+      var w = WORLDS[STATE.settings.world] || WORLDS.cars;
+      var locked = w.stickers.filter(function (st) { return !STATE.progress.stickers[st.id]; });
+      var reward = locked.length > 0 ? locked[0] : w.stickers[Math.floor(Math.random() * w.stickers.length)];
+      STATE.progress.stickers[reward.id] = true;
+      STATE.progress.sessions++;
+      saveState();
+      SESSION.finished = true;
+      SESSION.earnedSticker = reward;
+      SESSION.mission = w.missions[Math.floor(Math.random() * w.missions.length)];
+      CURRENT_ACT = null;
+      triggerSpeak({
+        text: 'أَحْسَنْتَ يَا أَرِيبْ! فَتَحْتَ صُنْدُوقَ الكَنْزِ وَرَبِحْتَ مُلْصَقاً جَدِيداً!',
+        lang: 'ar-SA',
+        parentKey: 'complete'
+      }, 'fanfare');
+    } else {
+      SESSION.index++;
+      CURRENT_ACT = generateActivityByStep(SESSION.index);
+      if (CURRENT_ACT && CURRENT_ACT.speakOpts) {
+        triggerSpeak(CURRENT_ACT.speakOpts, 'tap');
+      }
+    }
+    if (MODE === 'tv' && PEER_CONNECTED) {
+      sendPeer({ type: 'SYNC_ACTIVITY', activity: CURRENT_ACT, session: SESSION });
+    }
+    renderApp();
+  }
+
+  /* ---------- 9. Interactive Tracing Canvas (Real-Time Dual Sync) ---------- */
+  var TRACE_DRAWING = false;
+  var LAST_PT = null;
+
+  function drawGuideGlyph(ctx, w, h, glyph) {
+    ctx.save();
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = 'bold ' + Math.floor(h * 0.72) + 'px Tajawal, Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(glyph, w / 2, h / 2 + 8);
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([8, 8]);
+    ctx.strokeText(glyph, w / 2, h / 2 + 8);
+    ctx.restore();
+  }
+
+  function clearTraceCanvas(targetRole) {
+    var ids = targetRole ? ['traceCanvas_' + targetRole] : ['traceCanvas_tv', 'traceCanvas_pad'];
+    for (var i = 0; i < ids.length; i++) {
+      var c = byId(ids[i]);
+      if (c && c.getContext && CURRENT_ACT) {
+        var ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        drawGuideGlyph(ctx, c.width, c.height, CURRENT_ACT.glyph || 'أ');
+      }
+    }
+  }
+
+  function drawRemoteStroke(msg) {
+    var c = byId('traceCanvas_tv');
+    if (!c || !c.getContext) { return; }
+    var ctx = c.getContext('2d');
+    ctx.save();
+    ctx.strokeStyle = '#2563eb';
+    ctx.lineWidth = 14;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(msg.x0 * c.width, msg.y0 * c.height);
+    ctx.lineTo(msg.x1 * c.width, msg.y1 * c.height);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function bindTraceCanvas(canvasId, syncToTv) {
+    var c = byId(canvasId);
+    if (!c || !c.getContext || !CURRENT_ACT) { return; }
+    var ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+    drawGuideGlyph(ctx, c.width, c.height, CURRENT_ACT.glyph || 'أ');
+
+    function getPos(ev) {
+      var rect = c.getBoundingClientRect();
+      var cx, cy;
+      if (ev.touches && ev.touches.length > 0) {
+        cx = ev.touches[0].clientX;
+        cy = ev.touches[0].clientY;
+      } else {
+        cx = ev.clientX;
+        cy = ev.clientY;
+      }
+      return {
+        x: (cx - rect.left) * (c.width / rect.width),
+        y: (cy - rect.top) * (c.height / rect.height)
+      };
+    }
+    function start(ev) {
+      if (ev.preventDefault) { ev.preventDefault(); }
+      TRACE_DRAWING = true;
+      LAST_PT = getPos(ev);
+    }
+    function move(ev) {
+      if (!TRACE_DRAWING) { return; }
+      if (ev.preventDefault) { ev.preventDefault(); }
+      var pt = getPos(ev);
+      if (LAST_PT) {
+        ctx.save();
+        ctx.strokeStyle = '#2563eb';
+        ctx.lineWidth = 14;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(LAST_PT.x, LAST_PT.y);
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+        ctx.restore();
+        if (syncToTv) {
+          var strokeMsg = {
+            type: 'STROKE',
+            x0: LAST_PT.x / c.width, y0: LAST_PT.y / c.height,
+            x1: pt.x / c.width, y1: pt.y / c.height
+          };
+          if (MODE === 'dual') { drawRemoteStroke(strokeMsg); }
+          else if (PEER_CONNECTED) { sendPeer(strokeMsg); }
+        }
+      }
+      LAST_PT = pt;
+    }
+    function end() {
+      TRACE_DRAWING = false;
+      LAST_PT = null;
+    }
+    c.onmousedown = start;
+    c.onmousemove = move;
+    window.addEventListener('mouseup', end, false);
+    c.ontouchstart = start;
+    c.ontouchmove = move;
+    c.ontouchend = end;
+  }
+
+  /* Animated guide dot for TV air-tracing */
+  var ANIM_TIMER = null;
+  function animateAirTrace(canvasId, dir) {
+    if (ANIM_TIMER) { clearInterval(ANIM_TIMER); ANIM_TIMER = null; }
+    var c = byId(canvasId);
+    if (!c || !c.getContext) { return; }
+    var ctx = c.getContext('2d');
+    var step = 0;
+    var totalSteps = 22;
+    ANIM_TIMER = setInterval(function () {
+      var cur = byId(canvasId);
+      if (!cur || !CURRENT_ACT || CURRENT_ACT.kind !== 'trace') {
+        clearInterval(ANIM_TIMER); ANIM_TIMER = null; return;
+      }
+      var p = step / totalSteps;
+      var x = (dir === 'rtl') ? (c.width * 0.78 - p * c.width * 0.56) : (c.width * 0.22 + p * c.width * 0.56);
+      var y = c.height * 0.45 + Math.sin(p * Math.PI * 2) * 32;
+      ctx.save();
+      ctx.fillStyle = 'rgba(250, 204, 21, 0.9)';
+      ctx.beginPath();
+      ctx.arc(x, y, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      step++;
+      if (step > totalSteps) {
+        clearInterval(ANIM_TIMER);
+        ANIM_TIMER = null;
+      }
+    }, 65);
+  }
+
+  /* ---------- 10. UI Rendering Helpers ---------- */
+  function applyWorldTheme() {
+    var w = WORLDS[STATE.settings.world] || WORLDS.cars;
+    document.body.className = 'world-' + w.id;
+    var bi = byId('brandIcon');
+    if (bi) { bi.textContent = w.icon; }
+    var bs = byId('brandSub');
+    if (bs) {
+      var trLabel = (STATE.settings.track === 'ar_math') ? 'عربي + رياضيات'
+        : (STATE.settings.track === 'en_math') ? 'إنجليزي + رياضيات'
+        : 'شامل (عربي + إنجليزي + رياضيات)';
+      bs.textContent = w.name + ' • ' + trLabel + ' • حتى ' + fmtNum(20);
+    }
+  }
+
+  function renderStatusStrip() {
+    var el = byId('statusStrip');
+    if (!el) { return; }
+    var html = '';
+    html += '<span class="pill pill-info">الوضع: ' + (
+      MODE === 'tv' ? 'تلفزيون (TV)' :
+      MODE === 'pad' ? 'لوحة اللمس (Pad)' :
+      MODE === 'dual' ? 'الشاشتين معاً' : 'الشاشة الرئيسية'
+    ) + '</span>';
+    if (MODE === 'tv' || MODE === 'pad') {
+      var cls = PEER_CONNECTED ? 'pill-ok' : 'pill-warn';
+      html += '<span class="pill ' + cls + '">الربط: ' + escapeHtml(DIAG.peerStatus) + '</span>';
+    }
+    html += '<span class="pill ' + (DIAG.arVoices > 0 ? 'pill-ok' : 'pill-warn') + '">أصوات عربية بالجهاز: ' + fmtNum(DIAG.arVoices) + '</span>';
+    html += '<span class="pill">النجوم: ⭐ ' + fmtNum(STATE.progress.stars) + '</span>';
+    html += '<span class="pill">الحفظ: ' + (STORAGE_MODE.indexOf('IndexedDB') === 0 ? 'محلي (IndexedDB)' : 'محلي (localStorage)') + '</span>';
+    el.innerHTML = html;
+  }
+
+  function renderTenFramesHtml(count, emoji) {
+    var html = '<div class="ten-frames-wrap">';
+    var frames = (count > 10) ? 2 : 1;
+    for (var f = 0; f < frames; f++) {
+      html += '<div class="ten-frame">';
+      for (var row = 0; row < 2; row++) {
+        html += '<div class="tf-row">';
+        for (var col = 0; col < 5; col++) {
+          var idx = f * 10 + row * 5 + col;
+          var filled = idx < count;
+          var cls = 'tf-cell';
+          if (filled) { cls += (f === 0 && count > 10) ? ' filled-ten' : ' filled'; }
+          html += '<div class="' + cls + '">' + (filled ? emoji : '') + '</div>';
+        }
+        html += '</div>';
+      }
+      html += '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function renderActivityHtml(act, roleSuffix) {
+    if (!act) { return ''; }
+    var isLtr = (act.lang === 'en');
+    var h = '<div class="stage-box' + (isLtr ? ' is-ltr' : '') + '">';
+    if (SESSION.active && !SESSION.singleType) {
+      var pct = Math.round(((SESSION.index) / SESSION.total) * 100);
+      h += '<div class="progress-wrap"><div class="progress-fill" style="width:' + pct + '%;"></div></div>';
+      h += '<div style="font-size:15px;color:#cbd5e1;margin-bottom:6px;">'
+        + (isLtr ? ('Activity ' + (SESSION.index + 1) + ' / ' + SESSION.total) : ('النشاط ' + fmtNum(SESSION.index + 1) + ' من ' + fmtNum(SESSION.total)))
+        + '</div>';
+    }
+    h += '<div style="font-size:17px;font-weight:bold;color:#38bdf8;margin-bottom:4px;">' + escapeHtml(act.title) + '</div>';
+    h += '<div class="prompt-text">' + escapeHtml(act.prompt) + '</div>';
+
+    if (act.kind === 'ar_sound' || act.kind === 'en_sound' || act.kind === 'en_match') {
+      h += '<div class="prompt-hero">' + escapeHtml(act.hero) + '</div>';
+    } else if (act.kind === 'math_frame') {
+      h += renderTenFramesHtml(act.count, act.itemEmoji);
+    } else if (act.kind === 'math_line') {
+      h += '<div class="num-line">';
+      for (var ni = 0; ni < act.nums.length; ni++) {
+        if (ni === act.missIdx) {
+          h += '<div class="nl-cell missing">؟</div>';
+        } else {
+          h += '<div class="nl-cell">' + fmtNum(act.nums[ni]) + '</div>';
+        }
+      }
+      h += '</div>';
+    } else if (act.kind === 'math_story') {
+      h += '<div style="font-size:44px;font-weight:900;color:#fde047;direction:ltr;margin:10px 0;">'
+        + fmtNum(act.a) + ' ' + act.op + ' ' + fmtNum(act.b) + ' = ؟</div>';
+      h += renderTenFramesHtml(act.a, act.emoji);
+    } else if (act.kind === 'math_compare') {
+      h += '<div class="flex-row" style="margin:8px 0;">';
+      h += '<div class="flex-col-2" style="background:#0f172a;border:2px solid #475569;border-radius:18px;padding:12px;"><div style="color:#fde047;font-weight:bold;margin-bottom:6px;">المجموعة أ</div><div style="font-size:26px;line-height:1.5;">' + repeatStr(act.emoji + ' ', act.right) + '</div></div>';
+      h += '<div class="flex-col-2" style="background:#0f172a;border:2px solid #475569;border-radius:18px;padding:12px;"><div style="color:#38bdf8;font-weight:bold;margin-bottom:6px;">المجموعة ب</div><div style="font-size:26px;line-height:1.5;">' + repeatStr(act.emoji + ' ', act.left) + '</div></div>';
+      h += '</div>';
+    } else if (act.kind === 'math_pattern') {
+      h += '<div style="font-size:48px;margin:14px 0;letter-spacing:8px;">' + act.seq.join(' ') + '</div>';
+    } else if (act.kind === 'word_build') {
+      h += '<div style="font-size:56px;margin:6px 0;">' + escapeHtml(act.hero) + '</div>';
+      h += '<div style="margin:12px 0;">';
+      for (var wi = 0; wi < act.letters.length; wi++) {
+        var got = WORD_BUILT[wi];
+        h += '<span class="word-slot' + (got ? ' filled' : '') + '">' + (got ? escapeHtml(got) : '؟') + '</span>';
+      }
+      h += '</div>';
+      h += '<div class="choice-grid">';
+      for (var ti = 0; ti < act.tiles.length; ti++) {
+        var ch = act.tiles[ti];
+        h += '<button type="button" class="choice-btn" style="min-height:86px;max-width:120px;font-size:34px;" tabindex="0" data-word-tile="' + escapeHtml(ch) + '">' + escapeHtml(ch) + '</button>';
+      }
+      h += '</div>';
+    } else if (act.kind === 'trace') {
+      h += '<div class="dir-badge">' + (act.dir === 'rtl' ? '⬅ اتجاه الكتابة: من اليمين إلى اليسار' : '➡ Direction: Left to Right (LTR)') + '</div><br>';
+      var cDim = (roleSuffix === 'pad') ? 260 : 280;
+      h += '<div class="trace-wrap"><canvas id="traceCanvas_' + roleSuffix + '" class="trace-canvas" width="' + cDim + '" height="' + cDim + '"></canvas></div>';
+      h += '<div style="margin-top:12px;">';
+      h += '<button type="button" class="btn-amber" style="margin:4px;" tabindex="0" data-action="trace-guide">▶ شاهد المسار</button>';
+      h += '<button type="button" class="btn-ghost" style="margin:4px;" tabindex="0" data-action="trace-clear">↺ مسح اللوحة</button>';
+      h += '<button type="button" class="btn-green btn-big" style="margin:4px;" tabindex="0" data-action="trace-done">✓ أنهيتُ التتبّع</button>';
+      h += '</div>';
+    }
+
+    if (act.options) {
+      h += '<div class="choice-grid">';
+      for (var oi = 0; oi < act.options.length; oi++) {
+        var opt = act.options[oi];
+        var cls2 = 'choice-btn';
+        if (HIDDEN_WRONG[String(opt.val)]) { cls2 += ' hint-soft'; }
+        else if (FEEDBACK.kind === 'nudge' && String(opt.val) === String(act.answer)) { cls2 += ' hint-correct'; }
+        h += '<button type="button" class="' + cls2 + '" tabindex="0" data-choice="' + escapeHtml(opt.val) + '">';
+        if (opt.emoji) { h += '<span class="choice-emoji">' + escapeHtml(opt.emoji) + '</span>'; }
+        h += '<span class="choice-label">' + escapeHtml(opt.label) + '</span>';
+        h += '</button>';
+      }
+      h += '</div>';
+    }
+
+    h += '<div style="margin-top:16px;">';
+    h += '<button type="button" class="btn-audio-test" style="margin:4px;" tabindex="0" data-action="repeat-sound">🔊 إعادة الصوت</button>';
+    h += '<button type="button" class="btn-ghost" style="margin:4px;" tabindex="0" data-action="skip-act">⏭ نشاط آخر</button>';
+    h += '<button type="button" class="btn-ghost" style="margin:4px;" tabindex="0" data-action="exit-session">↩ إنهاء الجلسة</button>';
+    h += '</div>';
+
+    if (FEEDBACK.text) {
+      h += '<div class="feedback-box ' + FEEDBACK.kind + '">' + escapeHtml(FEEDBACK.text) + '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function repeatStr(s, n) {
+    var out = '';
+    for (var i = 0; i < n; i++) { out += s; }
+    return out;
+  }
+
+  function renderFinishedHtml() {
+    var st = SESSION.earnedSticker || { e: '🏆', t: 'بطل' };
+    return '<div class="stage-box">'
+      + '<div style="font-size:80px;margin:10px 0;">🎁</div>'
+      + '<div class="prompt-text" style="color:#fde047;">مبروك يا أريب! فتحتَ صندوقَ الكنز!</div>'
+      + '<div style="font-size:26px;font-weight:900;margin:10px 0;">الملصق الجديد: ' + escapeHtml(st.e) + ' ' + escapeHtml(st.t) + '</div>'
+      + '<div class="card" style="background:#0f172a;border-color:#22c55e;max-width:620px;margin:16px auto;">'
+      + '<div style="font-size:18px;font-weight:900;color:#4ade80;margin-bottom:6px;">🏠 مهمة أريب المنزلية (دقيقة واحدة)</div>'
+      + '<div style="font-size:21px;font-weight:bold;">' + escapeHtml(SESSION.mission) + '</div>'
+      + '</div>'
+      + '<button type="button" class="btn-green btn-big" tabindex="0" data-action="start-session" style="margin:6px;">▶ جلسة جديدة</button>'
+      + '<button type="button" class="btn-ghost btn-big" tabindex="0" data-action="exit-session" style="margin:6px;">🏠 القائمة الرئيسية</button>'
+      + '</div>';
+  }
+
+  function renderHubMenuHtml() {
+    var w = WORLDS[STATE.settings.world] || WORLDS.cars;
+    var h = '<div class="card" style="text-align:center;">';
+    h += '<div style="font-size:48px;">' + w.icon + '</div>';
+    h += '<div class="card-title" style="font-size:28px;">أهلاً ببطلنا أريب! (' + escapeHtml(w.badge) + ')</div>';
+    h += '<div class="muted" style="font-size:17px;margin-bottom:16px;">جلسة قصيرة وممتعة (' + fmtNum(STATE.settings.timerMin) + ' دقائق) مخصّصة لك</div>';
+    h += '<button type="button" class="btn-green btn-big" tabindex="0" data-action="start-session" style="min-width:280px;font-size:24px;">▶ ابدأ رحلة اليوم الآن</button>';
+    h += '</div>';
+
+    h += '<div class="card">';
+    h += '<div class="card-title">🎯 أو اختر نشاطاً محدداً مباشرة:</div>';
+    h += '<div class="flex-row">';
+    var shortcuts = [
+      { t: 'ar_sound', e: '🔤', l: 'صوت الحرف العربي' },
+      { t: 'ar_trace', e: '✍️', l: 'تتبّع الحرف العربي' },
+      { t: 'ar_word', e: '🧩', l: 'تركيب كلمات عربية' },
+      { t: 'math_frame', e: '🔟', l: 'إطار العشرة والعشرين' },
+      { t: 'math_line', e: '📏', l: 'خط الأعداد حتى ٢٠' },
+      { t: 'math_story', e: '🍎', l: 'قصص حسابية لأريب' },
+      { t: 'math_compare', e: '⚖️', l: 'أكثر أم أقل؟' },
+      { t: 'math_pattern', e: '🔁', l: 'إكمال النمط' },
+      { t: 'en_sound', e: '🅰️', l: 'English Phonics' },
+      { t: 'en_match', e: '🔠', l: 'Big / Small Match' },
+      { t: 'en_trace', e: '🖍️', l: 'Trace English (LTR)' },
+      { t: 'en_cvc', e: '🐱', l: 'Build CVC Word' }
+    ];
+    for (var i = 0; i < shortcuts.length; i++) {
+      var sc = shortcuts[i];
+      h += '<div class="flex-col-4"><button type="button" class="mode-card" style="min-height:110px;padding:14px;" tabindex="0" data-quick="' + sc.t + '">'
+        + '<span style="font-size:32px;display:block;margin-bottom:6px;">' + sc.e + '</span>'
+        + '<span style="font-size:17px;font-weight:900;display:block;">' + escapeHtml(sc.l) + '</span>'
+        + '</button></div>';
+    }
+    h += '</div></div>';
+    return h;
+  }
+
+  /* ---------- 11. Main Screen Renderers ---------- */
+  function renderApp() {
+    applyWorldTheme();
+    var homeBtn = byId('btnHome');
+    if (homeBtn) {
+      homeBtn.className = (MODE === 'landing') ? 'btn-mode-switch hidden' : 'btn-mode-switch';
+    }
+    renderStatusStrip();
+    var root = byId('appRoot');
+    if (!root) { return; }
+
+    var padUrl = getBaseUrl() + '?role=pad&room=' + ROOM_CODE;
+
+    if (MODE === 'landing') {
+      var h = '';
+      /* Prominent Manual Room Code Quick-Join Bar right on Landing Screen! */
+      h += '<div class="join-box">';
+      h += '<div class="join-title">📱 هل تريد ربط هذا الجوال / الآيباد بالتلفزيون الآن؟</div>';
+      h += '<div class="join-controls">';
+      h += '<input id="landingRoomInput" type="tel" inputmode="numeric" maxlength="4" class="room-input" placeholder="أدخل الرمز (٤ أرقام)" value="" tabindex="0">';
+      h += '<button type="button" id="btnLandingConnect" class="btn-green btn-big" tabindex="0" style="margin:6px;">🔗 اتصال بالتلفزيون</button>';
+      h += '</div>';
+      h += '<div class="muted" style="margin-top:6px;">اكتب الرمز المكوّن من ٤ أرقام الظاهر على شاشة التلفزيون دون الحاجة لمسح QR</div>';
+      h += '</div>';
+
+      /* Three mode cards */
+      h += '<div class="flex-row">';
+      h += '<div class="flex-col-3"><button type="button" class="mode-card" id="btnModeTV" tabindex="0">'
+        + '<span class="mode-card-emoji">📺</span>'
+        + '<span class="mode-card-title">شاشة التلفزيون (TV)</span>'
+        + '<span class="mode-card-desc">العرض الكبير لتلفزيون Dansat مع رمز QR محلّي ورمز غرفة ٤ أرقام + يعمل بالريموت</span>'
+        + '</button></div>';
+      h += '<div class="flex-col-3"><button type="button" class="mode-card" id="btnModePad" tabindex="0">'
+        + '<span class="mode-card-emoji">📱</span>'
+        + '<span class="mode-card-title">لوحة الآيباد / الجوال (Pad)</span>'
+        + '<span class="mode-card-desc">شاشة اللمس ورسم الحروف باليد وربطها فوراً بشاشة التلفزيون</span>'
+        + '</button></div>';
+      h += '<div class="flex-col-3"><button type="button" class="mode-card" id="btnModeDual" tabindex="0">'
+        + '<span class="mode-card-emoji">🖥️</span>'
+        + '<span class="mode-card-title">معاينة الشاشتين معاً</span>'
+        + '<span class="mode-card-desc">جرّب التلفزيون ولوحة اللمس جنباً إلى جنب في نفس الصفحة دون إنترنت</span>'
+        + '</button></div>';
+      h += '</div>';
+
+      /* Direct shortcut to test solo right away */
+      h += '<div class="card" style="text-align:center;margin-top:8px;">';
+      h += '<div style="font-size:18px;font-weight:bold;margin-bottom:10px;">💡 نصيحة لتلفزيون Dansat: اضغط زر <strong>⚙️ الإعدادات</strong> بالأعلى لتغيير العالم، نوع الأرقام، مسار اللغة الإنجليزية، وإعدادات الصوت.</div>';
+      h += '<button type="button" class="btn-amber" id="btnQuickAudioLanding" tabindex="0" style="margin:4px;">🔊 اختبار الصوت الآن</button>';
+      h += '<button type="button" class="btn-primary" id="btnOpenSettingsLanding" tabindex="0" style="margin:4px;">⚙️ فتح بوابة الوالدين</button>';
+      h += '</div>';
+      root.innerHTML = h;
+
+      byId('btnModeTV').onclick = function () {
+        unlockAudio();
+        MODE = 'tv';
+        ROOM_CODE = randRoomCode();
+        SESSION.active = false;
+        CURRENT_ACT = null;
+        renderApp();
+        setupTvPeer();
+      };
+      byId('btnModePad').onclick = function () {
+        unlockAudio();
+        MODE = 'pad';
+        renderApp();
+      };
+      byId('btnModeDual').onclick = function () {
+        unlockAudio();
+        MODE = 'dual';
+        SESSION.active = false;
+        CURRENT_ACT = null;
+        renderApp();
+      };
+      byId('btnLandingConnect').onclick = function () {
+        unlockAudio();
+        connectPadToRoom(byId('landingRoomInput').value);
+      };
+      byId('btnQuickAudioLanding').onclick = testAudioNow;
+      byId('btnOpenSettingsLanding').onclick = openMathGate;
+      var inp = byId('landingRoomInput');
+      if (inp) {
+        inp.onkeydown = function (ev) {
+          if (ev.keyCode === 13) { connectPadToRoom(inp.value); }
+        };
+      }
+      return;
+    }
+
+    if (MODE === 'tv') {
+      var tvHtml = '';
+      if (!SESSION.active) {
+        /* Show Local QR Panel + Room Code + Connect help */
+        tvHtml += '<div class="qr-panel" style="margin-bottom:18px;">';
+        tvHtml += '<div class="qr-box"><div id="tvQrMount"></div></div>';
+        tvHtml += '<div class="qr-info">';
+        tvHtml += '<div style="font-size:20px;font-weight:900;color:#ffffff;">📱 اربط الآيباد أو الجوال بشاشة التلفزيون</div>';
+        tvHtml += '<div class="muted">امسح رمز QR بكاميرا الجوال أو اكتب هذا الرمز داخل التطبيق على الجوال:</div>';
+        tvHtml += '<div class="room-code-big">' + escapeHtml(ROOM_CODE) + '</div>';
+        tvHtml += '<div class="url-chip">' + escapeHtml(padUrl) + '</div>';
+        tvHtml += '<div style="margin-top:8px;">';
+        tvHtml += '<button type="button" class="btn-ghost" id="btnTvNewRoom" tabindex="0" style="padding:8px 14px;font-size:15px;">🔄 رمز جديد</button> ';
+        tvHtml += '<button type="button" class="btn-amber" id="btnTvRetryPeer" tabindex="0" style="padding:8px 14px;font-size:15px;">📡 إعادة تفعيل الربط</button>';
+        tvHtml += '</div>';
+        tvHtml += '</div></div>';
+        tvHtml += renderHubMenuHtml();
+      } else if (SESSION.finished) {
+        tvHtml += renderFinishedHtml();
+      } else {
+        tvHtml += renderActivityHtml(CURRENT_ACT, 'tv');
+      }
+      root.innerHTML = tvHtml;
+      if (!SESSION.active) {
+        renderLocalQR(byId('tvQrMount'), padUrl, 210);
+        if (byId('btnTvNewRoom')) {
+          byId('btnTvNewRoom').onclick = function () {
+            ROOM_CODE = randRoomCode();
+            renderApp();
+            setupTvPeer();
+          };
+        }
+        if (byId('btnTvRetryPeer')) {
+          byId('btnTvRetryPeer').onclick = setupTvPeer;
+        }
+      }
+      bindActivityHandlers('tv');
+      return;
+    }
+
+    if (MODE === 'pad') {
+      var padHtml = '';
+      /* Always show clear manual room code bar if not connected */
+      if (!PEER_CONNECTED) {
+        padHtml += '<div class="join-box">';
+        padHtml += '<div class="join-title">🔗 أدخل رمز الغرفة الظاهر على شاشة التلفزيون</div>';
+        padHtml += '<div class="join-controls">';
+        padHtml += '<input id="padRoomInput" type="tel" inputmode="numeric" maxlength="4" class="room-input" placeholder="مثال: 4827" value="' + escapeHtml(sanitizeRoom(ROOM_CODE)) + '" tabindex="0">';
+        padHtml += '<button type="button" id="btnPadConnect" class="btn-green btn-big" tabindex="0" style="margin:6px;">اتصال بالتلفزيون</button>';
+        padHtml += '</div>';
+        padHtml += '<div class="muted" style="margin-top:6px;">الحالة: ' + escapeHtml(DIAG.peerStatus) + ' — ويمكنك أيضاً اللعب مباشرة هنا بدون تلفزيون!</div>';
+        padHtml += '</div>';
+      } else {
+        padHtml += '<div class="card" style="padding:12px 16px;background:#14532d;border-color:#4ade80;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;">';
+        padHtml += '<div style="font-weight:900;font-size:18px;">✓ متصل بشاشة التلفزيون (الغرفة ' + escapeHtml(ROOM_CODE) + ')</div>';
+        padHtml += '<button type="button" id="btnPadDisconnect" class="btn-ghost" style="padding:6px 14px;font-size:14px;">قطع الاتصال</button>';
+        padHtml += '</div>';
+      }
+
+      if (SESSION.active && !SESSION.finished && CURRENT_ACT) {
+        padHtml += renderActivityHtml(CURRENT_ACT, 'pad');
+      } else if (SESSION.finished) {
+        padHtml += renderFinishedHtml();
+      } else {
+        padHtml += renderHubMenuHtml();
+      }
+      root.innerHTML = padHtml;
+      if (byId('btnPadConnect')) {
+        byId('btnPadConnect').onclick = function () {
+          unlockAudio();
+          connectPadToRoom(byId('padRoomInput').value);
+        };
+      }
+      if (byId('padRoomInput')) {
+        byId('padRoomInput').onkeydown = function (ev) {
+          if (ev.keyCode === 13) { connectPadToRoom(byId('padRoomInput').value); }
+        };
+      }
+      if (byId('btnPadDisconnect')) {
+        byId('btnPadDisconnect').onclick = function () {
+          destroyPeer();
+          DIAG.peerStatus = 'تم قطع الاتصال';
+          renderApp();
+        };
+      }
+      bindActivityHandlers('pad');
+      return;
+    }
+
+    if (MODE === 'dual') {
+      var dh = '<div class="dual-wrap">';
+      dh += '<div class="dual-pane"><div class="dual-pane-label">📺 شاشة التلفزيون (العرض)</div>';
+      if (!SESSION.active) { dh += renderHubMenuHtml(); }
+      else if (SESSION.finished) { dh += renderFinishedHtml(); }
+      else { dh += renderActivityHtml(CURRENT_ACT, 'tv'); }
+      dh += '</div>';
+
+      dh += '<div class="dual-pane"><div class="dual-pane-label">📱 لوحة الآيباد / الجوال (اللمس والرسم)</div>';
+      if (SESSION.active && !SESSION.finished && CURRENT_ACT) {
+        dh += renderActivityHtml(CURRENT_ACT, 'pad');
+      } else if (SESSION.finished) {
+        dh += '<div style="text-align:center;padding:30px;font-size:22px;font-weight:900;color:#4ade80;">✓ اكتملت الجلسة على الشاشتين!</div>';
+      } else {
+        dh += '<div style="text-align:center;padding:30px;" class="muted">اضغط «ابدأ رحلة اليوم» من التلفزيون أو اختر نشاطاً ليعمل هنا فوراً باللمس</div>';
+      }
+      dh += '</div></div>';
+      root.innerHTML = dh;
+      bindActivityHandlers('dual');
+    }
+  }
+
+  function bindActivityHandlers(role) {
+    var root = byId('appRoot');
+    if (!root) { return; }
+
+    var starts = root.querySelectorAll('[data-action="start-session"]');
+    var i;
+    for (i = 0; i < starts.length; i++) {
+      starts[i].onclick = function () {
+        if (MODE === 'pad' && PEER_CONNECTED) { sendPeer({ type: 'START_SESSION' }); }
+        else { startSession(); }
+      };
+    }
+    var quicks = root.querySelectorAll('[data-quick]');
+    for (i = 0; i < quicks.length; i++) {
+      quicks[i].onclick = function () {
+        startSession(this.getAttribute('data-quick'));
+      };
+    }
+    var choices = root.querySelectorAll('[data-choice]');
+    for (i = 0; i < choices.length; i++) {
+      choices[i].onclick = function () {
+        handleChoice(this.getAttribute('data-choice'), false);
+      };
+    }
+    var tiles = root.querySelectorAll('[data-word-tile]');
+    for (i = 0; i < tiles.length; i++) {
+      tiles[i].onclick = function () {
+        handleWordLetter(this.getAttribute('data-word-tile'), false);
+      };
+    }
+    var repeats = root.querySelectorAll('[data-action="repeat-sound"]');
+    for (i = 0; i < repeats.length; i++) {
+      repeats[i].onclick = function () {
+        if (CURRENT_ACT && CURRENT_ACT.speakOpts) { triggerSpeak(CURRENT_ACT.speakOpts, 'tap'); }
+      };
+    }
+    var skips = root.querySelectorAll('[data-action="skip-act"]');
+    for (i = 0; i < skips.length; i++) {
+      skips[i].onclick = function () {
+        if (MODE === 'pad' && PEER_CONNECTED) { sendPeer({ type: 'NEXT_ACT' }); }
+        else { nextActivity(); }
+      };
+    }
+    var exits = root.querySelectorAll('[data-action="exit-session"]');
+    for (i = 0; i < exits.length; i++) {
+      exits[i].onclick = function () {
+        SESSION.active = false;
+        SESSION.finished = false;
+        CURRENT_ACT = null;
+        if (MODE === 'tv' && PEER_CONNECTED) {
+          sendPeer({ type: 'SYNC_ACTIVITY', activity: null, session: SESSION });
+        }
+        renderApp();
+      };
+    }
+    var tGuides = root.querySelectorAll('[data-action="trace-guide"]');
+    for (i = 0; i < tGuides.length; i++) {
+      tGuides[i].onclick = function () {
+        if (!CURRENT_ACT) { return; }
+        animateAirTrace(byId('traceCanvas_tv') ? 'traceCanvas_tv' : 'traceCanvas_pad', CURRENT_ACT.dir);
+      };
+    }
+    var tClears = root.querySelectorAll('[data-action="trace-clear"]');
+    for (i = 0; i < tClears.length; i++) {
+      tClears[i].onclick = function () {
+        clearTraceCanvas();
+        if (MODE === 'pad' && PEER_CONNECTED) { sendPeer({ type: 'STROKE_CLEAR' }); }
+      };
+    }
+    var tDones = root.querySelectorAll('[data-action="trace-done"]');
+    for (i = 0; i < tDones.length; i++) {
+      tDones[i].onclick = function () { finishTraceActivity(false); };
+    }
+
+    if (CURRENT_ACT && CURRENT_ACT.kind === 'trace') {
+      if (role === 'dual') {
+        bindTraceCanvas('traceCanvas_tv', false);
+        bindTraceCanvas('traceCanvas_pad', true);
+      } else if (role === 'pad') {
+        bindTraceCanvas('traceCanvas_pad', true);
+      } else {
+        bindTraceCanvas('traceCanvas_tv', false);
+      }
+    }
+  }
+
+  /* ---------- 12. Math Gate (TV Remote On-Screen Keypad!) ---------- */
+  var GATE_ANS = 0;
+  var GATE_BUF = '';
+
+  function openMathGate() {
+    unlockAudio();
+    var a = Math.floor(Math.random() * 5) + 3;
+    var b = Math.floor(Math.random() * 4) + 2;
+    GATE_ANS = a + b;
+    GATE_BUF = '';
+    byId('gateQuestion').textContent = a + ' + ' + b + ' = ?';
+    byId('gateDisplay').textContent = '؟';
+    byId('gateFeedback').textContent = '';
+
+    var kp = byId('gateKeypad');
+    var keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '✓'];
+    var h = '';
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      var cls = 'kp-btn';
+      if (k === '✓') { cls += ' btn-green'; }
+      else if (k === '⌫') { cls += ' btn-amber'; }
+      h += '<button type="button" class="' + cls + '" tabindex="0" data-kp="' + k + '">' + k + '</button>';
+    }
+    kp.innerHTML = h;
+    var btns = kp.querySelectorAll('[data-kp]');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].onclick = function () {
+        var kv = this.getAttribute('data-kp');
+        if (kv === '⌫') {
+          GATE_BUF = GATE_BUF.slice(0, -1);
+          byId('gateDisplay').textContent = GATE_BUF || '؟';
+        } else if (kv === '✓') {
+          checkGate();
+        } else {
+          if (GATE_BUF.length < 3) { GATE_BUF += kv; }
+          byId('gateDisplay').textContent = GATE_BUF;
+        }
+      };
+    }
+    byId('mathGateModal').className = 'modal-backdrop open';
+    setTimeout(function () {
+      var first = kp.querySelector('button');
+      if (first && first.focus) { first.focus(); }
+    }, 60);
+  }
+
+  function checkGate() {
+    if (parseInt(GATE_BUF, 10) === GATE_ANS) {
+      byId('mathGateModal').className = 'modal-backdrop';
+      openSettings();
+    } else {
+      byId('gateFeedback').textContent = 'الإجابة غير صحيحة، جرّب مرة أخرى';
+      GATE_BUF = '';
+      byId('gateDisplay').textContent = '؟';
+    }
+  }
+
+  /* ---------- 13. Parent Settings (5 Tabs + Downloads + Voice Recorder) ---------- */
+  var SETTINGS_TAB = 'basic';
+  var MEDIA_REC = null;
+  var REC_CHUNKS = [];
+  var REC_ACTIVE_KEY = '';
+
+  function openSettings() {
+    refreshVoices();
+    byId('settingsModal').className = 'modal-backdrop open';
+    renderSettingsModal();
+  }
+
+  function closeSettings() {
+    saveState();
+    byId('settingsModal').className = 'modal-backdrop';
+    if (MODE === 'tv' && PEER_CONNECTED) {
+      sendPeer({ type: 'SYNC_ALL', state: STATE, activity: CURRENT_ACT, session: SESSION, feedback: FEEDBACK, hiddenWrong: HIDDEN_WRONG, wordBuilt: WORD_BUILT });
+    }
+    renderApp();
+  }
+
+  function downloadFile(filename, content, mime) {
+    try {
+      var blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 300);
+      showToast('تم تجهيز تنزيل: ' + filename);
+    } catch (e) {
+      showToast('تعذّر التنزيل في هذا المتصفح، افتحه من الكمبيوتر أو الجوال');
+    }
+  }
+
+  function buildAudioScriptJson() {
+    var items = [];
+    var i;
+    for (i = 0; i < AR_LETTERS.length; i++) {
+      items.push({ key: 'ar_' + AR_LETTERS[i].id, folder: 'audio/ar', lang: 'ar-SA', text: AR_LETTERS[i].speak });
+    }
+    for (i = 1; i <= 20; i++) {
+      items.push({ key: 'num_' + i, folder: 'audio/ar', lang: 'ar-SA', text: AR_NUM_WORDS[i] });
+    }
+    for (i = 0; i < EN_LETTERS.length; i++) {
+      items.push({ key: 'en_' + EN_LETTERS[i].id, folder: 'audio/en', lang: 'en-US', text: EN_LETTERS[i].word });
+    }
+    items.push({ key: 'welcome', folder: 'audio/ar', lang: 'ar-SA', text: 'أَهْلاً يَا أَرِيبْ! هَيَّا نَبْدَأُ رِحْلَةَ اليَوْمِ بِمَرَحٍ وَتَرْكِيزٍ!' });
+    items.push({ key: 'praise', folder: 'audio/ar', lang: 'ar-SA', text: 'أَحْسَنْتَ يَا أَرِيبْ! مُحَاوَلَةٌ ذَكِيَّةٌ وَتَرْكِيزٌ رَائِعٌ!' });
+    items.push({ key: 'nudge', folder: 'audio/ar', lang: 'ar-SA', text: 'قَرِيبٌ جِدّاً يَا أَرِيبْ! لِنُجَرِّبْ مَرَّةً أُخْرَى مَعاً.' });
+    items.push({ key: 'complete', folder: 'audio/ar', lang: 'ar-SA', text: 'مَبْرُوكْ يَا أَرِيبْ! فَتَحْتَ صُنْدُوقَ الكَنْزِ وَرَبِحْتَ مُلْصَقاً جَدِيداً!' });
+    return JSON.stringify({ app: 'رحلة أريب', voice_ar: 'ar-SA-ZariyahNeural', voice_en: 'en-US-AriaNeural', items: items }, null, 2);
+  }
+
+  function buildGenerateAudioPy() {
+    return '# Run: pip install edge-tts\n'
+      + '# Then: python generate_audio.py\n'
+      + 'import asyncio, json, os, edge_tts\n\n'
+      + 'with open("areeb-audio-script.json", "r", encoding="utf-8") as f:\n'
+      + '    cfg = json.load(f)\n\n'
+      + 'async def main():\n'
+      + '    for item in cfg["items"]:\n'
+      + '        os.makedirs(item["folder"], exist_ok=True)\n'
+      + '        voice = cfg["voice_ar"] if item["lang"].startswith("ar") else cfg["voice_en"]\n'
+      + '        out = os.path.join(item["folder"], item["key"] + ".mp3")\n'
+      + '        print("Generating", out)\n'
+      + '        comm = edge_tts.Communicate(item["text"], voice, rate="-10%")\n'
+      + '        await comm.save(out)\n\n'
+      + 'asyncio.run(main())\n';
+  }
+
+  function buildManifestJson() {
+    return JSON.stringify({
+      name: 'رحلة أريب',
+      short_name: 'أريب',
+      description: 'تطبيق تعليمي تفاعلي لتعلّم العربية والإنجليزية والرياضيات حتى ٢٠ باسم أريب',
+      start_url: './',
+      scope: './',
+      display: 'standalone',
+      orientation: 'any',
+      lang: 'ar',
+      dir: 'rtl',
+      background_color: '#0f172a',
+      theme_color: '#1d4ed8',
+      icons: [{ src: './icon.png', sizes: '512x512', type: 'image/png', purpose: 'any' }]
+    }, null, 2);
+  }
+
+  function buildSwJs() {
+    return "var CACHE_NAME='areeb-journey-v2';\n"
+      + "var ASSETS=['./','./index.html','./manifest.json'];\n"
+      + "self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE_NAME).then(function(c){return c.addAll(ASSETS);}));self.skipWaiting();});\n"
+      + "self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==CACHE_NAME;}).map(function(k){return caches.delete(k);}));}));self.clients.claim();});\n"
+      + "self.addEventListener('fetch',function(e){if(e.request.method!=='GET')return;var u=new URL(e.request.url);if(u.origin!==self.location.origin)return;e.respondWith(fetch(e.request).then(function(r){if(r&&r.status===200&&r.type==='basic'){var cp=r.clone();caches.open(CACHE_NAME).then(function(c){c.put(e.request,cp);});}return r;}).catch(function(){return caches.match(e.request);}));});\n";
+  }
+
+  function buildCapacitorJson() {
+    return JSON.stringify({
+      appId: 'com.areeb.journey',
+      appName: 'رحلة أريب',
+      webDir: 'www',
+      server: { androidScheme: 'https' }
+    }, null, 2);
+  }
+
+  function renderSettingsModal() {
+    var tabs = [
+      { id: 'basic', l: '١. الأساسيات' },
+      { id: 'progress', l: '٢. التقدّم والملصقات' },
+      { id: 'audio', l: '٣. الصوت والفصحى' },
+      { id: 'backup', l: '٤. التخزين والنسخ' },
+      { id: 'diag', l: '٥. التشخيص والتغليف' }
+    ];
+    var th = '';
+    for (var i = 0; i < tabs.length; i++) {
+      th += '<button type="button" class="tab-btn' + (SETTINGS_TAB === tabs[i].id ? ' active' : '') + '" tabindex="0" data-stab="' + tabs[i].id + '">' + tabs[i].l + '</button>';
+    }
+    byId('settingsTabs').innerHTML = th;
+    var tBtns = byId('settingsTabs').querySelectorAll('[data-stab]');
+    for (var j = 0; j < tBtns.length; j++) {
+      tBtns[j].onclick = function () {
+        SETTINGS_TAB = this.getAttribute('data-stab');
+        renderSettingsModal();
+      };
+    }
+
+    var body = byId('settingsBody');
+    var s = STATE.settings;
+    var h = '';
+
+    if (SETTINGS_TAB === 'basic') {
+      h += '<div class="setting-row"><span class="setting-label">🌍 عالم رحلة أريب:</span><div class="option-row">';
+      var wk = ['cars', 'space', 'dino', 'sea'];
+      for (i = 0; i < wk.length; i++) {
+        var wd = WORLDS[wk[i]];
+        h += '<button type="button" class="opt-btn' + (s.world === wd.id ? ' selected' : '') + '" tabindex="0" data-set-world="' + wd.id + '">' + wd.icon + ' ' + wd.name + '</button>';
+      }
+      h += '</div></div>';
+
+      h += '<div class="setting-row"><span class="setting-label">📚 مسار الجلسة:</span><div class="option-row">';
+      var trs = [
+        { id: 'ar_math', l: 'عربي + رياضيات' },
+        { id: 'en_math', l: 'إنجليزي + رياضيات' },
+        { id: 'all', l: 'شامل (عربي + إنجليزي + رياضيات)' }
+      ];
+      for (i = 0; i < trs.length; i++) {
+        h += '<button type="button" class="opt-btn' + (s.track === trs[i].id ? ' selected' : '') + '" tabindex="0" data-set-track="' + trs[i].id + '">' + trs[i].l + '</button>';
+      }
+      h += '</div></div>';
+
+      h += '<div class="setting-row"><span class="setting-label">🔢 نوع الأرقام:</span><div class="option-row">'
+        + '<button type="button" class="opt-btn' + (s.numerals === 'eastern' ? ' selected' : '') + '" tabindex="0" data-set-num="eastern">شرقية (١، ٢، ٣... ٢٠)</button>'
+        + '<button type="button" class="opt-btn' + (s.numerals === 'western' ? ' selected' : '') + '" tabindex="0" data-set-num="western">غربية (1, 2, 3... 20)</button>'
+        + '</div></div>';
+
+      h += '<div class="setting-row"><span class="setting-label">⏱ مدة الجلسة:</span><div class="option-row">';
+      var tms = [5, 8, 10, 12, 15];
+      for (i = 0; i < tms.length; i++) {
+        h += '<button type="button" class="opt-btn' + (s.timerMin === tms[i] ? ' selected' : '') + '" tabindex="0" data-set-timer="' + tms[i] + '">' + fmtNum(tms[i]) + ' دقائق</button>';
+      }
+      h += '</div></div>';
+
+      h += '<div class="setting-row"><span class="setting-label">🔊 توجيه الصوت (هام إذا كان نطق التلفزيون ضعيفاً):</span><div class="option-row">'
+        + '<button type="button" class="opt-btn' + (s.audioRoute === 'tv' ? ' selected' : '') + '" tabindex="0" data-set-route="tv">التلفزيون فقط</button>'
+        + '<button type="button" class="opt-btn' + (s.audioRoute === 'pad' ? ' selected' : '') + '" tabindex="0" data-set-route="pad">الآيباد / الجوال (أنقى غالباً)</button>'
+        + '<button type="button" class="opt-btn' + (s.audioRoute === 'both' ? ' selected' : '') + '" tabindex="0" data-set-route="both">كلاهما</button>'
+        + '</div></div>';
+
+      h += '<div class="setting-row"><span class="setting-label">✅ الحروف العربية المتقنة مسبقاً (اضغط للتبديل):</span><div class="chip-grid">';
+      for (i = 0; i < AR_LETTERS.length; i++) {
+        var ar = AR_LETTERS[i];
+        h += '<button type="button" class="chip-toggle' + (s.masteredAr[ar.id] ? ' on' : '') + '" tabindex="0" data-m-ar="' + ar.id + '">' + ar.ch + '</button>';
+      }
+      h += '</div></div>';
+
+      h += '<div class="setting-row"><span class="setting-label">✅ الحروف الإنجليزية المتقنة مسبقاً:</span><div class="chip-grid" style="direction:ltr;">';
+      for (i = 0; i < EN_LETTERS.length; i++) {
+        var en = EN_LETTERS[i];
+        h += '<button type="button" class="chip-toggle' + (s.masteredEn[en.id] ? ' on' : '') + '" tabindex="0" data-m-en="' + en.id + '">' + en.u + '</button>';
+      }
+      h += '</div></div>';
+
+      h += '<div class="setting-row"><span class="setting-label">✅ الأرقام المتقنة مسبقاً (١ إلى ٢٠):</span><div class="chip-grid">';
+      for (i = 1; i <= 20; i++) {
+        h += '<button type="button" class="chip-toggle' + (s.masteredMath[String(i)] ? ' on' : '') + '" tabindex="0" data-m-math="' + i + '">' + fmtNum(i) + '</button>';
+      }
+      h += '</div></div>';
+
+      body.innerHTML = h;
+      bindBasicSettings();
+      return;
+    }
+
+    if (SETTINGS_TAB === 'progress') {
+      var mAr = countKeys(s.masteredAr), mEn = countKeys(s.masteredEn), mMa = countKeys(s.masteredMath);
+      h += '<div class="flex-row" style="margin-bottom:14px;">'
+        + '<div class="flex-col-4"><div class="setting-row" style="text-align:center;"><div style="font-size:32px;font-weight:900;color:#fde047;">' + fmtNum(STATE.progress.sessions) + '</div><div class="muted">عدد الجلسات</div></div></div>'
+        + '<div class="flex-col-4"><div class="setting-row" style="text-align:center;"><div style="font-size:32px;font-weight:900;color:#38bdf8;">' + fmtNum(STATE.progress.stars) + '</div><div class="muted">النجوم</div></div></div>'
+        + '<div class="flex-col-4"><div class="setting-row" style="text-align:center;"><div style="font-size:32px;font-weight:900;color:#4ade80;">' + fmtNum(mAr) + '/' + fmtNum(28) + '</div><div class="muted">حروف عربية</div></div></div>'
+        + '<div class="flex-col-4"><div class="setting-row" style="text-align:center;"><div style="font-size:32px;font-weight:900;color:#a78bfa;">' + fmtNum(mEn) + '/' + fmtNum(26) + ' • ' + fmtNum(mMa) + '/' + fmtNum(20) + '</div><div class="muted">إنجليزي • أرقام</div></div></div>'
+        + '</div>';
+      h += '<div class="setting-row"><span class="setting-label">🏆 ألبوم ملصقات أريب (' + WORLDS[s.world].name + '):</span><div class="sticker-grid">';
+      var stk = WORLDS[s.world].stickers;
+      for (i = 0; i < stk.length; i++) {
+        var un = !!STATE.progress.stickers[stk[i].id];
+        h += '<div class="sticker-item' + (un ? ' unlocked' : '') + '"><span class="em">' + stk[i].e + '</span><span class="lb">' + escapeHtml(stk[i].t) + '</span></div>';
+      }
+      h += '</div></div>';
+      body.innerHTML = h;
+      return;
+    }
+
+    if (SETTINGS_TAB === 'audio') {
+      h += '<div class="setting-row" style="border-color:' + (DIAG.arVoices > 0 ? '#22c55e' : '#f59e0b') + ';">'
+        + '<div style="display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;">'
+        + '<div><div style="font-weight:900;font-size:18px;margin-bottom:4px;">أصوات عربية متاحة على هذا الجهاز: ' + fmtNum(DIAG.arVoices) + ' | إنجليزية: ' + fmtNum(DIAG.enVoices) + '</div>'
+        + '<div class="muted">' + (DIAG.arVoices === 0
+          ? '⚠️ هذا التلفزيون لا يحتوي على صوت عربي آلي (TTS). لذلك يبدو صامتاً! الحل الفوري: اضبط توجيه الصوت على «الآيباد / الجوال» أو أضف ملفات MP3 الفصيحة.'
+          : '✓ يوجد محرك صوت عربي على هذا الجهاز.') + '</div></div>'
+        + '<button type="button" id="btnTestAudioSet" class="btn-green btn-big" tabindex="0" style="min-height:48px;font-size:18px;margin-top:8px;">🔊 اختبار الصوت الآن</button>'
+        + '</div></div>';
+
+      h += '<div class="setting-row"><span class="setting-label">🎚 طبقات الصوت:</span><div class="option-row">'
+        + '<button type="button" class="opt-btn' + (s.sfxEnabled ? ' selected' : '') + '" id="btnTogSfx" tabindex="0">مؤثرات موسيقية (SFX): ' + (s.sfxEnabled ? 'مفعّلة' : 'موقفة') + '</button>'
+        + '<button type="button" class="opt-btn' + (s.ttsEnabled ? ' selected' : '') + '" id="btnTogTts" tabindex="0">الناطق الآلي الاحتياطي (TTS): ' + (s.ttsEnabled ? 'مفعّل' : 'موقف') + '</button>'
+        + '<button type="button" class="opt-btn' + (s.localMp3Enabled ? ' selected' : '') + '" id="btnTogMp3" tabindex="0">ملفات MP3 من مجلد audio/: ' + (s.localMp3Enabled ? 'مفعّلة' : 'موقفة') + '</button>'
+        + '</div></div>';
+
+      h += '<div class="setting-row"><span class="setting-label">🎙 صوت الوالدين الشخصي (يرفع الحماس والنطق الصحيح!):</span>';
+      var pKeys = [
+        { k: 'welcome', l: 'ترحيب البداية' },
+        { k: 'praise', l: 'تشجيع عند الإجابة الصحيحة' },
+        { k: 'nudge', l: 'تلميح لطيف عند الخطأ' },
+        { k: 'complete', l: 'تهنئة فتح الكنز' }
+      ];
+      for (i = 0; i < pKeys.length; i++) {
+        var pk = pKeys[i];
+        var saved = !!CUSTOM_AUDIO_CACHE[pk.k];
+        h += '<div style="display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1e293b;">'
+          + '<div><strong>' + pk.l + '</strong> ' + (saved ? '<span class="pill pill-ok">محفوظ</span>' : '<span class="pill">غير مسجّل</span>') + '</div>'
+          + '<div>'
+          + '<button type="button" class="opt-btn" data-rec="' + pk.k + '" tabindex="0">' + (REC_ACTIVE_KEY === pk.k ? '⏹ إيقاف' : '🎙 تسجيل') + '</button>'
+          + '<label class="opt-btn" style="display:inline-block;cursor:pointer;">📁 رفع ملف<input type="file" accept="audio/*" data-up-parent="' + pk.k + '" style="display:none;"></label>'
+          + (saved ? '<button type="button" class="opt-btn" data-play-parent="' + pk.k + '" tabindex="0">▶ سماع</button>'
+          + '<button type="button" class="btn-danger" style="padding:8px 12px;font-size:14px;" data-del-parent="' + pk.k + '" tabindex="0">حذف</button>' : '')
+          + '</div></div>';
+      }
+      h += '</div>';
+
+      h += '<div class="setting-row"><span class="setting-label">📥 استيراد ملفات MP3 فصيحة مباشرة أو تنزيل سكربت التوليد:</span>'
+        + '<div class="option-row">'
+        + '<label class="opt-btn" style="display:inline-block;cursor:pointer;">📂 استيراد MP3 محلياً (مثل ar_b.mp3 أو num_14.mp3)<input id="impMp3Input" type="file" accept="audio/*" multiple style="display:none;"></label>'
+        + '<button type="button" class="opt-btn" id="btnDlScriptJson" tabindex="0">⬇ areeb-audio-script.json</button>'
+        + '<button type="button" class="opt-btn" id="btnDlScriptPy" tabindex="0">⬇ generate_audio.py</button>'
+        + '</div><div class="muted" style="margin-top:6px;">تم استيراد ' + fmtNum(countKeys(IMPORTED_MP3_CACHE)) + ' ملف MP3 محلياً داخل الذاكرة.</div></div>';
+
+      body.innerHTML = h;
+      bindAudioSettings();
+      return;
+    }
+
+    if (SETTINGS_TAB === 'backup') {
+      h += '<div class="setting-row"><span class="setting-label">💾 حالة التخزين المحلي على التلفزيون:</span>'
+        + '<div class="muted">المحرك النشط: <strong style="color:#4ade80;">' + escapeHtml(STORAGE_MODE) + '</strong><br>'
+        + 'يُحفظ تقدّم أريب وملصقاته وتسجيلاته الصوتية محلياً على هذا التلفزيون فقط. الآيباد يعمل كلوحة لمس ولا يخزّن نسخة متضاربة.</div></div>';
+      h += '<div class="setting-row"><span class="setting-label">📦 النسخ الاحتياطي والاستعادة:</span><div class="option-row">'
+        + '<button type="button" class="btn-primary" id="btnExportJson" tabindex="0">⬇ تصدير نسخة احتياطية (JSON)</button>'
+        + '<label class="opt-btn" style="display:inline-block;cursor:pointer;">⬆ استيراد نسخة احتياطية<input id="impJsonInput" type="file" accept="application/json" style="display:none;"></label>'
+        + '<button type="button" class="btn-danger" id="btnResetAll" tabindex="0">🗑 مسح التقدّم بالكامل</button>'
+        + '</div></div>';
+      body.innerHTML = h;
+      byId('btnExportJson').onclick = function () {
+        downloadFile('areeb-backup.json', JSON.stringify(STATE, null, 2), 'application/json');
+      };
+      byId('impJsonInput').onchange = function () {
+        var f = this.files && this.files[0];
+        if (!f) { return; }
+        var r = new FileReader();
+        r.onload = function () {
+          try {
+            var parsed = JSON.parse(r.result);
+            mergeLoadedState(parsed);
+            saveState();
+            showToast('تمت استعادة النسخة الاحتياطية بنجاح! ✓');
+            renderSettingsModal();
+          } catch (e) { showToast('ملف النسخة غير صالح'); }
+        };
+        r.readAsText(f);
+      };
+      byId('btnResetAll').onclick = function () {
+        if (window.confirm('هل أنت متأكد من مسح كل تقدّم أريب وملصقاته؟')) {
+          if (window.confirm('تأكيد أخير: لا يمكن التراجع بعد المسح. متابعة؟')) {
+            STATE = cloneObj(DEFAULT_STATE);
+            saveState();
+            showToast('تمت إعادة الضبط');
+            renderSettingsModal();
+          }
+        }
+      };
+      return;
+    }
+
+    if (SETTINGS_TAB === 'diag') {
+      h += '<div class="setting-row"><span class="setting-label">🩺 تشخيص تلفزيون Dansat / TV Bro:</span>';
+      h += '<table class="diag-table">'
+        + '<tr><td class="diag-key">حالة التطبيق (ES5 Safe)</td><td class="diag-val">OK</td></tr>'
+        + '<tr><td class="diag-key">محرّك QR المحلّي (بدون رابط خارجي)</td><td class="diag-val">' + (DIAG.qrOk ? 'OK (ISO/IEC 18004)' : 'Standby (Open TV mode)') + '</td></tr>'
+        + '<tr><td class="diag-key">حالة PeerJS / الربط</td><td class="diag-val">' + escapeHtml(DIAG.peerStatus) + '</td></tr>'
+        + '<tr><td class="diag-key">حالة AudioContext</td><td class="diag-val">' + (DIAG.audioCtxOk ? 'OK' : 'Needs first tap') + ' | Unlocked: ' + DIAG.audioUnlocked + '</td></tr>'
+        + '<tr><td class="diag-key">أصوات TTS (عربي / إنجليزي)</td><td class="diag-val">AR: ' + DIAG.arVoices + ' | EN: ' + DIAG.enVoices + '</td></tr>'
+        + '<tr><td class="diag-key">آخر حالة نطق</td><td class="diag-val">' + escapeHtml(DIAG.lastSpeechNote) + '</td></tr>'
+        + '<tr><td class="diag-key">التخزين المحلي</td><td class="diag-val">' + escapeHtml(STORAGE_MODE) + '</td></tr>'
+        + '<tr><td class="diag-key">دقة الشاشة</td><td class="diag-val">' + window.innerWidth + ' x ' + window.innerHeight + '</td></tr>'
+        + '<tr><td class="diag-key">الرابط الأساسي</td><td class="diag-val">' + escapeHtml(getBaseUrl()) + '</td></tr>'
+        + '<tr><td class="diag-key">آخر أخطاء JS</td><td class="diag-val">' + (RECENT_ERRORS.length ? escapeHtml(RECENT_ERRORS.join(' | ')) : 'لا توجد أخطاء (0)') + '</td></tr>'
+        + '</table></div>';
+
+      h += '<div class="setting-row"><span class="setting-label">📦 ملفات التغليف والنشر على GitHub Pages:</span><div class="option-row">'
+        + '<button type="button" class="opt-btn" id="btnDlManifest" tabindex="0">⬇ manifest.json</button>'
+        + '<button type="button" class="opt-btn" id="btnDlSw" tabindex="0">⬇ sw.js</button>'
+        + '<button type="button" class="opt-btn" id="btnDlCap" tabindex="0">⬇ capacitor.config.json</button>'
+        + '</div></div>';
+      body.innerHTML = h;
+      byId('btnDlManifest').onclick = function () { downloadFile('manifest.json', buildManifestJson(), 'application/json'); };
+      byId('btnDlSw').onclick = function () { downloadFile('sw.js', buildSwJs(), 'application/javascript'); };
+      byId('btnDlCap').onclick = function () { downloadFile('capacitor.config.json', buildCapacitorJson(), 'application/json'); };
+    }
+  }
+
+  function countKeys(o) {
+    var n = 0;
+    for (var k in o) { if (hasOwn(o, k) && o[k]) { n++; } }
+    return n;
+  }
+
+  function bindBasicSettings() {
+    var body = byId('settingsBody');
+    var i, btns;
+    btns = body.querySelectorAll('[data-set-world]');
+    for (i = 0; i < btns.length; i++) {
+      btns[i].onclick = function () { STATE.settings.world = this.getAttribute('data-set-world'); saveState(); applyWorldTheme(); renderSettingsModal(); };
+    }
+    btns = body.querySelectorAll('[data-set-track]');
+    for (i = 0; i < btns.length; i++) {
+      btns[i].onclick = function () { STATE.settings.track = this.getAttribute('data-set-track'); saveState(); renderSettingsModal(); };
+    }
+    btns = body.querySelectorAll('[data-set-num]');
+    for (i = 0; i < btns.length; i++) {
+      btns[i].onclick = function () { STATE.settings.numerals = this.getAttribute('data-set-num'); saveState(); renderSettingsModal(); };
+    }
+    btns = body.querySelectorAll('[data-set-timer]');
+    for (i = 0; i < btns.length; i++) {
+      btns[i].onclick = function () { STATE.settings.timerMin = parseInt(this.getAttribute('data-set-timer'), 10); saveState(); renderSettingsModal(); };
+    }
+    btns = body.querySelectorAll('[data-set-route]');
+    for (i = 0; i < btns.length; i++) {
+      btns[i].onclick = function () { STATE.settings.audioRoute = this.getAttribute('data-set-route'); saveState(); renderSettingsModal(); };
+    }
+    btns = body.querySelectorAll('[data-m-ar]');
+    for (i = 0; i < btns.length; i++) {
+      btns[i].onclick = function () {
+        var id = this.getAttribute('data-m-ar');
+        STATE.settings.masteredAr[id] = !STATE.settings.masteredAr[id];
+        saveState(); renderSettingsModal();
+      };
+    }
+    btns = body.querySelectorAll('[data-m-en]');
+    for (i = 0; i < btns.length; i++) {
+      btns[i].onclick = function () {
+        var id = this.getAttribute('data-m-en');
+        STATE.settings.masteredEn[id] = !STATE.settings.masteredEn[id];
+        saveState(); renderSettingsModal();
+      };
+    }
+    btns = body.querySelectorAll('[data-m-math]');
+    for (i = 0; i < btns.length; i++) {
+      btns[i].onclick = function () {
+        var id = this.getAttribute('data-m-math');
+        STATE.settings.masteredMath[id] = !STATE.settings.masteredMath[id];
+        saveState(); renderSettingsModal();
+      };
+    }
+  }
+
+  function bindAudioSettings() {
+    var body = byId('settingsBody');
+    byId('btnTestAudioSet').onclick = testAudioNow;
+    byId('btnTogSfx').onclick = function () { STATE.settings.sfxEnabled = !STATE.settings.sfxEnabled; saveState(); renderSettingsModal(); };
+    byId('btnTogTts').onclick = function () { STATE.settings.ttsEnabled = !STATE.settings.ttsEnabled; saveState(); renderSettingsModal(); };
+    byId('btnTogMp3').onclick = function () { STATE.settings.localMp3Enabled = !STATE.settings.localMp3Enabled; saveState(); renderSettingsModal(); };
+    byId('btnDlScriptJson').onclick = function () { downloadFile('areeb-audio-script.json', buildAudioScriptJson(), 'application/json'); };
+    byId('btnDlScriptPy').onclick = function () { downloadFile('generate_audio.py', buildGenerateAudioPy(), 'text/x-python'); };
+
+    var impMp3 = byId('impMp3Input');
+    if (impMp3) {
+      impMp3.onchange = function () {
+        var files = this.files;
+        if (!files || !files.length) { return; }
+        var cnt = 0;
+        for (var i = 0; i < files.length; i++) {
+          (function (file) {
+            var baseName = file.name.replace(/\.[^.]+$/, '');
+            var reader = new FileReader();
+            reader.onload = function () {
+              saveAudioBlob('mp3:' + baseName, reader.result, function () {
+                cnt++;
+                if (cnt === files.length) {
+                  showToast('تم حفظ ' + fmtNum(cnt) + ' ملف صوتي محلياً! ✓');
+                  renderSettingsModal();
+                }
+              });
+            };
+            reader.readAsDataURL(file);
+          })(files[i]);
+        }
+      };
+    }
+
+    var btns = body.querySelectorAll('[data-rec]');
+    var i;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].onclick = function () {
+        var key = this.getAttribute('data-rec');
+        toggleRecordParentClip(key);
+      };
+    }
+    var ups = body.querySelectorAll('[data-up-parent]');
+    for (i = 0; i < ups.length; i++) {
+      ups[i].onchange = function () {
+        var key = this.getAttribute('data-up-parent');
+        var file = this.files && this.files[0];
+        if (!file) { return; }
+        var r = new FileReader();
+        r.onload = function () {
+          saveAudioBlob('parent:' + key, r.result, function () {
+            if (MODE === 'pad' && PEER_CONNECTED) {
+              sendPeer({ type: 'SAVE_PARENT_CLIP', key: key, dataUrl: r.result });
+            }
+            showToast('تم حفظ صوت الوالدين! ✓');
+            renderSettingsModal();
+          });
+        };
+        r.readAsDataURL(file);
+      };
+    }
+    var plays = body.querySelectorAll('[data-play-parent]');
+    for (i = 0; i < plays.length; i++) {
+      plays[i].onclick = function () {
+        var k = this.getAttribute('data-play-parent');
+        if (CUSTOM_AUDIO_CACHE[k]) { playUrlAudio(CUSTOM_AUDIO_CACHE[k]); }
+      };
+    }
+    var dels = body.querySelectorAll('[data-del-parent]');
+    for (i = 0; i < dels.length; i++) {
+      dels[i].onclick = function () {
+        var k = this.getAttribute('data-del-parent');
+        deleteAudioBlob('parent:' + k, function () { renderSettingsModal(); });
+      };
+    }
+  }
+
+  function toggleRecordParentClip(key) {
+    if (REC_ACTIVE_KEY === key && MEDIA_REC) {
+      try { MEDIA_REC.stop(); } catch (e) {}
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof window.MediaRecorder === 'undefined') {
+      showToast('الميكروفون غير متاح في هذا المتصفح، استخدم زر «رفع ملف» أو سجّل من الجوال');
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      REC_CHUNKS = [];
+      REC_ACTIVE_KEY = key;
+      MEDIA_REC = new window.MediaRecorder(stream);
+      MEDIA_REC.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) { REC_CHUNKS.push(ev.data); } };
+      MEDIA_REC.onstop = function () {
+        var tracks = stream.getTracks();
+        for (var t = 0; t < tracks.length; t++) { tracks[t].stop(); }
+        var blob = new Blob(REC_CHUNKS, { type: 'audio/webm' });
+        var reader = new FileReader();
+        reader.onload = function () {
+          REC_ACTIVE_KEY = '';
+          MEDIA_REC = null;
+          saveAudioBlob('parent:' + key, reader.result, function () {
+            if (MODE === 'pad' && PEER_CONNECTED) {
+              sendPeer({ type: 'SAVE_PARENT_CLIP', key: key, dataUrl: reader.result });
+            }
+            showToast('تم حفظ التسجيل بنجاح! ✓');
+            renderSettingsModal();
+          });
+        };
+        reader.readAsDataURL(blob);
+      };
+      MEDIA_REC.start();
+      showToast('جاري التسجيل... اضغط إيقاف عند الانتهاء');
+      renderSettingsModal();
+    })['catch'](function () {
+      REC_ACTIVE_KEY = '';
+      showToast('تعذّر الوصول للميكروفون، استخدم زر «رفع ملف»');
+    });
+  }
+
+  /* ---------- 14. Spatial D-Pad / Remote Navigation for TV Bro ---------- */
+  document.addEventListener('keydown', function (ev) {
+    var code = ev.keyCode || ev.which;
+    /* ESC / Android TV Back closes open modals */
+    if (code === 27 || code === 461 || code === 10009) {
+      if (byId('settingsModal').className.indexOf('open') !== -1) { closeSettings(); return; }
+      if (byId('mathGateModal').className.indexOf('open') !== -1) { byId('mathGateModal').className = 'modal-backdrop'; return; }
+    }
+    /* Arrow navigation inside active scope */
+    if (code !== 37 && code !== 38 && code !== 39 && code !== 40) { return; }
+    var activeTag = (document.activeElement && document.activeElement.tagName) ? document.activeElement.tagName.toUpperCase() : '';
+    if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') { return; }
+
+    var scope = document;
+    if (byId('settingsModal').className.indexOf('open') !== -1) { scope = byId('settingsModal'); }
+    else if (byId('mathGateModal').className.indexOf('open') !== -1) { scope = byId('mathGateModal'); }
+
+    var rawList = scope.querySelectorAll('button:not(.hidden), input:not([type="file"]):not(.hidden), [tabindex="0"]:not(.hidden)');
+    var list = [];
+    for (var i = 0; i < rawList.length; i++) {
+      var r = rawList[i].getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) { list.push({ el: rawList[i], r: r }); }
+    }
+    if (list.length === 0) { return; }
+    var cur = document.activeElement;
+    var curIdx = -1;
+    for (i = 0; i < list.length; i++) {
+      if (list[i].el === cur) { curIdx = i; break; }
+    }
+    if (curIdx === -1) {
+      ev.preventDefault();
+      list[0].el.focus();
+      return;
+    }
+    var cr = list[curIdx].r;
+    var cx = cr.left + cr.width / 2;
+    var cy = cr.top + cr.height / 2;
+    var best = null;
+    var bestScore = 1000000000;
+    for (i = 0; i < list.length; i++) {
+      if (i === curIdx) { continue; }
+      var tr = list[i].r;
+      var tx = tr.left + tr.width / 2;
+      var ty = tr.top + tr.height / 2;
+      var dx = tx - cx;
+      var dy = ty - cy;
+      var ok = false;
+      var dist = 0;
+      if (code === 37 && dx < -10) { ok = true; dist = Math.abs(dx) + Math.abs(dy) * 2.2; }
+      else if (code === 39 && dx > 10) { ok = true; dist = Math.abs(dx) + Math.abs(dy) * 2.2; }
+      else if (code === 38 && dy < -10) { ok = true; dist = Math.abs(dy) + Math.abs(dx) * 2.2; }
+      else if (code === 40 && dy > 10) { ok = true; dist = Math.abs(dy) + Math.abs(dx) * 2.2; }
+      if (ok && dist < bestScore) { bestScore = dist; best = list[i].el; }
+    }
+    if (best) {
+      ev.preventDefault();
+      best.focus();
+    }
+  }, false);
+
+  /* ---------- 15. Boot ---------- */
+  function bindStaticHeader() {
+    byId('btnUnlockAudio').onclick = function () { unlockAudio(); playSfx('ok'); testAudioNow(); };
+    byId('btnTestAudioTop').onclick = testAudioNow;
+    byId('btnSettingsTop').onclick = openMathGate;
+    byId('btnCloseGate').onclick = function () { byId('mathGateModal').className = 'modal-backdrop'; };
+    byId('btnCloseSettings').onclick = closeSettings;
+    byId('btnHome').onclick = function () {
+      destroyPeer();
+      SESSION.active = false;
+      SESSION.finished = false;
+      CURRENT_ACT = null;
+      MODE = 'landing';
+      renderApp();
+    };
+  }
+
+  function registerSwSafely() {
+    try {
+      var p = window.location.protocol || '';
+      if ((p === 'https:' || window.location.hostname === 'localhost') && navigator.serviceWorker) {
+        navigator.serviceWorker.register('./sw.js')['catch'](function () {});
+      }
+    } catch (e) {}
+  }
+
+  function init() {
+    bindStaticHeader();
+    refreshVoices();
+    registerSwSafely();
+    openStorage(function () {
+      var qs = parseQueryParams();
+      if (qs.role === 'pad' && qs.room) {
+        connectPadToRoom(qs.room);
+      } else if (qs.role === 'tv') {
+        MODE = 'tv';
+        ROOM_CODE = sanitizeRoom(qs.room || '') || randRoomCode();
+        renderApp();
+        setupTvPeer();
+      } else {
+        MODE = 'landing';
+        renderApp();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, false);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
