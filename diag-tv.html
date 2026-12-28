@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تشخيص اتصال تلفزيون Dansat - رحلة أريب</title>
+<style>
+  body{font-family:sans-serif;background:#0f172a;color:#f8fafc;margin:0;padding:18px;font-size:18px}
+  h1{font-size:24px;margin:0 0 12px}
+  .card{background:#1e293b;border-radius:10px;padding:12px 16px;margin-bottom:10px;border-right:6px solid #64748b}
+  .pass{border-right-color:#22c55e}
+  .fail{border-right-color:#ef4444}
+  .warn{border-right-color:#f59e0b}
+  .lbl{font-weight:bold;margin-bottom:4px}
+  .val{color:#cbd5e1;font-size:15px;word-break:break-all}
+  button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:12px 22px;font-size:18px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<h1>تشخيص اتصال تلفزيون Dansat / TV Bro</h1>
+<button onclick="runAll()">إعادة الفحص</button>
+<div id="out"></div>
+<script>
+function card(id, title, cls, detail) {
+  var el = document.getElementById(id);
+  if (!el) {
+    el = document.createElement('div');
+    el.id = id;
+    document.getElementById('out').appendChild(el);
+  }
+  el.className = 'card ' + cls;
+  el.innerHTML = '<div class="lbl">' + title + '</div><div class="val">' + detail + '</div>';
+}
+
+function testIce() {
+  var PC = window.RTCPeerConnection || window.webkitRTCPeerConnection || window.mozRTCPeerConnection;
+  if (!PC) {
+    card('c_ice', '2) دعم WebRTC / ICE', 'fail', 'غير مدعوم في هذا المتصفح — استخدم الجسر البديل في areeb-link.js');
+    return;
+  }
+  card('c_ice', '2) دعم WebRTC / ICE', 'warn', 'جاري جمع عناوين STUN...');
+  var done = false;
+  var gotSrflx = false;
+  var pc;
+  try {
+    pc = new PC({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
+    pc.createDataChannel('t');
+    pc.onicecandidate = function (ev) {
+      if (ev && ev.candidate && ev.candidate.candidate) {
+        if (ev.candidate.candidate.indexOf('srflx') !== -1) gotSrflx = true;
+      } else if (!done) {
+        done = true;
+        try { pc.close(); } catch (e) {}
+        card('c_ice', '2) دعم WebRTC / ICE', gotSrflx ? 'pass' : 'fail',
+          gotSrflx ? 'نجح جمع عنوان خارجي عبر STUN (srflx)' : 'فشل جمع srflx — غالباً UDP/STUN محجوب أو WebRTC محدود في TV Bro');
+      }
+    };
+    pc.createOffer(function (offer) {
+      pc.setLocalDescription(offer, function () {}, function (e) {
+        if (!done) { done = true; card('c_ice', '2) دعم WebRTC / ICE', 'fail', 'setLocalDescription: ' + e); }
+      });
+    }, function (e) {
+      if (!done) { done = true; card('c_ice', '2) دعم WebRTC / ICE', 'fail', 'createOffer: ' + e); }
+    });
+    setTimeout(function () {
+      if (!done) {
+        done = true;
+        try { pc.close(); } catch (e) {}
+        card('c_ice', '2) دعم WebRTC / ICE', gotSrflx ? 'pass' : 'fail',
+          gotSrflx ? 'نجح جزئياً (srflx)' : 'انتهت المهلة دون استجابة STUN');
+      }
+    }, 6000);
+  } catch (e) {
+    card('c_ice', '2) دعم WebRTC / ICE', 'fail', 'خطأ: ' + (e.message || e));
+  }
+}
+
+function testRelay() {
+  var topic = 'areeb-diag-' + String(Math.floor(Math.random() * 999999));
+  var url = 'https://ntfy.sh/' + topic;
+  card('c_xhr', '3) جسر HTTPS (XMLHttpRequest)', 'warn', 'جاري الإرسال...');
+  var xhr = new XMLHttpRequest();
+  xhr.open('POST', url, true);
+  xhr.setRequestHeader('Content-Type', 'text/plain');
+  xhr.timeout = 7000;
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState === 4) {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        card('c_xhr', '3) جسر HTTPS (XMLHttpRequest)', 'pass', 'نجح POST بحالة ' + xhr.status);
+      } else {
+        card('c_xhr', '3) جسر HTTPS (XMLHttpRequest)', 'fail', 'فشل: HTTP ' + xhr.status);
+      }
+    }
+  };
+  xhr.onerror = function () { card('c_xhr', '3) جسر HTTPS (XMLHttpRequest)', 'fail', 'NETWORK_ERROR'); };
+  xhr.ontimeout = function () { card('c_xhr', '3) جسر HTTPS (XMLHttpRequest)', 'fail', 'TIMEOUT'); };
+  xhr.send('ping');
+}
+
+function testSse() {
+  if (typeof window.EventSource !== 'function') {
+    card('c_sse', '4) استقبال SSE (EventSource)', 'fail', 'غير مدعوم — سيعمل areeb-link.js عبر Polling تلقائياً');
+    return;
+  }
+  card('c_sse', '4) استقبال SSE (EventSource)', 'warn', 'جاري فتح قناة SSE...');
+  var topic = 'areeb-sse-' + String(Math.floor(Math.random() * 999999));
+  var es;
+  var closed = false;
+  try {
+    es = new EventSource('https://ntfy.sh/' + topic + '/sse');
+  } catch (e) {
+    card('c_sse', '4) استقبال SSE (EventSource)', 'fail', 'خطأ: ' + (e.message || e));
+    return;
+  }
+  var timer = setTimeout(function () {
+    if (!closed) { closed = true; try { es.close(); } catch (e) {} card('c_sse', '4) استقبال SSE (EventSource)', 'fail', 'انتهت مهلة فتح القناة'); }
+  }, 6000);
+  es.onopen = function () {
+    if (!closed) { closed = true; clearTimeout(timer); try { es.close(); } catch (e) {} card('c_sse', '4) استقبال SSE (EventSource)', 'pass', 'نجح فتح SSE بنجاح'); }
+  };
+  es.onerror = function () {
+    if (!closed) { closed = true; clearTimeout(timer); try { es.close(); } catch (e) {} card('c_sse', '4) استقبال SSE (EventSource)', 'fail', 'تعذر فتح SSE — سيتحول إلى Polling'); }
+  };
+}
+
+function runAll() {
+  document.getElementById('out').innerHTML = '';
+  card('c_env', '1) المتصفح والتاريخ على التلفزيون', 'pass',
+    'التاريخ: ' + (new Date()).toString() + ' | WebSocket: ' + (typeof window.WebSocket === 'function' ? 'نعم' : 'لا') +
+    ' | UA: ' + navigator.userAgent);
+  testIce();
+  testRelay();
+  testSse();
+}
+runAll();
+</script>
+</body>
+</html>
