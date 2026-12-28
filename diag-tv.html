@@ -122,6 +122,37 @@ function testSse() {
     if (!closed) { closed = true; clearTimeout(timer); try { es.close(); } catch (e) {} card('c_sse', '4) استقبال SSE (EventSource)', 'fail', 'تعذر فتح SSE — سيتحول إلى Polling'); }
   };
 }
+  function testSendMethods(bridgeUrl) {
+  // 1) GET بسيط بدون أي headers
+  var x1 = new XMLHttpRequest();
+  x1.open('GET', bridgeUrl, true);
+  x1.withCredentials = false;
+  x1.onload = function () { console.log('XHR GET OK:', x1.status); };
+  x1.onerror = function () { console.log('XHR GET FAIL:', x1.status, x1.readyState); };
+  x1.send();
+
+  // 2) POST بسيط (Simple Request: text/plain بلا ترويسات مخصصة)
+  var x2 = new XMLHttpRequest();
+  x2.open('POST', bridgeUrl, true);
+  x2.withCredentials = false;
+  x2.setRequestHeader('Content-Type', 'text/plain;charset=UTF-8');
+  x2.onload = function () { console.log('XHR POST OK:', x2.status); };
+  x2.onerror = function () { console.log('XHR POST FAIL:', x2.status, x2.readyState); };
+  x2.send('ping');
+
+  // 3) بديل الإرسال من التلفزيون عند حجب CORS في XHR
+  fetch(bridgeUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+    body: 'ping'
+  }).then(function () {
+    console.log('FETCH no-cors sent');
+  }).catch(function (e) {
+    console.log('FETCH FAIL:', e && e.message);
+  });
+}
+
 
 function runAll() {
   document.getElementById('out').innerHTML = '';
@@ -131,6 +162,7 @@ function runAll() {
   testIce();
   testRelay();
   testSse();
+  testSendMethods(bridgeUrl)
 }
 runAll();
 </script>
