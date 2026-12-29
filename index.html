@@ -891,8 +891,10 @@
     display: none;
   }
 </style>
+<link rel="stylesheet" href="./fonts/areeb-fonts.css">
+<link rel="stylesheet" href="./areeb-theme.css">
 </head>
-<body class="world-cars">
+<body class="world-cars theme-day">
 <div class="app-shell">
   <div id="errBanner" class="err-mini"></div>
 
@@ -1666,7 +1668,8 @@
       sfxEnabled: true,
       ttsEnabled: true,
       localMp3Enabled: true,
-      arVoice: 'sa_hamed', /* Enabled automatically for local ./audio/ MP3 batch */
+      arVoice: 'sa_hamed',
+      uiTheme: 'day', /* Enabled automatically for local ./audio/ MP3 batch */
       masteredAr: {},
       masteredEn: {},
       masteredMath: {}
@@ -1745,6 +1748,13 @@
             var savedV = window.localStorage.getItem('areeb_ar_voice_v1');
             if (savedV && isValidArVoice(savedV)) { STATE.settings.arVoice = savedV; }
             else if (!isValidArVoice(STATE.settings.arVoice)) { STATE.settings.arVoice = 'sa_hamed'; }
+          }
+        } catch (e) {}
+        try {
+          if (window.localStorage) {
+            var savedT = window.localStorage.getItem('areeb_ui_theme_v1');
+            if (savedT === 'day' || savedT === 'night') { STATE.settings.uiTheme = savedT; }
+            else if (STATE.settings.uiTheme !== 'day' && STATE.settings.uiTheme !== 'night') { STATE.settings.uiTheme = 'day'; }
           }
         } catch (e) {}
         if (cb) { cb(); }
@@ -3747,9 +3757,17 @@
   }
 
   /* ---------- 10. UI Rendering Helpers ---------- */
+  function getUiTheme() {
+    var t = (STATE && STATE.settings && STATE.settings.uiTheme) ? STATE.settings.uiTheme : 'day';
+    return (t === 'night') ? 'night' : 'day';
+  }
+
   function applyWorldTheme() {
     var w = WORLDS[STATE.settings.world] || WORLDS.cars;
-    document.body.className = 'world-' + w.id;
+    var uiT = getUiTheme();
+    document.body.className = 'world-' + w.id + ' theme-' + uiT;
+    var metaT = document.querySelector ? document.querySelector('meta[name="theme-color"]') : null;
+    if (metaT) { metaT.setAttribute('content', uiT === 'night' ? '#131c31' : '#dff3ff'); }
     var bi = byId('brandIcon');
     if (bi) { bi.textContent = w.icon; }
     var bs = byId('brandSub');
@@ -4473,6 +4491,12 @@
       }
       h += '</div></div>';
 
+      var curUiTheme = getUiTheme();
+      h += '<div class="setting-row"><span class="setting-label">🎨 مظهر الواجهة (الألوان والخلفية):</span><div class="option-row">'
+        + '<button type="button" class="opt-btn' + (curUiTheme === 'day' ? ' selected' : '') + '" tabindex="0" data-set-ui-theme="day">☀️ نهاري قصصي دافئ</button>'
+        + '<button type="button" class="opt-btn' + (curUiTheme === 'night' ? ' selected' : '') + '" tabindex="0" data-set-ui-theme="night">🌙 ليلي مريح للعين</button>'
+        + '</div></div>';
+
       h += '<div class="setting-row"><span class="setting-label">🔊 توجيه الصوت (هام إذا كان نطق التلفزيون ضعيفاً):</span><div class="option-row">'
         + '<button type="button" class="opt-btn' + (s.audioRoute === 'tv' ? ' selected' : '') + '" tabindex="0" data-set-route="tv">التلفزيون فقط</button>'
         + '<button type="button" class="opt-btn' + (s.audioRoute === 'pad' ? ' selected' : '') + '" tabindex="0" data-set-route="pad">الآيباد / الجوال (أنقى غالباً)</button>'
@@ -4681,6 +4705,18 @@
     btns = body.querySelectorAll('[data-set-timer]');
     for (i = 0; i < btns.length; i++) {
       btns[i].onclick = function () { STATE.settings.timerMin = parseInt(this.getAttribute('data-set-timer'), 10); saveState(); renderSettingsModal(); };
+    }
+    btns = body.querySelectorAll('[data-set-ui-theme]');
+    for (i = 0; i < btns.length; i++) {
+      btns[i].onclick = function () {
+        var tid = this.getAttribute('data-set-ui-theme');
+        if (tid !== 'day' && tid !== 'night') { return; }
+        STATE.settings.uiTheme = tid;
+        try { if (window.localStorage) { window.localStorage.setItem('areeb_ui_theme_v1', tid); } } catch (e) {}
+        saveState();
+        applyWorldTheme();
+        renderSettingsModal();
+      };
     }
     btns = body.querySelectorAll('[data-set-route]');
     for (i = 0; i < btns.length; i++) {

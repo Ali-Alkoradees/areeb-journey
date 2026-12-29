@@ -1,4 +1,4 @@
-const CACHE_NAME = 'areeb-journey-v2';
+const CACHE_NAME = 'areeb-journey-v3';
 const AUDIO_CACHE = 'areeb-audio-v1';
 const APP_ASSETS = [
   './',
@@ -88,6 +88,21 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+
+  if (url.pathname.indexOf('/fonts/') !== -1) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(event.request).then((cached) => {
+          if (cached) { return cached; }
+          return fetch(event.request).then((res) => {
+            if (res && res.status === 200) { cache.put(event.request, res.clone()).catch(() => {}); }
+            return res;
+          });
+        })
+      )
+    );
+    return;
+  }
 
   if (url.pathname.indexOf('/audio/') !== -1 && /\.mp3$/i.test(url.pathname)) {
     event.respondWith(handleAudioRequest(event.request, url));
