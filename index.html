@@ -1665,7 +1665,8 @@
       audioRoute: 'both',     /* tv | pad | both */
       sfxEnabled: true,
       ttsEnabled: true,
-      localMp3Enabled: true, /* Enabled automatically for local ./audio/ MP3 batch */
+      localMp3Enabled: true,
+      arVoice: 'sa_hamed', /* Enabled automatically for local ./audio/ MP3 batch */
       masteredAr: {},
       masteredEn: {},
       masteredMath: {}
@@ -1737,6 +1738,13 @@
             STATE.settings.localMp3Enabled = true;
             window.localStorage.setItem('areeb_mp3_auto_v1', '1');
             saveState();
+          }
+        } catch (e) {}
+        try {
+          if (window.localStorage) {
+            var savedV = window.localStorage.getItem('areeb_ar_voice_v1');
+            if (savedV && isValidArVoice(savedV)) { STATE.settings.arVoice = savedV; }
+            else if (!isValidArVoice(STATE.settings.arVoice)) { STATE.settings.arVoice = 'sa_hamed'; }
           }
         } catch (e) {}
         if (cb) { cb(); }
@@ -2016,8 +2024,45 @@
     return key;
   }
 
+  var AR_VOICE_PACKS = [
+    { id: 'sa_hamed',   gender: 'm', label: 'حامد (السعودية)',   folder: 'ar_sa_hamed' },
+    { id: 'ae_hamdan',  gender: 'm', label: 'حمدان (الإمارات)',  folder: 'ar_ae_hamdan' },
+    { id: 'kw_fahed',   gender: 'm', label: 'فهد (الكويت)',      folder: 'ar_kw_fahed' },
+    { id: 'sa_zariyah', gender: 'f', label: 'زارية (السعودية)',  folder: 'ar_sa_zariyah' },
+    { id: 'ae_fatima',  gender: 'f', label: 'فاطمة (الإمارات)',  folder: 'ar_ae_fatima' },
+    { id: 'kw_noura',   gender: 'f', label: 'نورة (الكويت)',     folder: 'ar_kw_noura' }
+  ];
+
+  function isValidArVoice(id) {
+    var i;
+    if (!id) { return false; }
+    for (i = 0; i < AR_VOICE_PACKS.length; i++) {
+      if (AR_VOICE_PACKS[i].id === id) { return true; }
+    }
+    return false;
+  }
+
+  function getArVoiceId() {
+    var id = (STATE && STATE.settings && STATE.settings.arVoice) ? STATE.settings.arVoice : 'sa_hamed';
+    return isValidArVoice(id) ? id : 'sa_hamed';
+  }
+
+  function getArVoiceFolder(overrideId) {
+    var id = isValidArVoice(overrideId) ? overrideId : getArVoiceId();
+    return 'ar_' + id;
+  }
+
+  function previewArVoice(id) {
+    var folder = getArVoiceFolder(id);
+    if (typeof unlockAudio === 'function') { unlockAudio(); }
+    DIAG.lastSpeechNote = 'معاينة الصوت: ./audio/' + folder + '/praise_01.mp3';
+    playUrlAudio('./audio/' + folder + '/praise_01.mp3', function () {
+      playUrlAudio('./audio/ar/praise_01.mp3', function () {});
+    });
+  }
+
   function speakLocal(opts) {
-    /* opts: { text, lang, mp3Key, parentKey } */
+    /* opts: { text, lang, mp3Key, parentKey, arVoice } */
     if (!opts) { return; }
     var lang = opts.lang || 'ar-SA';
     var text = opts.text || '';
@@ -2035,11 +2080,22 @@
 
     function tryLocalFolderOrNext() {
       if (opts.mp3Key && STATE.settings.localMp3Enabled) {
-        var folder = (lang.indexOf('en') === 0) ? 'en' : 'ar';
+        var isEn = (lang.indexOf('en') === 0);
         var resolvedKey = resolveLocalMp3Key(opts.mp3Key, lang);
-        var path = './audio/' + folder + '/' + resolvedKey + '.mp3';
-        DIAG.lastSpeechNote = 'MP3 محلي: ' + path;
-        playUrlAudio(path, tryParentOrFallback);
+        if (isEn) {
+          var enPath = './audio/en/' + resolvedKey + '.mp3';
+          DIAG.lastSpeechNote = 'MP3 محلي: ' + enPath;
+          playUrlAudio(enPath, tryParentOrFallback);
+          return;
+        }
+        var arFolder = getArVoiceFolder(opts.arVoice);
+        var arPath = './audio/' + arFolder + '/' + resolvedKey + '.mp3';
+        var fallbackArPath = './audio/ar/' + resolvedKey + '.mp3';
+        DIAG.lastSpeechNote = 'MP3 محلي: ' + arPath;
+        playUrlAudio(arPath, function () {
+          DIAG.lastSpeechNote = 'MP3 افتراضي: ' + fallbackArPath;
+          playUrlAudio(fallbackArPath, tryParentOrFallback);
+        });
         return;
       }
       tryParentOrFallback();
@@ -2051,7 +2107,7 @@
       playUrlAudio(IMPORTED_MP3_CACHE[opts.mp3Key], tryLocalFolderOrNext);
       return;
     }
-    /* Layer 1B -> Layer 2 -> Layer 3 */
+    /* Layer 1B (Gulf pack -> default ar) -> Layer 2 -> Layer 3 */
     tryLocalFolderOrNext();
   }
 
@@ -4423,6 +4479,19 @@
         + '<button type="button" class="opt-btn' + (s.audioRoute === 'both' ? ' selected' : '') + '" tabindex="0" data-set-route="both">كلاهما</button>'
         + '</div></div>';
 
+            var curVoice = getArVoiceId(), vp, mBtns = '', fBtns = '';
+      for (i = 0; i < AR_VOICE_PACKS.length; i++) {
+        vp = AR_VOICE_PACKS[i];
+        var vBtn = '<button type="button" class="opt-btn' + (curVoice === vp.id ? ' selected' : '') + '" tabindex="0" data-set-ar-voice="' + vp.id + '">' + vp.label + '</button>';
+        if (vp.gender === 'm') { mBtns += vBtn; } else { fBtns += vBtn; }
+      }
+      h += '<div class="setting-row"><span class="setting-label">🎙️ الصوت العربي (أصوات خليجية — فصحى):</span>'
+        + '<div class="muted" style="font-size:13px;margin:6px 0 4px;">👨 رجالية:</div><div class="option-row">' + mBtns + '</div>'
+        + '<div class="muted" style="font-size:13px;margin:8px 0 4px;">👩 نسائية:</div><div class="option-row">' + fBtns + '</div>'
+        + '<div class="option-row" style="margin-top:8px;"><button type="button" class="opt-btn" id="btnPreviewArVoice" tabindex="0">🔊 جرّب الصوت المختار</button></div>'
+        + (!s.localMp3Enabled ? '<div class="muted" style="font-size:12px;margin-top:4px;">تنبيه: فعّل خيار MP3 المحلي من تبويب الصوت ليعمل داخل الأنشطة.</div>' : '')
+        + '</div>';
+
       h += '<div class="setting-row"><span class="setting-label">✅ الحروف العربية المتقنة مسبقاً (اضغط للتبديل):</span><div class="chip-grid">';
       for (i = 0; i < AR_LETTERS.length; i++) {
         var ar = AR_LETTERS[i];
@@ -4617,6 +4686,20 @@
     for (i = 0; i < btns.length; i++) {
       btns[i].onclick = function () { STATE.settings.audioRoute = this.getAttribute('data-set-route'); saveState(); renderSettingsModal(); };
     }
+    btns = body.querySelectorAll('[data-set-ar-voice]');
+    for (i = 0; i < btns.length; i++) {
+      btns[i].onclick = function () {
+        var vid = this.getAttribute('data-set-ar-voice');
+        if (!isValidArVoice(vid)) { return; }
+        STATE.settings.arVoice = vid;
+        try { if (window.localStorage) { window.localStorage.setItem('areeb_ar_voice_v1', vid); } } catch (e) {}
+        saveState();
+        previewArVoice(vid);
+        renderSettingsModal();
+      };
+    }
+    var prevBtn = byId('btnPreviewArVoice');
+    if (prevBtn) { prevBtn.onclick = function () { previewArVoice(getArVoiceId()); }; }
     btns = body.querySelectorAll('[data-m-ar]');
     for (i = 0; i < btns.length; i++) {
       btns[i].onclick = function () {

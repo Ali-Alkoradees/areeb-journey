@@ -1,0 +1,35 @@
+{
+  "packs": [
+    {
+      "id": "sa_hamed",
+      "voice": "ar-SA-HamedNeural",
+      "folder": "ar_sa_hamed"
+    },
+    {
+      "id": "ae_hamdan",
+      "voice": "ar-AE-HamdanNeural",
+      "folder": "ar_ae_hamdan"
+    },
+    {
+      "id": "kw_fahed",
+      "voice": "ar-KW-FahedNeural",
+      "folder": "ar_kw_fahed"
+    },
+    {
+      "id": "sa_zariyah",
+      "voice": "ar-SA-ZariyahNeural",
+      "folder": "ar_sa_zariyah"
+    },
+    {
+      "id": "ae_fatima",
+      "voice": "ar-AE-FatimaNeural",
+      "folder": "ar_ae_fatima"
+    },
+    {
+      "id": "kw_noura",
+      "voice": "ar-KW-NouraNeural",
+      "folder": "ar_kw_noura"
+    }
+  ],
+  "ar_clip_count": 140
+}
