@@ -1,0 +1,1603 @@
+{
+  "project": "areeb-journey",
+  "total_defined": 228,
+  "total_generated": 228,
+  "clips": {
+    "ar_letter_sound_alif": {
+      "file": "audio/ar/letter_sound_alif.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "أَ",
+      "exists": true
+    },
+    "ar_letter_word_alif": {
+      "file": "audio/ar/letter_word_alif.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "أَ، كَلِمَةُ أَرْنَب.",
+      "exists": true
+    },
+    "ar_letter_name_alif": {
+      "file": "audio/ar/letter_name_alif.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ أَلِف.",
+      "exists": true
+    },
+    "ar_letter_sound_ba": {
+      "file": "audio/ar/letter_sound_ba.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "بَ",
+      "exists": true
+    },
+    "ar_letter_word_ba": {
+      "file": "audio/ar/letter_word_ba.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "بَ، كَلِمَةُ بَيْت.",
+      "exists": true
+    },
+    "ar_letter_name_ba": {
+      "file": "audio/ar/letter_name_ba.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ بَاء.",
+      "exists": true
+    },
+    "ar_letter_sound_ta": {
+      "file": "audio/ar/letter_sound_ta.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "تَ",
+      "exists": true
+    },
+    "ar_letter_word_ta": {
+      "file": "audio/ar/letter_word_ta.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "تَ، كَلِمَةُ تَاج.",
+      "exists": true
+    },
+    "ar_letter_name_ta": {
+      "file": "audio/ar/letter_name_ta.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ تَاء.",
+      "exists": true
+    },
+    "ar_letter_sound_tha": {
+      "file": "audio/ar/letter_sound_tha.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "ثَ",
+      "exists": true
+    },
+    "ar_letter_word_tha": {
+      "file": "audio/ar/letter_word_tha.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "ثَ، كَلِمَةُ ثَوْب.",
+      "exists": true
+    },
+    "ar_letter_name_tha": {
+      "file": "audio/ar/letter_name_tha.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ ثَاء.",
+      "exists": true
+    },
+    "ar_letter_sound_jim": {
+      "file": "audio/ar/letter_sound_jim.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "جَ",
+      "exists": true
+    },
+    "ar_letter_word_jim": {
+      "file": "audio/ar/letter_word_jim.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "جَ، كَلِمَةُ جَبَل.",
+      "exists": true
+    },
+    "ar_letter_name_jim": {
+      "file": "audio/ar/letter_name_jim.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ جِيم.",
+      "exists": true
+    },
+    "ar_letter_sound_ha": {
+      "file": "audio/ar/letter_sound_ha.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "حَ",
+      "exists": true
+    },
+    "ar_letter_word_ha": {
+      "file": "audio/ar/letter_word_ha.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "حَ، كَلِمَةُ حَلِيب.",
+      "exists": true
+    },
+    "ar_letter_name_ha": {
+      "file": "audio/ar/letter_name_ha.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ حَاء.",
+      "exists": true
+    },
+    "ar_letter_sound_kha": {
+      "file": "audio/ar/letter_sound_kha.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "خَ",
+      "exists": true
+    },
+    "ar_letter_word_kha": {
+      "file": "audio/ar/letter_word_kha.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "خَ، كَلِمَةُ خَيْمَة.",
+      "exists": true
+    },
+    "ar_letter_name_kha": {
+      "file": "audio/ar/letter_name_kha.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ خَاء.",
+      "exists": true
+    },
+    "ar_letter_sound_dal": {
+      "file": "audio/ar/letter_sound_dal.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "دَ",
+      "exists": true
+    },
+    "ar_letter_word_dal": {
+      "file": "audio/ar/letter_word_dal.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "دَ، كَلِمَةُ دَار.",
+      "exists": true
+    },
+    "ar_letter_name_dal": {
+      "file": "audio/ar/letter_name_dal.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ دَال.",
+      "exists": true
+    },
+    "ar_letter_sound_dhal": {
+      "file": "audio/ar/letter_sound_dhal.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "ذَ",
+      "exists": true
+    },
+    "ar_letter_word_dhal": {
+      "file": "audio/ar/letter_word_dhal.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "ذَ، كَلِمَةُ ذَهَب.",
+      "exists": true
+    },
+    "ar_letter_name_dhal": {
+      "file": "audio/ar/letter_name_dhal.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ ذَال.",
+      "exists": true
+    },
+    "ar_letter_sound_ra": {
+      "file": "audio/ar/letter_sound_ra.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "رَ",
+      "exists": true
+    },
+    "ar_letter_word_ra": {
+      "file": "audio/ar/letter_word_ra.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "رَ، كَلِمَةُ رَأْس.",
+      "exists": true
+    },
+    "ar_letter_name_ra": {
+      "file": "audio/ar/letter_name_ra.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ رَاء.",
+      "exists": true
+    },
+    "ar_letter_sound_zay": {
+      "file": "audio/ar/letter_sound_zay.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "زَ",
+      "exists": true
+    },
+    "ar_letter_word_zay": {
+      "file": "audio/ar/letter_word_zay.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "زَ، كَلِمَةُ زَهْرَة.",
+      "exists": true
+    },
+    "ar_letter_name_zay": {
+      "file": "audio/ar/letter_name_zay.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ زَاي.",
+      "exists": true
+    },
+    "ar_letter_sound_sin": {
+      "file": "audio/ar/letter_sound_sin.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "سَ",
+      "exists": true
+    },
+    "ar_letter_word_sin": {
+      "file": "audio/ar/letter_word_sin.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "سَ، كَلِمَةُ سَحَاب.",
+      "exists": true
+    },
+    "ar_letter_name_sin": {
+      "file": "audio/ar/letter_name_sin.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ سِين.",
+      "exists": true
+    },
+    "ar_letter_sound_shin": {
+      "file": "audio/ar/letter_sound_shin.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "شَ",
+      "exists": true
+    },
+    "ar_letter_word_shin": {
+      "file": "audio/ar/letter_word_shin.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "شَ، كَلِمَةُ شَجَرَة.",
+      "exists": true
+    },
+    "ar_letter_name_shin": {
+      "file": "audio/ar/letter_name_shin.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ شِين.",
+      "exists": true
+    },
+    "ar_letter_sound_sad": {
+      "file": "audio/ar/letter_sound_sad.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "صَ",
+      "exists": true
+    },
+    "ar_letter_word_sad": {
+      "file": "audio/ar/letter_word_sad.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "صَ، كَلِمَةُ صَبَاح.",
+      "exists": true
+    },
+    "ar_letter_name_sad": {
+      "file": "audio/ar/letter_name_sad.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ صَاد.",
+      "exists": true
+    },
+    "ar_letter_sound_dad": {
+      "file": "audio/ar/letter_sound_dad.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "ضَ",
+      "exists": true
+    },
+    "ar_letter_word_dad": {
+      "file": "audio/ar/letter_word_dad.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "ضَ، كَلِمَةُ ضَوْء.",
+      "exists": true
+    },
+    "ar_letter_name_dad": {
+      "file": "audio/ar/letter_name_dad.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ ضَاد.",
+      "exists": true
+    },
+    "ar_letter_sound_ta_e": {
+      "file": "audio/ar/letter_sound_ta_e.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "طَ",
+      "exists": true
+    },
+    "ar_letter_word_ta_e": {
+      "file": "audio/ar/letter_word_ta_e.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "طَ، كَلِمَةُ طَائِر.",
+      "exists": true
+    },
+    "ar_letter_name_ta_e": {
+      "file": "audio/ar/letter_name_ta_e.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ طَاء.",
+      "exists": true
+    },
+    "ar_letter_sound_zha": {
+      "file": "audio/ar/letter_sound_zha.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "ظَ",
+      "exists": true
+    },
+    "ar_letter_word_zha": {
+      "file": "audio/ar/letter_word_zha.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "ظَ، كَلِمَةُ ظَهِيرَة.",
+      "exists": true
+    },
+    "ar_letter_name_zha": {
+      "file": "audio/ar/letter_name_zha.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ ظَاء.",
+      "exists": true
+    },
+    "ar_letter_sound_ayn": {
+      "file": "audio/ar/letter_sound_ayn.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "عَ",
+      "exists": true
+    },
+    "ar_letter_word_ayn": {
+      "file": "audio/ar/letter_word_ayn.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "عَ، كَلِمَةُ عَلَم.",
+      "exists": true
+    },
+    "ar_letter_name_ayn": {
+      "file": "audio/ar/letter_name_ayn.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ عَيْن.",
+      "exists": true
+    },
+    "ar_letter_sound_ghayn": {
+      "file": "audio/ar/letter_sound_ghayn.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "غَ",
+      "exists": true
+    },
+    "ar_letter_word_ghayn": {
+      "file": "audio/ar/letter_word_ghayn.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "غَ، كَلِمَةُ غَيْمَة.",
+      "exists": true
+    },
+    "ar_letter_name_ghayn": {
+      "file": "audio/ar/letter_name_ghayn.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ غَيْن.",
+      "exists": true
+    },
+    "ar_letter_sound_fa": {
+      "file": "audio/ar/letter_sound_fa.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "فَ",
+      "exists": true
+    },
+    "ar_letter_word_fa": {
+      "file": "audio/ar/letter_word_fa.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "فَ، كَلِمَةُ فَرَس.",
+      "exists": true
+    },
+    "ar_letter_name_fa": {
+      "file": "audio/ar/letter_name_fa.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ فَاء.",
+      "exists": true
+    },
+    "ar_letter_sound_qaf": {
+      "file": "audio/ar/letter_sound_qaf.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "قَ",
+      "exists": true
+    },
+    "ar_letter_word_qaf": {
+      "file": "audio/ar/letter_word_qaf.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "قَ، كَلِمَةُ قَلَم.",
+      "exists": true
+    },
+    "ar_letter_name_qaf": {
+      "file": "audio/ar/letter_name_qaf.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ قَاف.",
+      "exists": true
+    },
+    "ar_letter_sound_kaf": {
+      "file": "audio/ar/letter_sound_kaf.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "كَ",
+      "exists": true
+    },
+    "ar_letter_word_kaf": {
+      "file": "audio/ar/letter_word_kaf.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "كَ، كَلِمَةُ كَعْبَة.",
+      "exists": true
+    },
+    "ar_letter_name_kaf": {
+      "file": "audio/ar/letter_name_kaf.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ كَاف.",
+      "exists": true
+    },
+    "ar_letter_sound_lam": {
+      "file": "audio/ar/letter_sound_lam.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "لَ",
+      "exists": true
+    },
+    "ar_letter_word_lam": {
+      "file": "audio/ar/letter_word_lam.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "لَ، كَلِمَةُ لَوْن.",
+      "exists": true
+    },
+    "ar_letter_name_lam": {
+      "file": "audio/ar/letter_name_lam.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ لَام.",
+      "exists": true
+    },
+    "ar_letter_sound_mim": {
+      "file": "audio/ar/letter_sound_mim.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "مَ",
+      "exists": true
+    },
+    "ar_letter_word_mim": {
+      "file": "audio/ar/letter_word_mim.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "مَ، كَلِمَةُ مَاء.",
+      "exists": true
+    },
+    "ar_letter_name_mim": {
+      "file": "audio/ar/letter_name_mim.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ مِيم.",
+      "exists": true
+    },
+    "ar_letter_sound_nun": {
+      "file": "audio/ar/letter_sound_nun.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "نَ",
+      "exists": true
+    },
+    "ar_letter_word_nun": {
+      "file": "audio/ar/letter_word_nun.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "نَ، كَلِمَةُ نَخْلَة.",
+      "exists": true
+    },
+    "ar_letter_name_nun": {
+      "file": "audio/ar/letter_name_nun.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ نُون.",
+      "exists": true
+    },
+    "ar_letter_sound_ha_soft": {
+      "file": "audio/ar/letter_sound_ha_soft.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "هَ",
+      "exists": true
+    },
+    "ar_letter_word_ha_soft": {
+      "file": "audio/ar/letter_word_ha_soft.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "هَ، كَلِمَةُ هَاتِف.",
+      "exists": true
+    },
+    "ar_letter_name_ha_soft": {
+      "file": "audio/ar/letter_name_ha_soft.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ هَاء.",
+      "exists": true
+    },
+    "ar_letter_sound_waw": {
+      "file": "audio/ar/letter_sound_waw.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "وَ",
+      "exists": true
+    },
+    "ar_letter_word_waw": {
+      "file": "audio/ar/letter_word_waw.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "وَ، كَلِمَةُ وَرَق.",
+      "exists": true
+    },
+    "ar_letter_name_waw": {
+      "file": "audio/ar/letter_name_waw.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ وَاو.",
+      "exists": true
+    },
+    "ar_letter_sound_ya": {
+      "file": "audio/ar/letter_sound_ya.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_sounds",
+      "text": "يَ",
+      "exists": true
+    },
+    "ar_letter_word_ya": {
+      "file": "audio/ar/letter_word_ya.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_words",
+      "text": "يَ، كَلِمَةُ يَمَامَة.",
+      "exists": true
+    },
+    "ar_letter_name_ya": {
+      "file": "audio/ar/letter_name_ya.mp3",
+      "lang": "ar",
+      "batch": "letters_ar_names",
+      "text": "حَرْفُ يَاء.",
+      "exists": true
+    },
+    "ar_num_0": {
+      "file": "audio/ar/num_0.mp3",
+      "lang": "ar",
+      "batch": "numbers_ar",
+      "text": "صِفْر",
+      "exists": true
+    },
+    "ar_num_1": {
+      "file": "audio/ar/num_1.mp3",
+      "lang": "ar",
+      "batch": "numbers_ar",
+      "text": "وَاحِد",
+      "exists": true
+    },
+    "ar_num_2": {
+      "file": "audio/ar/num_2.mp3",
+      "lang": "ar",
+      "batch": "numbers_ar",
+      "text": "اِثْنَان",
+      "exists": true
+    },
+    "ar_num_3": {
+      "file": "audio/ar/num_3.mp3",
+      "lang": "ar",
+      "batch": "numbers_ar",
+      "text": "ثَلَاثَة",
+      "exists": true
+    },
+    "ar_num_4": {
+      "file": "audio/ar/num_4.mp3",
+      "lang": "ar",
+      "batch": "numbers_ar",
+      "text": "أَرْبَعَة",
+      "exists": true
+    },
+    "ar_num_5": {
+      "file": "audio/ar/num_5.mp3",
+      "lang": "ar",
+      "batch": "numbers_ar",
+      "text": "خَمْسَة",
+      "exists": true
+    },
+    "ar_num_6": {
+      "file": "audio/ar/num_6.mp3",
+      "lang": "ar",
+      "batch": "numbers_ar",
+      "text": "سِتَّة",
+      "exists": true
+    },
+    "ar_num_7": {
+      "file": "audio/ar/num_7.mp3",
+      "lang": "ar",
+      "batch": "numbers_ar",
+      "text": "سَبْعَة",
+      "exists": true
+    },
+    "ar_num_8": {
+      "file": "audio/ar/num_8.mp3",
+      "lang": "ar",
+      "batch": "numbers_ar",
+      "text": "ثَمَانِيَة",
+      "exists": true
+    },
+    "ar_num_9": {
+      "file": "audio/ar/num_9.mp3",
+      "lang": "ar",
+      "batch": "numbers_ar",
+      "text": "تِسْعَة",
+      "exists": true
+    },
+    "ar_num_10": {
+      "file": "audio/ar/num_10.mp3",
+      "lang": "ar",
+      "batch": "numbers_ar",
+      "text": "عَشَرَة",
+      "exists": true
+    },
+    "ar_num_11": {
+      "file": "audio/ar/num_11.mp3",
+      "lang": "ar",
+      "batch": "numbers_ar",
+      "text": "أَحَدَ عَشَر",
+      "exists": true
+    },
+    "ar_num_12": {
+      "file": "audio/ar/num_12.mp3",
+      "lang": "ar",
+      "batch": "numbers_ar",
+      "text": "اِثْنَا عَشَر",
+      "exists": true
+    },
+    "ar_num_13": {
+      "file": "audio/ar/num_13.mp3",
+      "lang": "ar",
+      "batch": "numbers_ar",
+      "text": "ثَلَاثَةَ عَشَر",
+      "exists": true
+    },
+    "ar_num_14": {
+      "file": "audio/ar/num_14.mp3",
+      "lang": "ar",
+      "batch": "numbers_ar",
+      "text": "أَرْبَعَةَ عَشَر",
+      "exists": true
+    },
+    "ar_num_15": {
+      "file": "audio/ar/num_15.mp3",
+      "lang": "ar",
+      "batch": "numbers_ar",
+      "text": "خَمْسَةَ عَشَر",
+      "exists": true
+    },
+    "ar_num_16": {
+      "file": "audio/ar/num_16.mp3",
+      "lang": "ar",
+      "batch": "numbers_ar",
+      "text": "سِتَّةَ عَشَر",
+      "exists": true
+    },
+    "ar_num_17": {
+      "file": "audio/ar/num_17.mp3",
+      "lang": "ar",
+      "batch": "numbers_ar",
+      "text": "سَبْعَةَ عَشَر",
+      "exists": true
+    },
+    "ar_num_18": {
+      "file": "audio/ar/num_18.mp3",
+      "lang": "ar",
+      "batch": "numbers_ar",
+      "text": "ثَمَانِيَةَ عَشَر",
+      "exists": true
+    },
+    "ar_num_19": {
+      "file": "audio/ar/num_19.mp3",
+      "lang": "ar",
+      "batch": "numbers_ar",
+      "text": "تِسْعَةَ عَشَر",
+      "exists": true
+    },
+    "ar_num_20": {
+      "file": "audio/ar/num_20.mp3",
+      "lang": "ar",
+      "batch": "numbers_ar",
+      "text": "عِشْرُون",
+      "exists": true
+    },
+    "ar_praise_01": {
+      "file": "audio/ar/praise_01.mp3",
+      "lang": "ar",
+      "batch": "praise_ar",
+      "text": "أَحْسَنْتَ يَا أَرِيب!",
+      "exists": true
+    },
+    "ar_praise_02": {
+      "file": "audio/ar/praise_02.mp3",
+      "lang": "ar",
+      "batch": "praise_ar",
+      "text": "مُبْدِعٌ يَا بَطَلُ يَا أَرِيب!",
+      "exists": true
+    },
+    "ar_praise_03": {
+      "file": "audio/ar/praise_03.mp3",
+      "lang": "ar",
+      "batch": "praise_ar",
+      "text": "إِجَابَتُكَ صَحِيحَةٌ يَا أَرِيب!",
+      "exists": true
+    },
+    "ar_praise_04": {
+      "file": "audio/ar/praise_04.mp3",
+      "lang": "ar",
+      "batch": "praise_ar",
+      "text": "عَمَلٌ رَائِعٌ يَا أَرِيب!",
+      "exists": true
+    },
+    "ar_praise_05": {
+      "file": "audio/ar/praise_05.mp3",
+      "lang": "ar",
+      "batch": "praise_ar",
+      "text": "ذَكَاءٌ لَافِتٌ يَا أَرِيب!",
+      "exists": true
+    },
+    "ar_praise_06": {
+      "file": "audio/ar/praise_06.mp3",
+      "lang": "ar",
+      "batch": "praise_ar",
+      "text": "أَصَبْتَ يَا أَرِيب!",
+      "exists": true
+    },
+    "ar_praise_07": {
+      "file": "audio/ar/praise_07.mp3",
+      "lang": "ar",
+      "batch": "praise_ar",
+      "text": "كُلُّ نَجْمَةٍ تُنَاسِبُكَ يَا بَطَل!",
+      "exists": true
+    },
+    "ar_praise_08": {
+      "file": "audio/ar/praise_08.mp3",
+      "lang": "ar",
+      "batch": "praise_ar",
+      "text": "هَذَا تَقَدُّمٌ جَمِيلٌ يَا أَرِيب!",
+      "exists": true
+    },
+    "ar_praise_09": {
+      "file": "audio/ar/praise_09.mp3",
+      "lang": "ar",
+      "batch": "praise_ar",
+      "text": "أَنْتَ مُمَيَّزٌ يَا أَرِيب، وَاصِل!",
+      "exists": true
+    },
+    "ar_praise_10": {
+      "file": "audio/ar/praise_10.mp3",
+      "lang": "ar",
+      "batch": "praise_ar",
+      "text": "أَكْمَلْتَ التَّحَدِّيَ يَا أَرِيب!",
+      "exists": true
+    },
+    "ar_retry_01": {
+      "file": "audio/ar/retry_01.mp3",
+      "lang": "ar",
+      "batch": "retry_ar",
+      "text": "اقْتَرَبْتَ كَثِيراً يَا أَرِيب، جَرِّبْ ثَانِيَةً!",
+      "exists": true
+    },
+    "ar_retry_02": {
+      "file": "audio/ar/retry_02.mp3",
+      "lang": "ar",
+      "batch": "retry_ar",
+      "text": "لَا مُشْكِلَةَ، خُذْ وَقْتَكَ يَا بَطَل!",
+      "exists": true
+    },
+    "ar_retry_03": {
+      "file": "audio/ar/retry_03.mp3",
+      "lang": "ar",
+      "batch": "retry_ar",
+      "text": "تَأَكَّدْ مِنَ الْخِيَارَاتِ وَأَعِدِ الْمُحَاوَلَة!",
+      "exists": true
+    },
+    "ar_retry_04": {
+      "file": "audio/ar/retry_04.mp3",
+      "lang": "ar",
+      "batch": "retry_ar",
+      "text": "فُرْصَةٌ جَدِيدَةٌ يَا أَرِيب، سَتَنْجَح!",
+      "exists": true
+    },
+    "ar_retry_05": {
+      "file": "audio/ar/retry_05.mp3",
+      "lang": "ar",
+      "batch": "retry_ar",
+      "text": "أَصْغِ لِلصَّوْتِ جَيِّداً ثُمَّ اخْتَر!",
+      "exists": true
+    },
+    "ar_retry_06": {
+      "file": "audio/ar/retry_06.mp3",
+      "lang": "ar",
+      "batch": "retry_ar",
+      "text": "لِنُحَاوِلْ مَعاً مَرَّةً أُخْرَى يَا أَرِيب!",
+      "exists": true
+    },
+    "ar_prompt_welcome": {
+      "file": "audio/ar/prompt_welcome.mp3",
+      "lang": "ar",
+      "batch": "prompts_ar",
+      "text": "أَهْلاً يَا أَرِيب! هَيَّا نَتَعَلَّمُ وَنَلْعَب!",
+      "exists": true
+    },
+    "ar_prompt_choose_world": {
+      "file": "audio/ar/prompt_choose_world.mp3",
+      "lang": "ar",
+      "batch": "prompts_ar",
+      "text": "أَيَّ عَالَمٍ تَخْتَارُ الْيَوْمَ يَا أَرِيب؟",
+      "exists": true
+    },
+    "ar_prompt_find_letter": {
+      "file": "audio/ar/prompt_find_letter.mp3",
+      "lang": "ar",
+      "batch": "prompts_ar",
+      "text": "أَشِرْ إِلَى هَذَا الْحَرْفِ يَا أَرِيب!",
+      "exists": true
+    },
+    "ar_prompt_find_number": {
+      "file": "audio/ar/prompt_find_number.mp3",
+      "lang": "ar",
+      "batch": "prompts_ar",
+      "text": "ابْحَثْ عَنْ هَذَا الرَّقْمِ يَا أَرِيب!",
+      "exists": true
+    },
+    "ar_prompt_count_me": {
+      "file": "audio/ar/prompt_count_me.mp3",
+      "lang": "ar",
+      "batch": "prompts_ar",
+      "text": "دَعْنَا نَعُدُّ الْعَنَاصِرَ مَعاً!",
+      "exists": true
+    },
+    "ar_prompt_how_many": {
+      "file": "audio/ar/prompt_how_many.mp3",
+      "lang": "ar",
+      "batch": "prompts_ar",
+      "text": "كَمْ عُنْصُراً تَرَى أَمَامَكَ؟",
+      "exists": true
+    },
+    "ar_prompt_listen": {
+      "file": "audio/ar/prompt_listen.mp3",
+      "lang": "ar",
+      "batch": "prompts_ar",
+      "text": "رَكِّزْ فِي الصَّوْتِ يَا أَرِيب!",
+      "exists": true
+    },
+    "ar_prompt_plus": {
+      "file": "audio/ar/prompt_plus.mp3",
+      "lang": "ar",
+      "batch": "prompts_ar",
+      "text": "زَائِد",
+      "exists": true
+    },
+    "ar_prompt_minus": {
+      "file": "audio/ar/prompt_minus.mp3",
+      "lang": "ar",
+      "batch": "prompts_ar",
+      "text": "نَاقِص",
+      "exists": true
+    },
+    "ar_prompt_equals": {
+      "file": "audio/ar/prompt_equals.mp3",
+      "lang": "ar",
+      "batch": "prompts_ar",
+      "text": "يُسَاوِي",
+      "exists": true
+    },
+    "ar_color_red": {
+      "file": "audio/ar/color_red.mp3",
+      "lang": "ar",
+      "batch": "extras_ar",
+      "text": "أَحْمَر",
+      "exists": true
+    },
+    "ar_color_blue": {
+      "file": "audio/ar/color_blue.mp3",
+      "lang": "ar",
+      "batch": "extras_ar",
+      "text": "أَزْرَق",
+      "exists": true
+    },
+    "ar_color_green": {
+      "file": "audio/ar/color_green.mp3",
+      "lang": "ar",
+      "batch": "extras_ar",
+      "text": "أَخْضَر",
+      "exists": true
+    },
+    "ar_color_yellow": {
+      "file": "audio/ar/color_yellow.mp3",
+      "lang": "ar",
+      "batch": "extras_ar",
+      "text": "أَصْفَر",
+      "exists": true
+    },
+    "ar_color_burgundy": {
+      "file": "audio/ar/color_burgundy.mp3",
+      "lang": "ar",
+      "batch": "extras_ar",
+      "text": "عُنَّابِي",
+      "exists": true
+    },
+    "ar_shape_circle": {
+      "file": "audio/ar/shape_circle.mp3",
+      "lang": "ar",
+      "batch": "extras_ar",
+      "text": "دَائِرَة",
+      "exists": true
+    },
+    "ar_shape_square": {
+      "file": "audio/ar/shape_square.mp3",
+      "lang": "ar",
+      "batch": "extras_ar",
+      "text": "مُرَبَّع",
+      "exists": true
+    },
+    "ar_shape_triangle": {
+      "file": "audio/ar/shape_triangle.mp3",
+      "lang": "ar",
+      "batch": "extras_ar",
+      "text": "مُثَلَّث",
+      "exists": true
+    },
+    "ar_shape_star": {
+      "file": "audio/ar/shape_star.mp3",
+      "lang": "ar",
+      "batch": "extras_ar",
+      "text": "نَجْمَة",
+      "exists": true
+    },
+    "en_letter_name_a": {
+      "file": "audio/en/letter_name_a.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "A",
+      "exists": true
+    },
+    "en_letter_word_a": {
+      "file": "audio/en/letter_word_a.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "A, like Airplane.",
+      "exists": true
+    },
+    "en_letter_name_b": {
+      "file": "audio/en/letter_name_b.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "B",
+      "exists": true
+    },
+    "en_letter_word_b": {
+      "file": "audio/en/letter_word_b.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "B, like Boat.",
+      "exists": true
+    },
+    "en_letter_name_c": {
+      "file": "audio/en/letter_name_c.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "C",
+      "exists": true
+    },
+    "en_letter_word_c": {
+      "file": "audio/en/letter_word_c.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "C, like Cloud.",
+      "exists": true
+    },
+    "en_letter_name_d": {
+      "file": "audio/en/letter_name_d.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "D",
+      "exists": true
+    },
+    "en_letter_word_d": {
+      "file": "audio/en/letter_word_d.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "D, like Dolphin.",
+      "exists": true
+    },
+    "en_letter_name_e": {
+      "file": "audio/en/letter_name_e.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "E",
+      "exists": true
+    },
+    "en_letter_word_e": {
+      "file": "audio/en/letter_word_e.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "E, like Eagle.",
+      "exists": true
+    },
+    "en_letter_name_f": {
+      "file": "audio/en/letter_name_f.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "F",
+      "exists": true
+    },
+    "en_letter_word_f": {
+      "file": "audio/en/letter_word_f.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "F, like Forest.",
+      "exists": true
+    },
+    "en_letter_name_g": {
+      "file": "audio/en/letter_name_g.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "G",
+      "exists": true
+    },
+    "en_letter_word_g": {
+      "file": "audio/en/letter_word_g.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "G, like Garden.",
+      "exists": true
+    },
+    "en_letter_name_h": {
+      "file": "audio/en/letter_name_h.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "H",
+      "exists": true
+    },
+    "en_letter_word_h": {
+      "file": "audio/en/letter_word_h.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "H, like Horse.",
+      "exists": true
+    },
+    "en_letter_name_i": {
+      "file": "audio/en/letter_name_i.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "I",
+      "exists": true
+    },
+    "en_letter_word_i": {
+      "file": "audio/en/letter_word_i.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "I, like Island.",
+      "exists": true
+    },
+    "en_letter_name_j": {
+      "file": "audio/en/letter_name_j.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "J",
+      "exists": true
+    },
+    "en_letter_word_j": {
+      "file": "audio/en/letter_word_j.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "J, like Juice.",
+      "exists": true
+    },
+    "en_letter_name_k": {
+      "file": "audio/en/letter_name_k.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "K",
+      "exists": true
+    },
+    "en_letter_word_k": {
+      "file": "audio/en/letter_word_k.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "K, like Kite.",
+      "exists": true
+    },
+    "en_letter_name_l": {
+      "file": "audio/en/letter_name_l.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "L",
+      "exists": true
+    },
+    "en_letter_word_l": {
+      "file": "audio/en/letter_word_l.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "L, like Lamp.",
+      "exists": true
+    },
+    "en_letter_name_m": {
+      "file": "audio/en/letter_name_m.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "M",
+      "exists": true
+    },
+    "en_letter_word_m": {
+      "file": "audio/en/letter_word_m.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "M, like Moon.",
+      "exists": true
+    },
+    "en_letter_name_n": {
+      "file": "audio/en/letter_name_n.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "N",
+      "exists": true
+    },
+    "en_letter_word_n": {
+      "file": "audio/en/letter_word_n.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "N, like Nest.",
+      "exists": true
+    },
+    "en_letter_name_o": {
+      "file": "audio/en/letter_name_o.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "O",
+      "exists": true
+    },
+    "en_letter_word_o": {
+      "file": "audio/en/letter_word_o.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "O, like Ocean.",
+      "exists": true
+    },
+    "en_letter_name_p": {
+      "file": "audio/en/letter_name_p.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "P",
+      "exists": true
+    },
+    "en_letter_word_p": {
+      "file": "audio/en/letter_word_p.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "P, like Planet.",
+      "exists": true
+    },
+    "en_letter_name_q": {
+      "file": "audio/en/letter_name_q.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "Q",
+      "exists": true
+    },
+    "en_letter_word_q": {
+      "file": "audio/en/letter_word_q.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "Q, like Quilt.",
+      "exists": true
+    },
+    "en_letter_name_r": {
+      "file": "audio/en/letter_name_r.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "R",
+      "exists": true
+    },
+    "en_letter_word_r": {
+      "file": "audio/en/letter_word_r.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "R, like Rocket.",
+      "exists": true
+    },
+    "en_letter_name_s": {
+      "file": "audio/en/letter_name_s.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "S",
+      "exists": true
+    },
+    "en_letter_word_s": {
+      "file": "audio/en/letter_word_s.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "S, like Star.",
+      "exists": true
+    },
+    "en_letter_name_t": {
+      "file": "audio/en/letter_name_t.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "T",
+      "exists": true
+    },
+    "en_letter_word_t": {
+      "file": "audio/en/letter_word_t.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "T, like Train.",
+      "exists": true
+    },
+    "en_letter_name_u": {
+      "file": "audio/en/letter_name_u.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "U",
+      "exists": true
+    },
+    "en_letter_word_u": {
+      "file": "audio/en/letter_word_u.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "U, like Umbrella.",
+      "exists": true
+    },
+    "en_letter_name_v": {
+      "file": "audio/en/letter_name_v.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "V",
+      "exists": true
+    },
+    "en_letter_word_v": {
+      "file": "audio/en/letter_word_v.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "V, like Valley.",
+      "exists": true
+    },
+    "en_letter_name_w": {
+      "file": "audio/en/letter_name_w.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "W",
+      "exists": true
+    },
+    "en_letter_word_w": {
+      "file": "audio/en/letter_word_w.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "W, like Whale.",
+      "exists": true
+    },
+    "en_letter_name_x": {
+      "file": "audio/en/letter_name_x.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "X",
+      "exists": true
+    },
+    "en_letter_word_x": {
+      "file": "audio/en/letter_word_x.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "X, like Xylophone.",
+      "exists": true
+    },
+    "en_letter_name_y": {
+      "file": "audio/en/letter_name_y.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "Y",
+      "exists": true
+    },
+    "en_letter_word_y": {
+      "file": "audio/en/letter_word_y.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "Y, like Yacht.",
+      "exists": true
+    },
+    "en_letter_name_z": {
+      "file": "audio/en/letter_name_z.mp3",
+      "lang": "en",
+      "batch": "letters_en",
+      "text": "Z",
+      "exists": true
+    },
+    "en_letter_word_z": {
+      "file": "audio/en/letter_word_z.mp3",
+      "lang": "en",
+      "batch": "letters_en_words",
+      "text": "Z, like Zebra.",
+      "exists": true
+    },
+    "en_num_0": {
+      "file": "audio/en/num_0.mp3",
+      "lang": "en",
+      "batch": "numbers_en",
+      "text": "0",
+      "exists": true
+    },
+    "en_num_1": {
+      "file": "audio/en/num_1.mp3",
+      "lang": "en",
+      "batch": "numbers_en",
+      "text": "1",
+      "exists": true
+    },
+    "en_num_2": {
+      "file": "audio/en/num_2.mp3",
+      "lang": "en",
+      "batch": "numbers_en",
+      "text": "2",
+      "exists": true
+    },
+    "en_num_3": {
+      "file": "audio/en/num_3.mp3",
+      "lang": "en",
+      "batch": "numbers_en",
+      "text": "3",
+      "exists": true
+    },
+    "en_num_4": {
+      "file": "audio/en/num_4.mp3",
+      "lang": "en",
+      "batch": "numbers_en",
+      "text": "4",
+      "exists": true
+    },
+    "en_num_5": {
+      "file": "audio/en/num_5.mp3",
+      "lang": "en",
+      "batch": "numbers_en",
+      "text": "5",
+      "exists": true
+    },
+    "en_num_6": {
+      "file": "audio/en/num_6.mp3",
+      "lang": "en",
+      "batch": "numbers_en",
+      "text": "6",
+      "exists": true
+    },
+    "en_num_7": {
+      "file": "audio/en/num_7.mp3",
+      "lang": "en",
+      "batch": "numbers_en",
+      "text": "7",
+      "exists": true
+    },
+    "en_num_8": {
+      "file": "audio/en/num_8.mp3",
+      "lang": "en",
+      "batch": "numbers_en",
+      "text": "8",
+      "exists": true
+    },
+    "en_num_9": {
+      "file": "audio/en/num_9.mp3",
+      "lang": "en",
+      "batch": "numbers_en",
+      "text": "9",
+      "exists": true
+    },
+    "en_num_10": {
+      "file": "audio/en/num_10.mp3",
+      "lang": "en",
+      "batch": "numbers_en",
+      "text": "10",
+      "exists": true
+    },
+    "en_num_11": {
+      "file": "audio/en/num_11.mp3",
+      "lang": "en",
+      "batch": "numbers_en",
+      "text": "11",
+      "exists": true
+    },
+    "en_num_12": {
+      "file": "audio/en/num_12.mp3",
+      "lang": "en",
+      "batch": "numbers_en",
+      "text": "12",
+      "exists": true
+    },
+    "en_num_13": {
+      "file": "audio/en/num_13.mp3",
+      "lang": "en",
+      "batch": "numbers_en",
+      "text": "13",
+      "exists": true
+    },
+    "en_num_14": {
+      "file": "audio/en/num_14.mp3",
+      "lang": "en",
+      "batch": "numbers_en",
+      "text": "14",
+      "exists": true
+    },
+    "en_num_15": {
+      "file": "audio/en/num_15.mp3",
+      "lang": "en",
+      "batch": "numbers_en",
+      "text": "15",
+      "exists": true
+    },
+    "en_num_16": {
+      "file": "audio/en/num_16.mp3",
+      "lang": "en",
+      "batch": "numbers_en",
+      "text": "16",
+      "exists": true
+    },
+    "en_num_17": {
+      "file": "audio/en/num_17.mp3",
+      "lang": "en",
+      "batch": "numbers_en",
+      "text": "17",
+      "exists": true
+    },
+    "en_num_18": {
+      "file": "audio/en/num_18.mp3",
+      "lang": "en",
+      "batch": "numbers_en",
+      "text": "18",
+      "exists": true
+    },
+    "en_num_19": {
+      "file": "audio/en/num_19.mp3",
+      "lang": "en",
+      "batch": "numbers_en",
+      "text": "19",
+      "exists": true
+    },
+    "en_num_20": {
+      "file": "audio/en/num_20.mp3",
+      "lang": "en",
+      "batch": "numbers_en",
+      "text": "20",
+      "exists": true
+    },
+    "en_praise_01": {
+      "file": "audio/en/praise_01.mp3",
+      "lang": "en",
+      "batch": "praise_en",
+      "text": "Well done, Areeb!",
+      "exists": true
+    },
+    "en_praise_02": {
+      "file": "audio/en/praise_02.mp3",
+      "lang": "en",
+      "batch": "praise_en",
+      "text": "Nice work, Areeb!",
+      "exists": true
+    },
+    "en_praise_03": {
+      "file": "audio/en/praise_03.mp3",
+      "lang": "en",
+      "batch": "praise_en",
+      "text": "Way to count, Areeb!",
+      "exists": true
+    },
+    "en_praise_04": {
+      "file": "audio/en/praise_04.mp3",
+      "lang": "en",
+      "batch": "praise_en",
+      "text": "Another star for Areeb!",
+      "exists": true
+    },
+    "en_praise_05": {
+      "file": "audio/en/praise_05.mp3",
+      "lang": "en",
+      "batch": "praise_en",
+      "text": "Clever thinking, Areeb!",
+      "exists": true
+    },
+    "en_retry_01": {
+      "file": "audio/en/retry_01.mp3",
+      "lang": "en",
+      "batch": "retry_en",
+      "text": "Almost there, Areeb! Try once more.",
+      "exists": true
+    },
+    "en_retry_02": {
+      "file": "audio/en/retry_02.mp3",
+      "lang": "en",
+      "batch": "retry_en",
+      "text": "Nice effort, Areeb! Listen again.",
+      "exists": true
+    },
+    "en_retry_03": {
+      "file": "audio/en/retry_03.mp3",
+      "lang": "en",
+      "batch": "retry_en",
+      "text": "Give it another go, Areeb!",
+      "exists": true
+    },
+    "en_prompt_welcome": {
+      "file": "audio/en/prompt_welcome.mp3",
+      "lang": "en",
+      "batch": "prompts_en",
+      "text": "Hi Areeb! Ready to explore?",
+      "exists": true
+    },
+    "en_prompt_find_letter": {
+      "file": "audio/en/prompt_find_letter.mp3",
+      "lang": "en",
+      "batch": "prompts_en",
+      "text": "Spot this letter, Areeb!",
+      "exists": true
+    },
+    "en_prompt_find_number": {
+      "file": "audio/en/prompt_find_number.mp3",
+      "lang": "en",
+      "batch": "prompts_en",
+      "text": "Spot this number, Areeb!",
+      "exists": true
+    },
+    "en_prompt_count": {
+      "file": "audio/en/prompt_count.mp3",
+      "lang": "en",
+      "batch": "prompts_en",
+      "text": "Count along with me, Areeb!",
+      "exists": true
+    },
+    "en_prompt_plus": {
+      "file": "audio/en/prompt_plus.mp3",
+      "lang": "en",
+      "batch": "prompts_en",
+      "text": "plus",
+      "exists": true
+    },
+    "en_prompt_minus": {
+      "file": "audio/en/prompt_minus.mp3",
+      "lang": "en",
+      "batch": "prompts_en",
+      "text": "minus",
+      "exists": true
+    },
+    "en_prompt_equals": {
+      "file": "audio/en/prompt_equals.mp3",
+      "lang": "en",
+      "batch": "prompts_en",
+      "text": "equals",
+      "exists": true
+    }
+  }
+}
