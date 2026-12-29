@@ -894,6 +894,7 @@
 <link rel="stylesheet" href="./fonts/areeb-fonts.css">
 <link rel="stylesheet" href="./areeb-theme.css">
   <link rel="stylesheet" href="./areeb-phase2.css">
+  <link rel="stylesheet" href="./areeb-trace.css">
 </head>
 <body class="world-cars theme-day">
 <div class="app-shell">
@@ -3587,6 +3588,7 @@
   var LAST_PT = null;
 
   function drawGuideGlyph(ctx, w, h, glyph) {
+    if (window.AREEB_TRACE && window.AREEB_TRACE.drawGuide) { var _wid = (typeof STATE !== "undefined" && STATE && STATE.settings) ? STATE.settings.world : ""; window.AREEB_TRACE.drawGuide(ctx, w, h, glyph, null, _wid); return; }
     ctx.save();
     ctx.fillStyle = '#e2e8f0';
     ctx.font = 'bold ' + Math.floor(h * 0.72) + 'px Tajawal, Arial, sans-serif';
@@ -3601,6 +3603,7 @@
   }
 
   function clearTraceCanvas(targetRole) {
+    if (window.AREEB_TRACE && window.AREEB_TRACE.resetCanvas) { window.AREEB_TRACE.resetCanvas(targetRole); }
     var ids = targetRole ? ['traceCanvas_' + targetRole] : ['traceCanvas_tv', 'traceCanvas_pad'];
     for (var i = 0; i < ids.length; i++) {
       var c = byId(ids[i]);
@@ -3651,8 +3654,40 @@
     var c = byId(canvasId);
     if (!c || !c.getContext || !CURRENT_ACT) { return; }
     var ctx = c.getContext('2d');
-    ctx.clearRect(0, 0, c.width, c.height);
-    drawGuideGlyph(ctx, c.width, c.height, CURRENT_ACT.glyph || 'أ');
+    var glyph = CURRENT_ACT.glyph || 'أ';
+    var lang = CURRENT_ACT.lang || ((CURRENT_ACT.dir === 'ltr') ? 'en' : 'ar');
+    var worldId = (typeof STATE !== 'undefined' && STATE && STATE.settings) ? STATE.settings.world : '';
+    var traceSession = null;
+
+    if (window.AREEB_TRACE && window.AREEB_TRACE.createSession) {
+      traceSession = window.AREEB_TRACE.createSession(c, {
+        glyph: glyph, lang: lang, worldId: worldId, showHud: true
+      });
+    } else {
+      ctx.clearRect(0, 0, c.width, c.height);
+      drawGuideGlyph(ctx, c.width, c.height, glyph);
+    }
+
+    function sendSegment(x0, y0, x1, y1) {
+      if (!syncToTv) { return; }
+      var nx0 = Math.round((x0 / c.width) * 1000) / 1000;
+      var ny0 = Math.round((y0 / c.height) * 1000) / 1000;
+      var nx1 = Math.round((x1 / c.width) * 1000) / 1000;
+      var ny1 = Math.round((y1 / c.height) * 1000) / 1000;
+      var strokeMsg = { type: 'STROKE', x0: nx0, y0: ny0, x1: nx1, y1: ny1 };
+      if (MODE === 'dual') {
+        drawRemoteStroke(strokeMsg);
+      } else if (PEER_CONNECTED) {
+        if (ACTIVE_TRANSPORT === 'peerjs') {
+          sendPeer(strokeMsg);
+        } else {
+          STROKE_BUF.push({ x0: nx0, y0: ny0, x1: nx1, y1: ny1 });
+          if (!TIMERS.strokeFlush) {
+            TIMERS.strokeFlush = setTimeout(flushStrokeBuffer, 180);
+          }
+        }
+      }
+    }
 
     function getPos(ev) {
       var rect = c.getBoundingClientRect();
@@ -3671,59 +3706,58 @@
     }
     function start(ev) {
       if (ev.preventDefault) { ev.preventDefault(); }
+      if (ANIM_TIMER) { clearInterval(ANIM_TIMER); ANIM_TIMER = null; }
       TRACE_DRAWING = true;
       LAST_PT = getPos(ev);
+      if (traceSession) {
+        var res = traceSession.onStart(LAST_PT);
+        if (res && res.isDot && res.hit) {
+          sendSegment(LAST_PT.x, LAST_PT.y, LAST_PT.x + 1, LAST_PT.y);
+        }
+      }
     }
     function move(ev) {
       if (!TRACE_DRAWING) { return; }
       if (ev.preventDefault) { ev.preventDefault(); }
       var pt = getPos(ev);
       if (LAST_PT) {
-        ctx.save();
-        ctx.strokeStyle = '#2563eb';
-        ctx.lineWidth = 14;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.beginPath();
-        ctx.moveTo(LAST_PT.x, LAST_PT.y);
-        ctx.lineTo(pt.x, pt.y);
-        ctx.stroke();
-        ctx.restore();
-        if (syncToTv) {
-          var nx0 = Math.round((LAST_PT.x / c.width) * 1000) / 1000;
-          var ny0 = Math.round((LAST_PT.y / c.height) * 1000) / 1000;
-          var nx1 = Math.round((pt.x / c.width) * 1000) / 1000;
-          var ny1 = Math.round((pt.y / c.height) * 1000) / 1000;
-          var strokeMsg = { type: 'STROKE', x0: nx0, y0: ny0, x1: nx1, y1: ny1 };
-          if (MODE === 'dual') {
-            drawRemoteStroke(strokeMsg);
-          } else if (PEER_CONNECTED) {
-            if (ACTIVE_TRANSPORT === 'peerjs') {
-              sendPeer(strokeMsg);
-            } else {
-              STROKE_BUF.push({ x0: nx0, y0: ny0, x1: nx1, y1: ny1 });
-              if (!TIMERS.strokeFlush) {
-                TIMERS.strokeFlush = setTimeout(flushStrokeBuffer, 180);
-              }
-            }
-          }
+        if (traceSession) {
+          traceSession.onMove(pt);
+        } else {
+          ctx.save();
+          ctx.strokeStyle = '#2563eb';
+          ctx.lineWidth = 14;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(LAST_PT.x, LAST_PT.y);
+          ctx.lineTo(pt.x, pt.y);
+          ctx.stroke();
+          ctx.restore();
         }
+        sendSegment(LAST_PT.x, LAST_PT.y, pt.x, pt.y);
       }
       LAST_PT = pt;
     }
     function end() {
       TRACE_DRAWING = false;
       LAST_PT = null;
+      if (traceSession) { traceSession.onEnd(); }
       if (syncToTv && STROKE_BUF.length > 0 && PEER_CONNECTED && ACTIVE_TRANSPORT !== 'peerjs') {
         flushStrokeBuffer();
       }
     }
+    if (window._areebTraceUpFn) {
+      window.removeEventListener('mouseup', window._areebTraceUpFn, false);
+    }
+    window._areebTraceUpFn = end;
     c.onmousedown = start;
     c.onmousemove = move;
     window.addEventListener('mouseup', end, false);
     c.ontouchstart = start;
     c.ontouchmove = move;
     c.ontouchend = end;
+    c.ontouchcancel = end;
   }
 
   /* Animated guide dot for TV air-tracing */
@@ -3732,29 +3766,59 @@
     if (ANIM_TIMER) { clearInterval(ANIM_TIMER); ANIM_TIMER = null; }
     var c = byId(canvasId);
     if (!c || !c.getContext) { return; }
+    if (c._areebTraceSession && c._areebTraceSession.playHint) {
+      c._areebTraceSession.playHint();
+      return;
+    }
     var ctx = c.getContext('2d');
+    var glyph = (CURRENT_ACT && CURRENT_ACT.glyph) ? CURRENT_ACT.glyph : 'أ';
+    var baseImg = null;
+    try { baseImg = ctx.getImageData(0, 0, c.width, c.height); } catch (e) { baseImg = null; }
+    var useReal = !!(window.AREEB_TRACE && window.AREEB_TRACE.getAnimPoint);
+    var strokesN = (useReal && window.AREEB_TRACE.getStrokeCount) ? Math.max(1, window.AREEB_TRACE.getStrokeCount(glyph)) : 1;
     var step = 0;
-    var totalSteps = 22;
+    var totalSteps = Math.max(36, strokesN * 28);
     ANIM_TIMER = setInterval(function () {
       var cur = byId(canvasId);
       if (!cur || !CURRENT_ACT || CURRENT_ACT.kind !== 'trace') {
         clearInterval(ANIM_TIMER); ANIM_TIMER = null; return;
       }
       var p = step / totalSteps;
-      var x = (dir === 'rtl') ? (c.width * 0.78 - p * c.width * 0.56) : (c.width * 0.22 + p * c.width * 0.56);
-      var y = c.height * 0.45 + Math.sin(p * Math.PI * 2) * 32;
-      ctx.save();
-      ctx.fillStyle = 'rgba(250, 204, 21, 0.9)';
-      ctx.beginPath();
-      ctx.arc(x, y, 10, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
+      if (baseImg) { ctx.putImageData(baseImg, 0, 0); }
+      if (useReal) {
+        var ti, tp, tpt;
+        for (ti = 5; ti >= 1; ti--) {
+          tp = p - ti * 0.018;
+          if (tp >= 0) {
+            tpt = window.AREEB_TRACE.getAnimPoint(glyph, c.width, c.height, tp);
+            if (tpt.drawing) {
+              ctx.save();
+              ctx.fillStyle = 'rgba(250, 204, 21, ' + (0.55 - ti * 0.09).toFixed(2) + ')';
+              ctx.beginPath(); ctx.arc(tpt.x, tpt.y, Math.max(4, 11 - ti * 1.4), 0, Math.PI * 2); ctx.fill();
+              ctx.restore();
+            }
+          }
+        }
+        var pt = window.AREEB_TRACE.getAnimPoint(glyph, c.width, c.height, p);
+        ctx.save();
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.isDot ? 14 : 11, 0, Math.PI * 2); ctx.fill();
+        ctx.lineWidth = 3; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+        ctx.restore();
+      } else {
+        var x = (dir === 'rtl') ? (c.width * 0.78 - p * c.width * 0.56) : (c.width * 0.22 + p * c.width * 0.56);
+        var y = c.height * 0.45 + Math.sin(p * Math.PI * 2) * 32;
+        ctx.save();
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.9)';
+        ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
       step++;
       if (step > totalSteps) {
-        clearInterval(ANIM_TIMER);
-        ANIM_TIMER = null;
+        if (baseImg) { ctx.putImageData(baseImg, 0, 0); }
+        clearInterval(ANIM_TIMER); ANIM_TIMER = null;
       }
-    }, 65);
+    }, 45);
   }
 
   /* ---------- 10. UI Rendering Helpers ---------- */
@@ -4995,5 +5059,6 @@
 })();
 </script>
   <script src="./areeb-phase2.js"></script>
+<script src="./areeb-trace.js"></script>
 </body>
 </html>

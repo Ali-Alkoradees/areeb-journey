@@ -1,4 +1,4 @@
-const CACHE_NAME = 'areeb-journey-v4';
+const CACHE_NAME = 'areeb-journey-v5';
 const AUDIO_CACHE = 'areeb-audio-v1';
 const APP_ASSETS = [
   './',
@@ -8,7 +8,9 @@ const APP_ASSETS = [
   './fonts/areeb-fonts.css',
   './areeb-theme.css',
   './areeb-phase2.css',
-  './areeb-phase2.js'
+  './areeb-phase2.js',
+  './areeb-trace.css',
+  './areeb-trace.js'
 ];
 
 self.addEventListener('install', (event) => {
