@@ -1665,7 +1665,7 @@
       audioRoute: 'both',     /* tv | pad | both */
       sfxEnabled: true,
       ttsEnabled: true,
-      localMp3Enabled: false, /* User turns on after uploading audio/ folder in Batch 3 */
+      localMp3Enabled: true, /* Enabled automatically for local ./audio/ MP3 batch */
       masteredAr: {},
       masteredEn: {},
       masteredMath: {}
@@ -1730,7 +1730,17 @@
   function loadStateFromStorage(cb) {
     var done = false;
     function finish() {
-      if (!done) { done = true; if (cb) { cb(); } }
+      if (!done) {
+        done = true;
+        try {
+          if (window.localStorage && !window.localStorage.getItem('areeb_mp3_auto_v1')) {
+            STATE.settings.localMp3Enabled = true;
+            window.localStorage.setItem('areeb_mp3_auto_v1', '1');
+            saveState();
+          }
+        } catch (e) {}
+        if (cb) { cb(); }
+      }
     }
     /* Always read localStorage first as instant backup */
     try {
@@ -1976,39 +1986,73 @@
     }
   }
 
+  var AR_LETTER_MP3_MAP = {
+    d: 'letter_sound_dal', r: 'letter_sound_ra', b: 'letter_sound_ba', a: 'letter_sound_alif',
+    m: 'letter_sound_mim', l: 'letter_sound_lam', s: 'letter_sound_sin', n: 'letter_sound_nun',
+    t: 'letter_sound_ta', k: 'letter_sound_kaf', ain: 'letter_sound_ayn', f: 'letter_sound_fa',
+    w: 'letter_sound_waw', y: 'letter_sound_ya', h: 'letter_sound_ha_soft', j: 'letter_sound_jim',
+    ha: 'letter_sound_ha', kh: 'letter_sound_kha', dh: 'letter_sound_dhal', z: 'letter_sound_zay',
+    sh: 'letter_sound_shin', sad: 'letter_sound_sad', dad: 'letter_sound_dad', ta: 'letter_sound_ta_e',
+    zha: 'letter_sound_zha', gh: 'letter_sound_ghayn', q: 'letter_sound_qaf', th: 'letter_sound_tha'
+  };
+
+  function pickRandomMp3Key(prefix, max) {
+    var n = Math.floor(Math.random() * max) + 1;
+    return prefix + (n < 10 ? '0' + n : String(n));
+  }
+
+  function resolveLocalMp3Key(key, lang) {
+    if (!key) { return ''; }
+    if (lang.indexOf('en') === 0) {
+      if (key.indexOf('en_') === 0 && key.length === 4) {
+        return 'letter_name_' + key.slice(3);
+      }
+      return key;
+    }
+    if (key.indexOf('ar_') === 0) {
+      var id = key.slice(3);
+      if (AR_LETTER_MP3_MAP[id]) { return AR_LETTER_MP3_MAP[id]; }
+    }
+    return key;
+  }
+
   function speakLocal(opts) {
     /* opts: { text, lang, mp3Key, parentKey } */
     if (!opts) { return; }
     var lang = opts.lang || 'ar-SA';
     var text = opts.text || '';
 
+    function tryParentOrFallback() {
+      if (opts.parentKey && CUSTOM_AUDIO_CACHE[opts.parentKey]) {
+        DIAG.lastSpeechNote = 'صوت الوالدين: ' + opts.parentKey;
+        playUrlAudio(CUSTOM_AUDIO_CACHE[opts.parentKey], function () {
+          speakFallbackLayer(text, lang);
+        });
+        return;
+      }
+      speakFallbackLayer(text, lang);
+    }
+
+    function tryLocalFolderOrNext() {
+      if (opts.mp3Key && STATE.settings.localMp3Enabled) {
+        var folder = (lang.indexOf('en') === 0) ? 'en' : 'ar';
+        var resolvedKey = resolveLocalMp3Key(opts.mp3Key, lang);
+        var path = './audio/' + folder + '/' + resolvedKey + '.mp3';
+        DIAG.lastSpeechNote = 'MP3 محلي: ' + path;
+        playUrlAudio(path, tryParentOrFallback);
+        return;
+      }
+      tryParentOrFallback();
+    }
+
     /* Layer 1A: Imported MP3 in IndexedDB */
     if (opts.mp3Key && IMPORTED_MP3_CACHE[opts.mp3Key]) {
       DIAG.lastSpeechNote = 'MP3 مستورد: ' + opts.mp3Key;
-      playUrlAudio(IMPORTED_MP3_CACHE[opts.mp3Key], function () {
-        speakFallbackLayer(text, lang);
-      });
+      playUrlAudio(IMPORTED_MP3_CACHE[opts.mp3Key], tryLocalFolderOrNext);
       return;
     }
-    /* Layer 1B: Local ./audio/ folder (only if parent enabled toggle) */
-    if (opts.mp3Key && STATE.settings.localMp3Enabled) {
-      var folder = (lang.indexOf('en') === 0) ? 'en' : 'ar';
-      var path = './audio/' + folder + '/' + opts.mp3Key + '.mp3';
-      DIAG.lastSpeechNote = 'MP3 محلي: ' + path;
-      playUrlAudio(path, function () {
-        speakFallbackLayer(text, lang);
-      });
-      return;
-    }
-    /* Layer 2: Parent custom recorded/uploaded clip */
-    if (opts.parentKey && CUSTOM_AUDIO_CACHE[opts.parentKey]) {
-      DIAG.lastSpeechNote = 'صوت الوالدين: ' + opts.parentKey;
-      playUrlAudio(CUSTOM_AUDIO_CACHE[opts.parentKey], function () {
-        speakFallbackLayer(text, lang);
-      });
-      return;
-    }
-    speakFallbackLayer(text, lang);
+    /* Layer 1B -> Layer 2 -> Layer 3 */
+    tryLocalFolderOrNext();
   }
 
   function speakFallbackLayer(text, lang) {
@@ -2055,7 +2099,7 @@
   function testAudioNow() {
     unlockAudio();
     playSfx('ok');
-    speakLocal({ text: 'أَهْلاً يَا أَرِيبْ! الصَّوْتُ يَعْمَلُ بِشَكْلٍ رَائِعْ.', lang: 'ar-SA', parentKey: 'welcome' });
+    speakLocal({ text: 'أَهْلاً يَا أَرِيبْ! الصَّوْتُ يَعْمَلُ بِشَكْلٍ رَائِعْ.', lang: 'ar-SA', mp3Key: 'prompt_welcome', parentKey: 'welcome' });
     setTimeout(function () {
       var note = 'تم تشغيل النغمة الموسيقية | أصوات عربية بالجهاز: ' + fmtNum(DIAG.arVoices);
       if (DIAG.arVoices === 0) {
@@ -3081,7 +3125,7 @@
       title: 'English Phonics Sound',
       hero: target.u + ' ' + target.l,
       prompt: 'Areeb, which picture starts with the sound /' + target.ph + '/?',
-      speakOpts: { text: 'Areeb, find the picture for ' + target.word, lang: 'en-US', mp3Key: 'en_' + target.id },
+      speakOpts: { text: 'Areeb, find the picture for ' + target.word, lang: 'en-US', mp3Key: 'letter_word_' + target.id },
       answer: target.id,
       options: opts
     };
@@ -3172,7 +3216,7 @@
       prompt: (n > 10)
         ? 'يا أريب، لدينا ١٠ كاملة في الإطار الأول، كم المجموع الكلي؟'
         : 'يا أريب، كم ' + world.itemEmoji + ' في الإطار؟',
-      speakOpts: { text: 'يَا أَرِيبْ، كَمْ عَدَدُ الأَشْيَاءِ؟', lang: 'ar-SA', mp3Key: 'num_' + n },
+      speakOpts: { text: 'يَا أَرِيبْ، كَمْ عَدَدُ الأَشْيَاءِ؟', lang: 'ar-SA', mp3Key: 'prompt_how_many' },
       answer: String(n),
       options: makeNumOptions(n, 20)
     };
@@ -3191,7 +3235,7 @@
       missIdx: missIdx,
       title: 'خط الأعداد حتى ٢٠',
       prompt: 'يا أريب، ما الرقمُ المفقودُ في خط الأعداد؟',
-      speakOpts: { text: 'مَا الرَّقْمُ المَفْقُودُ يَا أَرِيبْ؟', lang: 'ar-SA', mp3Key: 'num_' + ans },
+      speakOpts: { text: 'مَا الرَّقْمُ المَفْقُودُ يَا أَرِيبْ؟', lang: 'ar-SA', mp3Key: 'prompt_find_number' },
       answer: String(ans),
       options: makeNumOptions(ans, 20)
     };
@@ -3348,6 +3392,7 @@
       triggerSpeak({
         text: praise,
         lang: (CURRENT_ACT.lang === 'en') ? 'en-US' : 'ar-SA',
+        mp3Key: (CURRENT_ACT.lang === 'en') ? pickRandomMp3Key('praise_', 5) : pickRandomMp3Key('praise_', 10),
         parentKey: (CURRENT_ACT.lang === 'en') ? '' : 'praise'
       }, 'ok');
       if (MODE === 'tv' && PEER_CONNECTED) {
@@ -3365,6 +3410,7 @@
       triggerSpeak({
         text: nudge,
         lang: (CURRENT_ACT.lang === 'en') ? 'en-US' : 'ar-SA',
+        mp3Key: (CURRENT_ACT.lang === 'en') ? pickRandomMp3Key('retry_', 3) : pickRandomMp3Key('retry_', 6),
         parentKey: (CURRENT_ACT.lang === 'en') ? '' : 'nudge'
       }, 'nudge');
       if (MODE === 'tv' && PEER_CONNECTED) {
@@ -3394,7 +3440,7 @@
           ? 'Awesome, Areeb! You spelled ' + CURRENT_ACT.word + '!'
           : 'رائعٌ يا أريب! ركّبتَ كلمةَ ' + CURRENT_ACT.word + ' بنجاح!';
         FEEDBACK = { text: '🌟 ' + msg, kind: 'ok' };
-        triggerSpeak({ text: msg, lang: (CURRENT_ACT.lang === 'en') ? 'en-US' : 'ar-SA', parentKey: 'praise' }, 'ok');
+        triggerSpeak({ text: msg, lang: (CURRENT_ACT.lang === 'en') ? 'en-US' : 'ar-SA', mp3Key: (CURRENT_ACT.lang === 'en') ? pickRandomMp3Key('praise_', 5) : pickRandomMp3Key('praise_', 10), parentKey: 'praise' }, 'ok');
         renderApp();
         setTimeout(function () { nextActivity(); }, 2000);
         return;
@@ -3429,7 +3475,7 @@
       ? 'Great tracing, Areeb!'
       : 'تتبّعٌ دقيقٌ وجميلٌ يا أريب!';
     FEEDBACK = { text: '🌟 ' + msg, kind: 'ok' };
-    triggerSpeak({ text: msg, lang: (CURRENT_ACT.lang === 'en') ? 'en-US' : 'ar-SA', parentKey: 'praise' }, 'ok');
+    triggerSpeak({ text: msg, lang: (CURRENT_ACT.lang === 'en') ? 'en-US' : 'ar-SA', mp3Key: (CURRENT_ACT.lang === 'en') ? pickRandomMp3Key('praise_', 5) : pickRandomMp3Key('praise_', 10), parentKey: 'praise' }, 'ok');
     renderApp();
     setTimeout(function () { nextActivity(); }, 1600);
   }
@@ -3453,6 +3499,7 @@
       triggerSpeak({
         text: 'أَحْسَنْتَ يَا أَرِيبْ! فَتَحْتَ صُنْدُوقَ الكَنْزِ وَرَبِحْتَ مُلْصَقاً جَدِيداً!',
         lang: 'ar-SA',
+        mp3Key: 'praise_10',
         parentKey: 'complete'
       }, 'fanfare');
     } else {

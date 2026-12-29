@@ -994,7 +994,7 @@
       "file": "audio/en/letter_word_a.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "A, like Airplane.",
+      "text": "A is for Apple.",
       "exists": true
     },
     "en_letter_name_b": {
@@ -1008,7 +1008,7 @@
       "file": "audio/en/letter_word_b.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "B, like Boat.",
+      "text": "B is for Bus.",
       "exists": true
     },
     "en_letter_name_c": {
@@ -1022,7 +1022,7 @@
       "file": "audio/en/letter_word_c.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "C, like Cloud.",
+      "text": "C is for Car.",
       "exists": true
     },
     "en_letter_name_d": {
@@ -1036,7 +1036,7 @@
       "file": "audio/en/letter_word_d.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "D, like Dolphin.",
+      "text": "D is for Duck.",
       "exists": true
     },
     "en_letter_name_e": {
@@ -1050,7 +1050,7 @@
       "file": "audio/en/letter_word_e.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "E, like Eagle.",
+      "text": "E is for Egg.",
       "exists": true
     },
     "en_letter_name_f": {
@@ -1064,7 +1064,7 @@
       "file": "audio/en/letter_word_f.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "F, like Forest.",
+      "text": "F is for Fish.",
       "exists": true
     },
     "en_letter_name_g": {
@@ -1078,7 +1078,7 @@
       "file": "audio/en/letter_word_g.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "G, like Garden.",
+      "text": "G is for Gift.",
       "exists": true
     },
     "en_letter_name_h": {
@@ -1092,7 +1092,7 @@
       "file": "audio/en/letter_word_h.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "H, like Horse.",
+      "text": "H is for House.",
       "exists": true
     },
     "en_letter_name_i": {
@@ -1106,7 +1106,7 @@
       "file": "audio/en/letter_word_i.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "I, like Island.",
+      "text": "I is for Igloo.",
       "exists": true
     },
     "en_letter_name_j": {
@@ -1120,7 +1120,7 @@
       "file": "audio/en/letter_word_j.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "J, like Juice.",
+      "text": "J is for Juice.",
       "exists": true
     },
     "en_letter_name_k": {
@@ -1134,7 +1134,7 @@
       "file": "audio/en/letter_word_k.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "K, like Kite.",
+      "text": "K is for Kite.",
       "exists": true
     },
     "en_letter_name_l": {
@@ -1148,7 +1148,7 @@
       "file": "audio/en/letter_word_l.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "L, like Lamp.",
+      "text": "L is for Lion.",
       "exists": true
     },
     "en_letter_name_m": {
@@ -1162,7 +1162,7 @@
       "file": "audio/en/letter_word_m.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "M, like Moon.",
+      "text": "M is for Moon.",
       "exists": true
     },
     "en_letter_name_n": {
@@ -1176,7 +1176,7 @@
       "file": "audio/en/letter_word_n.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "N, like Nest.",
+      "text": "N is for Nose.",
       "exists": true
     },
     "en_letter_name_o": {
@@ -1190,7 +1190,7 @@
       "file": "audio/en/letter_word_o.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "O, like Ocean.",
+      "text": "O is for Orange.",
       "exists": true
     },
     "en_letter_name_p": {
@@ -1204,7 +1204,7 @@
       "file": "audio/en/letter_word_p.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "P, like Planet.",
+      "text": "P is for Pizza.",
       "exists": true
     },
     "en_letter_name_q": {
@@ -1218,7 +1218,7 @@
       "file": "audio/en/letter_word_q.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "Q, like Quilt.",
+      "text": "Q is for Queen.",
       "exists": true
     },
     "en_letter_name_r": {
@@ -1232,7 +1232,7 @@
       "file": "audio/en/letter_word_r.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "R, like Rocket.",
+      "text": "R is for Rocket.",
       "exists": true
     },
     "en_letter_name_s": {
@@ -1246,7 +1246,7 @@
       "file": "audio/en/letter_word_s.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "S, like Star.",
+      "text": "S is for Sun.",
       "exists": true
     },
     "en_letter_name_t": {
@@ -1260,7 +1260,7 @@
       "file": "audio/en/letter_word_t.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "T, like Train.",
+      "text": "T is for Tiger.",
       "exists": true
     },
     "en_letter_name_u": {
@@ -1274,7 +1274,7 @@
       "file": "audio/en/letter_word_u.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "U, like Umbrella.",
+      "text": "U is for Umbrella.",
       "exists": true
     },
     "en_letter_name_v": {
@@ -1288,7 +1288,7 @@
       "file": "audio/en/letter_word_v.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "V, like Valley.",
+      "text": "V is for Van.",
       "exists": true
     },
     "en_letter_name_w": {
@@ -1302,7 +1302,7 @@
       "file": "audio/en/letter_word_w.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "W, like Whale.",
+      "text": "W is for Whale.",
       "exists": true
     },
     "en_letter_name_x": {
@@ -1316,7 +1316,7 @@
       "file": "audio/en/letter_word_x.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "X, like Xylophone.",
+      "text": "X is in Box.",
       "exists": true
     },
     "en_letter_name_y": {
@@ -1330,7 +1330,7 @@
       "file": "audio/en/letter_word_y.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "Y, like Yacht.",
+      "text": "Y is for Yo-yo.",
       "exists": true
     },
     "en_letter_name_z": {
@@ -1344,7 +1344,7 @@
       "file": "audio/en/letter_word_z.mp3",
       "lang": "en",
       "batch": "letters_en_words",
-      "text": "Z, like Zebra.",
+      "text": "Z is for Zebra.",
       "exists": true
     },
     "en_num_0": {
