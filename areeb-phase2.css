@@ -1,0 +1,564 @@
+/* =====================================================================
+   رحلة أريب — المرحلة 2: الشخصية المرافقة، مسار التقدّم، لوحة التتبع،
+   صندوق الكنز المتحرك، ورسوم ملصقات العوالم الـ 24 (SVG)
+   متوافق مع Dansat Android TV / TV Bro (Chrome 83) و iPad Safari
+   ===================================================================== */
+
+/* ---------- 1) أيقونة الشريط العلوي (SVG) ---------- */
+.brand-icon.p2-brand-svg {
+  width: 54px;
+  height: 54px;
+  line-height: 0;
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+.brand-icon.p2-brand-svg svg {
+  width: 54px;
+  height: 54px;
+  display: block;
+}
+
+/* ---------- 2) حركات المرحلة 2 (transform + opacity فقط) ---------- */
+@-webkit-keyframes p2Blink {
+  0%, 92%, 100% { -webkit-transform: scaleY(1); transform: scaleY(1); }
+  96% { -webkit-transform: scaleY(0.12); transform: scaleY(0.12); }
+}
+@keyframes p2Blink {
+  0%, 92%, 100% { -webkit-transform: scaleY(1); transform: scaleY(1); }
+  96% { -webkit-transform: scaleY(0.12); transform: scaleY(0.12); }
+}
+
+@-webkit-keyframes p2HappyBounce {
+  0%, 100% { -webkit-transform: translateY(0) scale(1); transform: translateY(0) scale(1); }
+  30% { -webkit-transform: translateY(-10px) scale(1.06); transform: translateY(-10px) scale(1.06); }
+  60% { -webkit-transform: translateY(-3px) scale(1.02); transform: translateY(-3px) scale(1.02); }
+}
+@keyframes p2HappyBounce {
+  0%, 100% { -webkit-transform: translateY(0) scale(1); transform: translateY(0) scale(1); }
+  30% { -webkit-transform: translateY(-10px) scale(1.06); transform: translateY(-10px) scale(1.06); }
+  60% { -webkit-transform: translateY(-3px) scale(1.02); transform: translateY(-3px) scale(1.02); }
+}
+
+@-webkit-keyframes p2EncourageTilt {
+  0%, 100% { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
+  25% { -webkit-transform: rotate(-6deg); transform: rotate(-6deg); }
+  75% { -webkit-transform: rotate(6deg); transform: rotate(6deg); }
+}
+@keyframes p2EncourageTilt {
+  0%, 100% { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
+  25% { -webkit-transform: rotate(-6deg); transform: rotate(-6deg); }
+  75% { -webkit-transform: rotate(6deg); transform: rotate(6deg); }
+}
+
+@-webkit-keyframes p2Bob {
+  0%, 100% { -webkit-transform: translateY(0); transform: translateY(0); }
+  50% { -webkit-transform: translateY(-4px); transform: translateY(-4px); }
+}
+@keyframes p2Bob {
+  0%, 100% { -webkit-transform: translateY(0); transform: translateY(0); }
+  50% { -webkit-transform: translateY(-4px); transform: translateY(-4px); }
+}
+
+@-webkit-keyframes p2StartPulse {
+  0%, 100% { -webkit-transform: scale(1); transform: scale(1); opacity: 1; }
+  50% { -webkit-transform: scale(1.18); transform: scale(1.18); opacity: 0.85; }
+}
+@keyframes p2StartPulse {
+  0%, 100% { -webkit-transform: scale(1); transform: scale(1); opacity: 1; }
+  50% { -webkit-transform: scale(1.18); transform: scale(1.18); opacity: 0.85; }
+}
+
+@-webkit-keyframes p2SpinSlow {
+  0% { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
+  100% { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
+}
+@keyframes p2SpinSlow {
+  0% { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
+  100% { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
+}
+
+@-webkit-keyframes p2ChestOpen {
+  0% { -webkit-transform: scale(0.85) translateY(8px); transform: scale(0.85) translateY(8px); opacity: 0; }
+  55% { -webkit-transform: scale(1.06) translateY(-4px); transform: scale(1.06) translateY(-4px); opacity: 1; }
+  100% { -webkit-transform: scale(1) translateY(0); transform: scale(1) translateY(0); opacity: 1; }
+}
+@keyframes p2ChestOpen {
+  0% { -webkit-transform: scale(0.85) translateY(8px); transform: scale(0.85) translateY(8px); opacity: 0; }
+  55% { -webkit-transform: scale(1.06) translateY(-4px); transform: scale(1.06) translateY(-4px); opacity: 1; }
+  100% { -webkit-transform: scale(1) translateY(0); transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@-webkit-keyframes p2LidPop {
+  0%, 100% { -webkit-transform: rotate(-16deg) translateY(-2px); transform: rotate(-16deg) translateY(-2px); }
+  50% { -webkit-transform: rotate(-23deg) translateY(-5px); transform: rotate(-23deg) translateY(-5px); }
+}
+@keyframes p2LidPop {
+  0%, 100% { -webkit-transform: rotate(-16deg) translateY(-2px); transform: rotate(-16deg) translateY(-2px); }
+  50% { -webkit-transform: rotate(-23deg) translateY(-5px); transform: rotate(-23deg) translateY(-5px); }
+}
+
+@-webkit-keyframes p2ConfettiFall {
+  0% { -webkit-transform: translateY(-20px) rotate(0deg) scale(0.6); transform: translateY(-20px) rotate(0deg) scale(0.6); opacity: 0; }
+  18% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { -webkit-transform: translateY(150px) rotate(320deg) scale(1); transform: translateY(150px) rotate(320deg) scale(1); opacity: 0; }
+}
+@keyframes p2ConfettiFall {
+  0% { -webkit-transform: translateY(-20px) rotate(0deg) scale(0.6); transform: translateY(-20px) rotate(0deg) scale(0.6); opacity: 0; }
+  18% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { -webkit-transform: translateY(150px) rotate(320deg) scale(1); transform: translateY(150px) rotate(320deg) scale(1); opacity: 0; }
+}
+
+@-webkit-keyframes p2BurstUp {
+  0% { -webkit-transform: translate(0, 0) scale(0.4); transform: translate(0, 0) scale(0.4); opacity: 0; }
+  25% { opacity: 1; }
+  100% { -webkit-transform: translate(var(--tx, 0px), var(--ty, -56px)) scale(1.1) rotate(120deg); transform: translate(var(--tx, 0px), var(--ty, -56px)) scale(1.1) rotate(120deg); opacity: 0; }
+}
+@keyframes p2BurstUp {
+  0% { -webkit-transform: translate(0, 0) scale(0.4); transform: translate(0, 0) scale(0.4); opacity: 0; }
+  25% { opacity: 1; }
+  100% { -webkit-transform: translate(var(--tx, 0px), var(--ty, -56px)) scale(1.1) rotate(120deg); transform: translate(var(--tx, 0px), var(--ty, -56px)) scale(1.1) rotate(120deg); opacity: 0; }
+}
+
+/* ---------- 3) شريط التقدّم على شكل مسار رحلة نحو الكنز ---------- */
+.p2-journey-track {
+  position: relative;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  direction: rtl;
+  margin: 2px 0 18px 0;
+  padding: 6px 4px;
+}
+.p2-journey-track.p2-ltr {
+  direction: ltr;
+}
+.p2-journey-track .progress-wrap {
+  position: relative;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  height: 24px;
+  margin: 0 10px;
+  overflow: visible;
+  padding: 2px;
+}
+.p2-journey-track .progress-fill {
+  position: relative;
+  z-index: 1;
+  border-radius: 999px;
+}
+.p2-road-dashes {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  right: 8px;
+  height: 0;
+  margin-top: -1px;
+  border-top: 2px dashed rgba(100, 116, 139, 0.42);
+  pointer-events: none;
+  z-index: 0;
+}
+body.theme-night .p2-road-dashes {
+  border-top-color: rgba(226, 232, 240, 0.35);
+}
+.p2-mile-star {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  z-index: 2;
+  pointer-events: none;
+  -webkit-transform: translateX(50%) scale(0.82);
+  transform: translateX(50%) scale(0.82);
+  opacity: 0.4;
+  -webkit-transition: opacity 0.25s ease, -webkit-transform 0.25s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.p2-journey-track.p2-ltr .p2-mile-star {
+  -webkit-transform: translateX(-50%) scale(0.82);
+  transform: translateX(-50%) scale(0.82);
+}
+.p2-mile-star.lit {
+  opacity: 1;
+  -webkit-transform: translateX(50%) scale(1.1);
+  transform: translateX(50%) scale(1.1);
+}
+.p2-journey-track.p2-ltr .p2-mile-star.lit {
+  -webkit-transform: translateX(-50%) scale(1.1);
+  transform: translateX(-50%) scale(1.1);
+}
+.p2-runner {
+  position: absolute;
+  top: 50%;
+  width: 38px;
+  height: 38px;
+  margin-top: -21px;
+  z-index: 4;
+  pointer-events: none;
+  -webkit-transform: translateX(50%);
+  transform: translateX(50%);
+  -webkit-transition: right 0.4s ease, left 0.4s ease;
+  transition: right 0.4s ease, left 0.4s ease;
+}
+.p2-journey-track.p2-ltr .p2-runner {
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+}
+.p2-runner-bob {
+  display: block;
+  width: 38px;
+  height: 38px;
+  -webkit-animation: p2Bob 2.2s ease-in-out infinite;
+  animation: p2Bob 2.2s ease-in-out infinite;
+}
+.p2-runner svg {
+  width: 38px;
+  height: 38px;
+  display: block;
+}
+.p2-runner.p2-flip svg {
+  -webkit-transform: scaleX(-1);
+  transform: scaleX(-1);
+}
+.p2-goal-chest {
+  width: 38px;
+  height: 38px;
+  -webkit-flex: 0 0 38px;
+  flex: 0 0 38px;
+  line-height: 0;
+}
+.p2-goal-chest svg {
+  width: 38px;
+  height: 38px;
+  display: block;
+}
+.p2-goal-chest.near svg {
+  -webkit-animation: p2HappyBounce 1.1s ease-in-out infinite;
+  animation: p2HappyBounce 1.1s ease-in-out infinite;
+}
+.p2-start-flag {
+  width: 26px;
+  height: 26px;
+  -webkit-flex: 0 0 26px;
+  flex: 0 0 26px;
+  line-height: 0;
+}
+.p2-start-flag svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+/* ---------- 4) الشخصية المرافقة (Buddy Mascot Bar) ---------- */
+.p2-mascot-bar {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  direction: rtl;
+  margin: 0 auto 12px auto;
+  max-width: 520px;
+}
+.p2-mascot-avatar {
+  width: 78px;
+  height: 78px;
+  -webkit-flex: 0 0 78px;
+  flex: 0 0 78px;
+  margin-left: 12px;
+  line-height: 0;
+}
+.p2-mascot-avatar svg {
+  width: 78px;
+  height: 78px;
+  display: block;
+}
+.p2-mascot-avatar .p2-eyes {
+  -webkit-transform-origin: center center;
+  transform-origin: center center;
+  transform-box: fill-box;
+  -webkit-animation: p2Blink 4.6s ease-in-out infinite;
+  animation: p2Blink 4.6s ease-in-out infinite;
+}
+.p2-mascot-bar[data-p2-mood="idle"] .p2-mascot-avatar svg {
+  -webkit-animation: p2Bob 3.2s ease-in-out infinite;
+  animation: p2Bob 3.2s ease-in-out infinite;
+}
+.p2-mascot-bar[data-p2-mood="happy"] .p2-mascot-avatar svg {
+  -webkit-animation: p2HappyBounce 0.55s ease 2;
+  animation: p2HappyBounce 0.55s ease 2;
+}
+.p2-mascot-bar[data-p2-mood="encourage"] .p2-mascot-avatar svg {
+  -webkit-animation: p2EncourageTilt 0.6s ease 2;
+  animation: p2EncourageTilt 0.6s ease 2;
+}
+.p2-mascot-bar[data-p2-mood="think"] .p2-mascot-avatar svg {
+  -webkit-animation: p2Bob 2.4s ease-in-out infinite;
+  animation: p2Bob 2.4s ease-in-out infinite;
+}
+
+.p2-mascot-bubble {
+  position: relative;
+  border-radius: 20px;
+  padding: 10px 18px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.45;
+  text-align: right;
+  border: 3px solid var(--border);
+  background-color: var(--card-light);
+  color: var(--text-strong);
+  box-shadow: 0 4px 0 var(--ledge);
+  max-width: 340px;
+}
+.p2-mascot-bubble:before {
+  content: '';
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  margin-top: -8px;
+  border-width: 8px 0 8px 10px;
+  border-style: solid;
+  border-color: transparent transparent transparent var(--border);
+}
+.p2-mascot-bar[data-p2-mood="happy"] .p2-mascot-bubble {
+  background-color: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-text);
+  box-shadow: 0 4px 0 #15803d;
+}
+.p2-mascot-bar[data-p2-mood="happy"] .p2-mascot-bubble:before {
+  border-left-color: var(--ok-border);
+}
+.p2-mascot-bar[data-p2-mood="encourage"] .p2-mascot-bubble {
+  background-color: var(--nudge-bg);
+  border-color: var(--nudge-border);
+  color: var(--nudge-text);
+  box-shadow: 0 4px 0 #ea580c;
+}
+.p2-mascot-bar[data-p2-mood="encourage"] .p2-mascot-bubble:before {
+  border-left-color: var(--nudge-border);
+}
+body.theme-night .p2-mascot-bubble {
+  background-color: #26395b;
+  border-color: #536e98;
+  color: #fef08a;
+}
+body.theme-night .p2-mascot-bubble:before {
+  border-left-color: #536e98;
+}
+
+/* ---------- 5) ترقية لوحة تتبّع الحرف (مسار طريق منقّط) ---------- */
+.p2-trace-guide-bar {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  max-width: 440px;
+  margin: 0 auto 8px auto;
+  padding: 6px 12px;
+  border-radius: 16px;
+  border: 2px dashed var(--accent);
+  background-color: var(--surface-soft);
+  direction: rtl;
+}
+.p2-trace-guide-bar.p2-ltr {
+  direction: ltr;
+}
+.p2-trace-pill {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.p2-trace-start {
+  background-color: #dcfce7;
+  color: #14532d;
+  border: 2px solid #22c55e;
+}
+.p2-trace-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #16a34a;
+  display: inline-block;
+  margin-left: 6px;
+  -webkit-animation: p2StartPulse 1.3s ease-in-out infinite;
+  animation: p2StartPulse 1.3s ease-in-out infinite;
+}
+.p2-trace-guide-bar.p2-ltr .p2-trace-dot {
+  margin-left: 0;
+  margin-right: 6px;
+}
+.p2-trace-track-mid {
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 3px;
+  margin: 0 8px;
+}
+.p2-trace-finish {
+  background-color: #fef3c7;
+  color: #78350f;
+  border: 2px solid #f59e0b;
+}
+
+.trace-wrap.p2-trace-enhanced {
+  position: relative;
+  border-style: solid;
+  border-width: 6px;
+  background-color: #ffffff;
+}
+.p2-trace-overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+.p2-trace-overlay svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- 6) صندوق الكنز المتحرك ورشّة النجوم ---------- */
+.p2-treasure-hero {
+  position: relative;
+  width: 196px;
+  height: 168px;
+  margin: 6px auto 12px auto;
+  overflow: visible;
+}
+.p2-sunburst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 190px;
+  height: 190px;
+  margin-top: -95px;
+  margin-left: -95px;
+  opacity: 0.45;
+  pointer-events: none;
+  -webkit-animation: p2SpinSlow 16s linear infinite;
+  animation: p2SpinSlow 16s linear infinite;
+}
+.p2-chest-wrap {
+  position: relative;
+  z-index: 2;
+  width: 156px;
+  height: 156px;
+  margin: 0 auto;
+  -webkit-animation: p2ChestOpen 0.7s ease both;
+  animation: p2ChestOpen 0.7s ease both;
+}
+.p2-chest-wrap .p2-chest-lid {
+  -webkit-transform-origin: 22px 66px;
+  transform-origin: 22px 66px;
+  -webkit-animation: p2LidPop 1.8s ease-in-out infinite;
+  animation: p2LidPop 1.8s ease-in-out infinite;
+}
+.p2-confetti-layer {
+  position: relative;
+  height: 0;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 5;
+}
+.p2-confetti {
+  position: absolute;
+  top: -10px;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  -webkit-animation: p2ConfettiFall 2.4s ease-in infinite;
+  animation: p2ConfettiFall 2.4s ease-in infinite;
+}
+.p2-confetti.star {
+  border-radius: 50%;
+}
+
+.p2-burst-anchor {
+  position: relative;
+  height: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+.p2-burst-star {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin-left: -11px;
+  width: 22px;
+  height: 22px;
+  -webkit-animation: p2BurstUp 0.95s ease-out forwards;
+  animation: p2BurstUp 0.95s ease-out forwards;
+}
+
+/* ---------- 7) رسوم ملصقات العوالم الـ 24 (SVG) ---------- */
+.sticker-item .em.p2-sticker-svg {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 4px auto;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  line-height: 0;
+}
+.sticker-item .em.p2-sticker-svg svg {
+  width: 66px;
+  height: 66px;
+  display: block;
+}
+.sticker-item.unlocked {
+  -webkit-transition: -webkit-transform 0.16s ease;
+  transition: transform 0.16s ease;
+}
+.sticker-item.unlocked:hover {
+  -webkit-transform: translateY(-3px) scale(1.04);
+  transform: translateY(-3px) scale(1.04);
+}
+.sticker-item {
+  width: 120px;
+}
+
+/* ---------- 8) استجابة الشاشات الصغيرة ---------- */
+@media (max-width: 640px) {
+  .p2-mascot-avatar, .p2-mascot-avatar svg { width: 58px; height: 58px; -webkit-flex: 0 0 58px; flex: 0 0 58px; }
+  .p2-mascot-bubble { font-size: 14px; padding: 8px 12px; }
+  .p2-runner, .p2-runner-bob, .p2-runner svg, .p2-goal-chest, .p2-goal-chest svg { width: 30px; height: 30px; }
+  .p2-runner { margin-top: -16px; }
+  .p2-goal-chest { -webkit-flex: 0 0 30px; flex: 0 0 30px; }
+  .p2-trace-guide-bar { padding: 5px 8px; }
+  .p2-trace-pill { font-size: 12px; padding: 2px 8px; }
+  .p2-trace-track-mid { font-size: 13px; letter-spacing: 1px; }
+  .sticker-item { width: 102px; }
+  .sticker-item .em.p2-sticker-svg, .sticker-item .em.p2-sticker-svg svg { width: 54px; height: 54px; }
+}
